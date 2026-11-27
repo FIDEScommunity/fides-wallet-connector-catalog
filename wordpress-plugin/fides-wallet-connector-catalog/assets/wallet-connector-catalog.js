@@ -115,18 +115,13 @@
   let vocabulary = null;
   // Filter group -> vocabulary key. Groups without an entry (or without matching terms) get no [i] button.
   const CONNECTOR_FILTER_TO_VOCAB = {
+    eudiWallet: 'EUDI Wallet',
     connectorFunctions: 'connectorFunctions',
     country: 'country',
-    interop: 'interopProfile',
-    vcFormat: 'vcFormat',
-    credentialStatusMethods: 'credentialStatus',
     license: 'license',
     deploymentModel: 'deploymentModel',
-    serviceModels: 'serviceModels',
     backendIntegrations: 'backendIntegrations',
-    frontendIntegrations: 'frontendIntegrations',
-    eidasRoles: 'eidasRoles',
-    status: 'connectorStatus'
+    frontendIntegrations: 'frontendIntegrations'
   };
   const CONNECTOR_OPTION_TO_VOCAB = {
     credentialStatus: {
@@ -135,7 +130,7 @@
       'PKI Cert Validity': 'pkiCertValidity'
     },
     license: { 'true': 'openSource', 'false': 'proprietary' },
-    deploymentModel: { saas: 'SaaS', on_premises: 'On-premises', hybrid: 'Hybrid deployment' },
+    deploymentModel: { saas: 'SaaS', on_premises: 'On-premises' },
     serviceModels: { software_only: 'Software only', managed_verification: 'Managed verification', managed_issuance: 'Managed issuance' },
     backendIntegrations: { oidc_oauth2: 'OIDC / OAuth 2.0', saml2: 'SAML 2.0', rest_api: 'REST API', webhooks: 'Webhooks', server_sdk: 'Server SDK', other: '' },
     frontendIntegrations: { hosted_ui_redirect: 'Hosted UI (redirect)', headless_api: 'Headless API', frontend_sdk: 'Frontend SDK', web_component: 'Web component', other: '' },
@@ -165,40 +160,28 @@
 
   const filters = {
     search: '',
-    eudi: false,
-    addedLast30Days: false,
+    // EUDI Wallet Connector starts checked. Clear restores that selection, and it counts as an active filter.
+    eudi: true,
+    rpIntermediary: false,
     officialOnly: false,
     openSource: null,
     ids: [],
     connectorFunctions: [],
     deploymentModel: [],
-    serviceModels: [],
     backendIntegrations: [],
     frontendIntegrations: [],
-    interoperabilityProfiles: [],
-    vcFormat: [],
-    credentialStatusMethods: [],
-    eidasRoles: [],
-    status: [],
-    countries: [],
-    organizations: []
+    countries: []
   };
 
   // Collapsible filter groups: true = expanded. Top filter open, the rest collapsed (same as the wallet catalog).
   const filterGroupState = {
+    eudiWallet: true,
     connectorFunctions: true,
-    country: false,
-    interop: false,
-    vcFormat: false,
-    deploymentModel: false,
-    serviceModels: false,
+    deploymentModel: true,
     backendIntegrations: false,
     frontendIntegrations: false,
-    credentialStatusMethods: false,
-    eidasRoles: false,
-    license: false,
-    status: false,
-    organizations: false
+    country: false,
+    license: false
   };
 
   function arr(value) {
@@ -453,25 +436,42 @@
 
   // Multi-value facet groups rendered as collapsible checkbox lists (connector-specific taxonomy).
   const FACET_GROUPS = [
-    { key: 'connectorFunctions', domKey: 'connectorFunctions', label: 'Function', values: function (c) { return arr(c.connectorFunctions); } },
-    { key: 'countries', domKey: 'country', label: 'Country', values: function (c) { return orgCountry(c) ? [orgCountry(c)] : []; }, country: true, scroll: true },
-    { key: 'interoperabilityProfiles', domKey: 'interop', label: 'Interop Profile', values: function (c) { return arr(c.interoperabilityProfiles); }, raw: true },
-    { key: 'vcFormat', domKey: 'vcFormat', label: 'VC Format', values: function (c) { return arr(c.vcFormat); }, group: 'vcFormat' },
-    { key: 'deploymentModel', domKey: 'deploymentModel', label: 'Deployment Model', values: function (c) { return arr(c.deploymentModel); } },
-    { key: 'serviceModels', domKey: 'serviceModels', label: 'Service Model', values: function (c) { return arr(c.serviceModels); } },
+    { key: 'eudiWallet', domKey: 'eudiWallet', label: 'EUDI Wallet', special: 'eudiWallet' },
+    { key: 'connectorFunctions', domKey: 'connectorFunctions', label: 'Capabilities', values: function (c) { return arr(c.connectorFunctions); } },
+    {
+      key: 'deploymentModel',
+      domKey: 'deploymentModel',
+      label: 'Deployment Model',
+      options: ['saas', 'on_premises'],
+      optionLabels: { saas: 'Managed (SaaS)', on_premises: 'On-premises' },
+      // Hybrid is not its own checkbox. A hybrid connector matches both deployment filters.
+      values: function (c) {
+        const model = String(c.deploymentModel || '').toLowerCase();
+        if (model === 'hybrid') return ['saas', 'on_premises'];
+        if (model === 'saas' || model === 'on_premises') return [model];
+        return [];
+      }
+    },
     { key: 'backendIntegrations', domKey: 'backendIntegrations', label: 'Backend Integration', values: function (c) { return arr(c.backendIntegrations); } },
     { key: 'frontendIntegrations', domKey: 'frontendIntegrations', label: 'Frontend Integration', values: function (c) { return arr(c.frontendIntegrations); } },
-    { key: 'credentialStatusMethods', domKey: 'credentialStatusMethods', label: 'Credential Status', values: function (c) { return arr(c.credentialStatusMethods); }, raw: true },
-    { key: 'eidasRoles', domKey: 'eidasRoles', label: 'eIDAS Role', values: function (c) { return arr(c.eidasRoles); } },
-    { key: 'license', domKey: 'license', label: 'License', special: 'license' },
-    { key: 'status', domKey: 'status', label: 'Status', values: function (c) { return c.status ? [c.status] : []; } },
-    { key: 'organizations', domKey: 'organizations', label: 'Organization', values: function (c) { return [orgName(c)]; }, raw: true, scroll: true }
+    { key: 'countries', domKey: 'country', label: 'Country', values: function (c) { return orgCountry(c) ? [orgCountry(c)] : []; }, country: true, scroll: true },
+    { key: 'license', domKey: 'license', label: 'License', special: 'license' }
   ];
 
+  function isRpIntermediary(connector) {
+    return arr(connector.eidasRoles).indexOf('rp_intermediary') !== -1;
+  }
+
   function optionLabel(group, value) {
+    if (group.optionLabels && group.optionLabels[value]) return group.optionLabels[value];
     if (group.raw) return String(value);
     if (group.country) return countryLabel(String(value).toUpperCase());
     return valueLabel(value, group.group);
+  }
+
+  function groupOptionValues(group) {
+    if (Array.isArray(group.options)) return group.options.slice();
+    return allOptions(group);
   }
 
   function matchesSearch(connector) {
@@ -494,7 +494,7 @@
     if (filters.ids.length && filters.ids.indexOf(connector.id) === -1) return false;
     if (!matchesSearch(connector)) return false;
     if (filters.eudi && !isEudiConnector(connector)) return false;
-    if (filters.addedLast30Days && !isWithinLastDays(getConnectorAddedDate(connector), 30)) return false;
+    if (filters.rpIntermediary && !isRpIntermediary(connector)) return false;
     if (TIER_UI_ENABLED && filters.officialOnly && !tierIsPro(connector)) return false;
     if (filters.openSource !== null && Boolean(connector.openSource) !== filters.openSource) return false;
     for (let i = 0; i < FACET_GROUPS.length; i += 1) {
@@ -547,7 +547,7 @@
   function getActiveFilterCount() {
     let count = 0;
     if (filters.eudi) count += 1;
-    if (filters.addedLast30Days) count += 1;
+    if (filters.rpIntermediary) count += 1;
     if (filters.officialOnly) count += 1;
     if (filters.openSource !== null) count += 1;
     if (filters.ids.length) count += 1;
@@ -582,13 +582,13 @@
 
   // Counts per option over the whole catalog (computed once after load, like the wallet catalog).
   function computeFilterFacets(list) {
-    const facets = { eudi: 0, addedLast30Days: 0, officialOnly: 0, license: { true: 0, false: 0 } };
+    const facets = { eudi: 0, rpIntermediary: 0, officialOnly: 0, license: { true: 0, false: 0 } };
     FACET_GROUPS.forEach(function (group) {
       if (!group.special) facets[group.key] = {};
     });
     list.forEach(function (connector) {
       if (isEudiConnector(connector)) facets.eudi += 1;
-      if (isWithinLastDays(getConnectorAddedDate(connector), 30)) facets.addedLast30Days += 1;
+      if (isRpIntermediary(connector)) facets.rpIntermediary += 1;
       if (tierIsPro(connector)) facets.officialOnly += 1;
       facets.license[Boolean(connector.openSource)] += 1;
       FACET_GROUPS.forEach(function (group) {
@@ -877,13 +877,18 @@
   }
 
   function renderFilterGroup(group, facets) {
-    const active = group.special ? filters.openSource !== null : filters[group.key].length > 0;
+    const active = group.special === 'eudiWallet'
+      ? (filters.eudi || filters.rpIntermediary)
+      : (group.special ? filters.openSource !== null : filters[group.key].length > 0);
     let options = '';
-    if (group.special === 'license') {
+    if (group.special === 'eudiWallet') {
+      options = checkbox('eudi', 'true', filters.eudi, 'EUDI Wallet Connector', facets.eudi) +
+        checkbox('rpIntermediary', 'true', filters.rpIntermediary, 'eIDAS Intermediary', facets.rpIntermediary);
+    } else if (group.special === 'license') {
       options = checkbox('openSource', 'true', filters.openSource === true, 'Open Source', facets.license.true) +
         checkbox('openSource', 'false', filters.openSource === false, 'Proprietary', facets.license.false);
     } else {
-      const values = allOptions(group);
+      const values = groupOptionValues(group);
       if (!values.length) return '';
       options = values.map(function (value) {
         const labelHtml = group.country
@@ -910,11 +915,9 @@
       '<button class="fides-sidebar-close" id="fides-sidebar-close" type="button" aria-label="Close filters">' + icons.xLarge + '</button>' +
       '</div></div>' +
       '<div class="fides-sidebar-content">' +
-      '<div class="fides-quick-filters"><span class="fides-quick-filters-title">Quick filters</span>' +
-      (originalIds.length > 0 ? '<label class="fides-filter-checkbox"><input type="checkbox" data-filter="linkedConnectors" data-value="true"' + (filters.ids.length ? ' checked' : '') + '><span>Linked connectors<span class="fides-filter-option-count">(' + originalIds.length + ')</span></span></label>' : '') +
-      checkbox('addedLast30Days', 'true', filters.addedLast30Days, 'Added last 30 days', facets.addedLast30Days) +
-      checkbox('eudi', 'true', filters.eudi, 'EUDI Wallet Connector', facets.eudi) +
-      '</div>' +
+      (originalIds.length > 0
+        ? '<div class="fides-quick-filters"><label class="fides-filter-checkbox"><input type="checkbox" data-filter="linkedConnectors" data-value="true"' + (filters.ids.length ? ' checked' : '') + '><span>Linked connectors<span class="fides-filter-option-count">(' + originalIds.length + ')</span></span></label></div>'
+        : '') +
       FACET_GROUPS.map(function (group) { return renderFilterGroup(group, facets); }).join('') +
       '</div></aside>';
   }
@@ -945,7 +948,7 @@
   function renderKpiRow(metrics) {
     return '<div class="fides-kpi-row">' +
       '<div class="fides-kpi-card" data-kpi-action="clear-added-filter"><span class="fides-kpi-value">' + metrics.total + '</span><span class="fides-kpi-label">Wallet Connectors</span></div>' +
-      '<div class="fides-kpi-card' + (filters.addedLast30Days ? ' active' : '') + '" data-kpi-action="toggle-added-filter"><span class="fides-kpi-value">' + metrics.newLast30Days + '</span><span class="fides-kpi-label">New<span class="fides-kpi-label-extra"> last 30 days</span></span></div>' +
+      '<div class="fides-kpi-card" data-kpi-action="toggle-added-filter"><span class="fides-kpi-value">' + metrics.newLast30Days + '</span><span class="fides-kpi-label">New<span class="fides-kpi-label-extra"> last 30 days</span></span></div>' +
       '<div class="fides-kpi-card" data-kpi-action="set-last-updated-sort"><span class="fides-kpi-value">' + metrics.updatedLast30Days + '</span><span class="fides-kpi-label">Updated<span class="fides-kpi-label-extra"> last 30 days</span></span></div>' +
       '<div class="fides-kpi-card' + (filters.countries.length > 0 ? ' active' : '') + '" data-kpi-action="clear-country-filter"><span class="fides-kpi-value">' + metrics.countryCount + '</span><span class="fides-kpi-label">Countries</span></div>' +
       '</div>';
@@ -1027,8 +1030,6 @@
     setKpi('toggle-added-filter', metrics.newLast30Days);
     setKpi('set-last-updated-sort', metrics.updatedLast30Days);
     setKpi('clear-country-filter', metrics.countryCount);
-    const addedCard = container.querySelector('.fides-kpi-card[data-kpi-action="toggle-added-filter"]');
-    if (addedCard) addedCard.classList.toggle('active', filters.addedLast30Days);
     const countryCard = container.querySelector('.fides-kpi-card[data-kpi-action="clear-country-filter"]');
     if (countryCard) countryCard.classList.toggle('active', filters.countries.length > 0);
     const searchClear = document.getElementById('fides-search-clear');
@@ -1098,7 +1099,9 @@
     return clone.textContent.trim();
   }
 
-  function vocabTermForOption(vocabKey, value) {
+  function vocabTermForOption(vocabKey, value, input) {
+    if (input && input.dataset.filter === 'eudi') return vocabulary['EUDI Wallet Connector'] || null;
+    if (input && input.dataset.filter === 'rpIntermediary') return vocabulary.Intermediary || null;
     const mapped = CONNECTOR_OPTION_TO_VOCAB[vocabKey] && CONNECTOR_OPTION_TO_VOCAB[vocabKey][value] !== undefined
       ? CONNECTOR_OPTION_TO_VOCAB[vocabKey][value]
       : value;
@@ -1108,7 +1111,7 @@
   function groupHasVocabulary(groupEl, vocabKey) {
     if (vocabulary[vocabKey] && vocabulary[vocabKey].description) return true;
     return Array.prototype.some.call(groupEl.querySelectorAll('input[data-value]'), function (input) {
-      const term = vocabTermForOption(vocabKey, input.dataset.value);
+      const term = vocabTermForOption(vocabKey, input.dataset.value, input);
       return !!(term && term.description);
     });
   }
@@ -1131,7 +1134,7 @@
     const items = [];
     groupEl.querySelectorAll('label.fides-filter-checkbox').forEach(function (label) {
       const input = label.querySelector('input[data-value]');
-      const term = input ? vocabTermForOption(vocabKey, input.dataset.value) : null;
+      const term = input ? vocabTermForOption(vocabKey, input.dataset.value, input) : null;
       if (term && term.description) items.push({ labelText: filterCheckboxLabelTextWithoutCount(label), desc: term.description });
     });
     if (items.length) {
@@ -1177,10 +1180,61 @@
     setTimeout(function () { document.addEventListener('click', close, true); }, 0);
   }
 
+  function showTermPopup(button, title, description) {
+    hideVocabularyPopup();
+    const popup = document.createElement('div');
+    popup.className = 'fides-vocab-popup';
+    popup.setAttribute('role', 'dialog');
+    popup.setAttribute('aria-label', 'Filter explanation');
+    popup.innerHTML = '<p class="fides-vocab-popup-title"><strong>' + escapeHtml(title) + '</strong></p>' +
+      '<p class="fides-vocab-popup-intro">' + escapeHtml(description) + '</p>';
+    const overlay = document.createElement('div');
+    overlay.className = 'fides-vocab-overlay';
+    document.body.appendChild(overlay);
+    document.body.appendChild(popup);
+
+    const margin = 20;
+    const rect = button.getBoundingClientRect();
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const left = Math.max(margin, Math.min(rect.right + 40, w - popup.offsetWidth - margin));
+    const top = Math.max(margin, Math.min((h - popup.offsetHeight) / 2, h - popup.offsetHeight - margin));
+    popup.style.left = left + 'px';
+    popup.style.top = top + 'px';
+    setTimeout(function () {
+      overlay.classList.add('visible');
+      popup.classList.add('visible');
+    }, 10);
+
+    function onKeydown(e) {
+      if (e.key === 'Escape') close();
+    }
+    function close(e) {
+      if (e && e.target && e.target.closest && e.target.closest('.fides-vocab-popup')) return;
+      hideVocabularyPopup();
+      document.removeEventListener('click', close, true);
+      document.removeEventListener('keydown', onKeydown);
+    }
+    document.addEventListener('keydown', onKeydown);
+    setTimeout(function () { document.addEventListener('click', close, true); }, 0);
+  }
+
   function initVocabularyInfo(containerEl) {
     if (!vocabulary) return;
     hideVocabularyPopup();
-    containerEl.querySelectorAll('.fides-vocab-info').forEach(function (btn) { btn.remove(); });
+    containerEl.querySelectorAll('.fides-vocab-info[data-vocab-term]').forEach(function (btn) {
+      const term = vocabulary[btn.dataset.vocabTerm];
+      if (!term || !term.description) {
+        btn.remove();
+        return;
+      }
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        showTermPopup(btn, btn.dataset.vocabTitle || btn.dataset.vocabTerm, term.description);
+      });
+    });
+    containerEl.querySelectorAll('.fides-vocab-info:not([data-vocab-term])').forEach(function (btn) { btn.remove(); });
     containerEl.querySelectorAll('.fides-filter-group').forEach(function (groupEl) {
       const toggle = groupEl.querySelector('.fides-filter-label-toggle');
       const labelSpan = toggle && toggle.querySelector('.fides-filter-label');
@@ -1299,8 +1353,8 @@
   }
 
   function resetFilters() {
-    filters.eudi = false;
-    filters.addedLast30Days = false;
+    filters.eudi = true;
+    filters.rpIntermediary = false;
     filters.officialOnly = false;
     filters.openSource = null;
     filters.ids = [];
@@ -1311,7 +1365,7 @@
     originalIds = [];
     const url = new URL(window.location.href);
     let changed = false;
-    ['connectors', 'country', 'profile'].forEach(function (param) {
+    ['connectors', 'country'].forEach(function (param) {
       if (url.searchParams.has(param)) {
         url.searchParams.delete(param);
         changed = true;
@@ -1363,7 +1417,7 @@
         const value = box.dataset.value;
         if (name === 'linkedConnectors') {
           filters.ids = box.checked ? originalIds.slice() : [];
-        } else if (name === 'eudi' || name === 'addedLast30Days' || name === 'officialOnly') {
+        } else if (name === 'eudi' || name === 'rpIntermediary' || name === 'officialOnly') {
           filters[name] = box.checked;
         } else if (name === 'openSource') {
           filters.openSource = box.checked ? value === 'true' : null;
@@ -1422,8 +1476,6 @@
 
   function readQueryParams() {
     const params = new URLSearchParams(window.location.search);
-    const profile = params.get('profile');
-    if (profile && filters.interoperabilityProfiles.indexOf(profile) === -1) filters.interoperabilityProfiles.push(profile);
     const country = String(params.get('country') || '').replace(/[^a-z]/gi, '').toUpperCase();
     if (country.length === 2) filters.countries = [country];
     const idsParam = params.get('connectors');

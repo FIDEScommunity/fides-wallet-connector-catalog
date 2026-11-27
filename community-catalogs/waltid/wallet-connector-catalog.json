@@ -49,6 +49,46 @@
       "serviceModels": [
         "software_only"
       ]
+    },
+    {
+      "id": "waltid-enterprise-stack",
+      "name": "walt.id Enterprise Stack",
+      "description": "Issuer2 and Verifier2 in the walt.id Enterprise Stack. Issuer2 issues W3C VC v1.1 and v2.0, SD-JWT VC and ISO 18013-5 mdoc credentials with OpenID4VCI 1.0. Verifier2 checks W3C VC, SD-JWT VC, mdoc and ISO 23220 PhotoID presentations with OpenID4VP 1.0, and also supports the Digital Credentials API and ISO/IEC 18013-7. Status lists are Status List 2021, Bitstring Status List and Token Status List. You run it yourself, on premises or in your own cloud. The Enterprise Stack is proprietary and adds multi-tenancy, authentication and webhooks on top of the Community Stack. This record does not include the Wallet2 service.",
+      "website": "https://walt.id/enterprise-stack",
+      "documentation": "https://docs.walt.id/enterprise-stack/home",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "jwt_vc",
+        "vcdm_1_1",
+        "vcdm_2_0",
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "credentialStatusMethods": [
+        "StatusList2021",
+        "Bitstring Status List",
+        "Token Status List"
+      ],
+      "backendIntegrations": [
+        "rest_api",
+        "webhooks"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
     }
   ]
 }

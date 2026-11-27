@@ -720,6 +720,17 @@
   border-bottom: 1px solid var(--fides-border);
 }
 
+.fides-quick-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fides-quick-filter-row .fides-filter-checkbox {
+  flex: 1;
+  min-width: 0;
+}
+
 .fides-quick-filters-title {
   font-size: 0.6875rem;
   font-weight: 600;

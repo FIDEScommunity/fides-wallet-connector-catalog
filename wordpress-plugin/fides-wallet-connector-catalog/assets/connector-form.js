@@ -33,11 +33,19 @@
 
   const FORM_FIELD_TO_VOCAB = {
     connectorFunctions: "capabilities",
+    serviceModels: "serviceModels",
+    deploymentModel: "deploymentModel",
+    status: "connectorStatus",
+    license: "license",
     vcFormat: "vcFormat",
     issuanceProtocols: "issuanceProtocol",
     presentationProtocols: "presentationProtocol",
     interoperabilityProfiles: "interopProfile",
     credentialStatusMethods: "credentialStatus",
+    backendIntegrations: "backendIntegrations",
+    frontendIntegrations: "frontendIntegrations",
+    certificateManagement: "certificateManagement",
+    eidasRoles: "eidasRoles",
   };
 
   /** Map form option values to vocabulary.json term keys (when they differ). */
@@ -55,6 +63,42 @@
       "JWT Validity": "jwtValidity",
       "IETF Token Status List": "ietfTokenStatusList",
       "PKI Cert Validity": "pkiCertValidity",
+    },
+    serviceModels: {
+      software_only: "Software only",
+      managed_verification: "Managed verification",
+      managed_issuance: "Managed issuance",
+    },
+    deploymentModel: {
+      saas: "SaaS",
+      on_premises: "On-premises",
+      hybrid: "Hybrid deployment",
+    },
+    license: {
+      proprietary: "proprietary",
+    },
+    backendIntegrations: {
+      oidc_oauth2: "OIDC / OAuth 2.0",
+      saml2: "SAML 2.0",
+      rest_api: "REST API",
+      webhooks: "Webhooks",
+      server_sdk: "Server SDK",
+    },
+    frontendIntegrations: {
+      hosted_ui_redirect: "Hosted UI (redirect)",
+      headless_api: "Headless API",
+      frontend_sdk: "Frontend SDK",
+      web_component: "Web component",
+    },
+    certificateManagement: {
+      provider_managed: "Provider-managed certificates",
+      customer_managed: "Customer-managed certificates",
+      both: "Provider- or customer-managed certificates",
+    },
+    eidasRoles: {
+      rp_intermediary: "Intermediary",
+      eaa_provider: "EAA Provider",
+      qeaa_provider: "QEAA Provider",
     },
   };
 
@@ -395,14 +439,14 @@
           </div>
         </div>
         <div class="fides-form-grid fides-form-grid-pair">
-          <div class="fides-form-row" data-row="status">
+          <div class="fides-form-row" data-row="status" data-vocab-field="status">
             <label for="fides-connector-status">Status *</label>
             ${helpHtml("status")}
             <select id="fides-connector-status" name="status" required>
               ${labeledSelectOptionsHtml(enumList("status"), enumLabelList("status"), "production")}
             </select>
           </div>
-          <div class="fides-form-row" data-row="deploymentModel">
+          <div class="fides-form-row" data-row="deploymentModel" data-vocab-field="deploymentModel">
             <label for="fides-connector-deployment-model">Deployment model *</label>
             ${helpHtml("deploymentModel")}
             <select id="fides-connector-deployment-model" name="deploymentModel" required>
@@ -437,7 +481,7 @@
           </div>
         </div>
         <div class="fides-form-grid fides-form-grid-pair">
-          <div class="fides-form-row" data-row="license">
+          <div class="fides-form-row" data-row="license" data-vocab-field="license">
             <label for="fides-connector-license">License *</label>
             ${helpHtml("license")}
             <select id="fides-connector-license" name="license" required>
@@ -468,11 +512,13 @@
           ${helpHtml("playgroundUrls")}
           <div id="fides-connector-playground-rows" class="fides-media-rows" aria-live="polite"></div>
         </div>
-        <div class="fides-form-row" data-row="walletRef">
-          <label for="fides-connector-wallet-ref">Business wallet</label>
-          ${helpHtml("walletRef")}
-          <select id="fides-connector-wallet-ref" name="walletRef"></select>
-          <p id="fides-connector-wallet-ref-hint" class="fides-help" hidden></p>
+        <div class="fides-form-grid fides-form-grid-pair">
+          <div class="fides-form-row" data-row="walletRef">
+            <label for="fides-connector-wallet-ref">Business wallet</label>
+            ${helpHtml("walletRef")}
+            <select id="fides-connector-wallet-ref" name="walletRef"></select>
+            <p id="fides-connector-wallet-ref-hint" class="fides-help" hidden></p>
+          </div>
         </div>
         ${
           contactEmail
@@ -534,13 +580,15 @@
           `
             ${choiceRowHtml("backendIntegrations", "backendIntegrations", "Backend integrations *")}
             ${choiceRowHtml("frontendIntegrations", "frontendIntegrations", "Frontend integrations")}
-            <div class="fides-form-row" data-row="certificateManagement">
-              <label for="fides-connector-certificate-management">Certificate management</label>
-              ${helpHtml("certificateManagement")}
-              <select id="fides-connector-certificate-management" name="certificateManagement">
-                <option value="">—</option>
-                ${labeledSelectOptionsHtml(enumList("certificateManagement"), enumLabelList("certificateManagement"), "")}
-              </select>
+            <div class="fides-form-grid fides-form-grid-pair">
+              <div class="fides-form-row" data-row="certificateManagement" data-vocab-field="certificateManagement">
+                <label for="fides-connector-certificate-management">Certificate management</label>
+                ${helpHtml("certificateManagement")}
+                <select id="fides-connector-certificate-management" name="certificateManagement">
+                  <option value="">—</option>
+                  ${labeledSelectOptionsHtml(enumList("certificateManagement"), enumLabelList("certificateManagement"), "")}
+                </select>
+              </div>
             </div>`,
           { required: true, open: true }
         )}
@@ -564,9 +612,10 @@
           "eIDAS roles",
           "Optional roles the provider fulfils with this connector. Roles appear for the selected functions and need their prerequisites.",
           `
-            <div class="fides-form-row" data-row="eidasRoles">
+            <div class="fides-form-row" data-row="eidasRoles" data-vocab-field="eidasRoles">
+              <span class="fides-form-label" id="fides-connector-eidasRoles-label">eIDAS roles</span>
               ${helpHtml("eidasRoles")}
-              <div class="fides-form-choices fides-connector-eidas-roles" id="fides-connector-eidas-roles" role="group" aria-label="eIDAS roles"></div>
+              <div class="fides-form-choices fides-connector-eidas-roles" id="fides-connector-eidas-roles" role="group" aria-labelledby="fides-connector-eidasRoles-label"></div>
             </div>`,
           { extraClass: "fides-connector-eidas-section" }
         )}
@@ -1918,33 +1967,40 @@
     if (groupTerm && groupTerm.description) {
       html += '<p class="fides-vocab-popup-intro">' + escapeHtml(groupTerm.description) + "</p>";
     }
+    const listItems = [];
     const choicesEl = groupEl.querySelector(".fides-form-choices");
     if (choicesEl) {
-      const labels = choicesEl.querySelectorAll("label.fides-form-choice");
-      if (labels.length > 0) {
-        const listItems = [];
-        labels.forEach((label) => {
-          const input = label.querySelector("input");
-          const value = input ? String(input.value || "").trim() : "";
-          let labelText = formChoiceLabelText(label);
-          if (!labelText || labelText === value) {
-            labelText = enumDisplayLabel(fieldKey, value);
-          }
-          const optionVocabKey = resolveFormOptionVocabKey(fieldKey, value);
-          const term = optionVocabKey ? vocabulary[optionVocabKey] : null;
-          const desc = term && term.description ? escapeHtml(term.description) : "";
-          if (desc) {
-            listItems.push({ labelText, desc });
-          }
-        });
-        if (listItems.length > 0) {
-          html += '<ul class="fides-vocab-popup-list">';
-          listItems.forEach((item) => {
-            html += "<li><strong>" + escapeHtml(item.labelText) + "</strong>: " + item.desc + "</li>";
-          });
-          html += "</ul>";
+      choicesEl.querySelectorAll("label.fides-form-choice").forEach((label) => {
+        const input = label.querySelector("input");
+        const value = input ? String(input.value || "").trim() : "";
+        let labelText = formChoiceLabelText(label);
+        if (!labelText || labelText === value) {
+          labelText = enumDisplayLabel(fieldKey, value);
         }
-      }
+        const optionVocabKey = resolveFormOptionVocabKey(fieldKey, value);
+        const term = optionVocabKey ? vocabulary[optionVocabKey] : null;
+        const desc = term && term.description ? escapeHtml(term.description) : "";
+        if (desc) listItems.push({ labelText, desc });
+      });
+    }
+    const selectEl = groupEl.querySelector("select");
+    if (selectEl && listItems.length === 0) {
+      selectEl.querySelectorAll("option").forEach((option) => {
+        const value = String(option.value || "").trim();
+        if (!value) return;
+        const labelText = option.textContent.trim() || enumDisplayLabel(fieldKey, value);
+        const optionVocabKey = resolveFormOptionVocabKey(fieldKey, value);
+        const term = optionVocabKey ? vocabulary[optionVocabKey] : null;
+        const desc = term && term.description ? escapeHtml(term.description) : "";
+        if (desc) listItems.push({ labelText, desc });
+      });
+    }
+    if (listItems.length > 0) {
+      html += '<ul class="fides-vocab-popup-list">';
+      listItems.forEach((item) => {
+        html += "<li><strong>" + escapeHtml(item.labelText) + "</strong>: " + item.desc + "</li>";
+      });
+      html += "</ul>";
     }
     if (!html) html = "<p>No description available.</p>";
 
@@ -1995,7 +2051,7 @@
       const fieldKey = groupEl.getAttribute("data-vocab-field") || "";
       const vocabKey = FORM_FIELD_TO_VOCAB[fieldKey] || fieldKey;
       if (!vocabulary[vocabKey]) return;
-      const labelEl = groupEl.querySelector(":scope > .fides-form-label");
+      const labelEl = groupEl.querySelector(":scope > .fides-form-label, :scope > label");
       if (!labelEl) return;
 
       const infoBtn = document.createElement("button");

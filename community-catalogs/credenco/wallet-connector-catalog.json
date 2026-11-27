@@ -4,7 +4,7 @@
   "connectors": [
     {
       "id": "credenco-business-wallet-connector",
-      "name": "Credenco Business Wallet (Issuer & Verifier API)",
+      "name": "Credenco Business Wallet",
       "description": "Issuer and verifier modules of the Credenco Business Wallet, exposed through a REST API. Backends start OpenID4VCI issuance from credential templates and create OpenID4VP authorization requests from verifier templates, then poll or receive callbacks for the verified claims.",
       "walletRef": {
         "walletCatalogId": "credenco-business-wallet"

@@ -3495,23 +3495,30 @@
 
   function initWalletTechnicalGlossaryLinks(options) {
     const overlay = document.getElementById('fides-modal-overlay');
+    if (!overlay) return;
     const vocabulary = options && options.vocabulary;
-    if (!overlay || !vocabulary) return;
     overlay.querySelectorAll('.fides-kv-glossary-link').forEach(function(btn) {
       btn.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        const key = btn.getAttribute('data-vocab-key');
-        if (!key) return;
-        const entry = vocabulary[key];
-        if (!entry || !entry.description) return;
-        const term = {
-          id: key,
-          name: (btn.textContent || '').trim() || key,
-          description: entry.description,
-          url: entry.url || '',
-          aliases: entry.aliases || []
-        };
+        const note = btn.getAttribute('data-note');
+        const label = (btn.getAttribute('data-vocab-label') || btn.textContent || '').trim();
+        let term = null;
+        if (note) {
+          term = { id: label || 'note', name: label || 'Note', description: note, url: '', aliases: [] };
+        } else if (vocabulary) {
+          const key = btn.getAttribute('data-vocab-key');
+          const entry = key ? vocabulary[key] : null;
+          if (!entry || !entry.description) return;
+          term = {
+            id: key,
+            name: label || key,
+            description: entry.description,
+            url: entry.url || '',
+            aliases: entry.aliases || []
+          };
+        }
+        if (!term) return;
         const nestedOptions = Object.assign({}, options || {}, { nested: true, showShare: false });
         openVocabularyModal(term, nestedOptions);
       });
@@ -4443,6 +4450,8 @@
   };
 
   const CONNECTOR_ROLE_ORDER = ['rp_intermediary', 'eaa_provider', 'qeaa_provider'];
+  const CONNECTOR_BACKEND_ORDER = ['oidc_oauth2', 'saml2', 'rest_api', 'webhooks', 'server_sdk'];
+  const CONNECTOR_FRONTEND_ORDER = ['hosted_ui_redirect', 'headless_api', 'frontend_sdk', 'web_component'];
 
   /** Label for a connector taxonomy value; `group` is optional ('vcFormat' uses the shared credential format labels). */
   function connectorValueLabel(value, group) {
@@ -4530,11 +4539,12 @@
   }
 
   /** Check-box style option with an optional glossary link (same markup as the wallet eIDAS trust services). */
-  function renderConnectorCheckOption(label, active, vocabulary, vocabKey) {
+  function renderConnectorCheckOption(label, active, vocabulary, vocabKey, vocabLabel) {
     const match = vocabulary && vocabKey ? walletVocabEntry(vocabulary, 'connector', vocabKey) : null;
+    const popupLabel = vocabLabel || label;
     const labelHtml = match
       ? '<button type="button" class="fides-kv-glossary-link fides-wallet-check-vocab-link" data-vocab-key="' +
-        escapeHtml(match.key) + '" aria-label="Definition: ' + escapeHtml(label) + '">' + escapeHtml(label) + '</button>'
+        escapeHtml(match.key) + '" data-vocab-label="' + escapeHtml(popupLabel) + '" aria-label="Definition: ' + escapeHtml(popupLabel) + '">' + escapeHtml(label) + '</button>'
       : '<span class="fides-wallet-check-label">' + escapeHtml(label) + '</span>';
     return '<span class="fides-wallet-check-option' + (active ? ' is-active' : ' is-inactive') + '">' +
       '<span class="fides-wallet-check-box" aria-hidden="true">' + (active ? icons.check : '') + '</span>' +
@@ -4543,6 +4553,21 @@
 
   function connectorValueSet(values) {
     return new Set(arrayValues(values).map(function(v) { return String(v || '').trim(); }).filter(Boolean));
+  }
+
+  /** EUDI Wallet Connector row: the label is the glossary link, the value is only the check. */
+  function renderEudiWalletConnectorRow(connector, vocabulary) {
+    const active = connectorIsEudi(connector);
+    const match = vocabulary ? walletVocabEntry(vocabulary, 'connector', 'EUDI Wallet Connector') : null;
+    const keyHtml = match
+      ? '<button type="button" class="fides-kv-glossary-link" data-vocab-key="' + escapeHtml(match.key) +
+        '" data-vocab-label="EUDI Wallet Connector" aria-label="Definition: EUDI Wallet Connector">EUDI Wallet Connector</button>'
+      : 'EUDI Wallet Connector';
+    const mark = '<span class="fides-wallet-check-option' + (active ? ' is-active' : ' is-inactive') + '">' +
+      '<span class="fides-wallet-check-box" aria-hidden="true">' + (active ? icons.check : '') + '</span></span>';
+    return '<div class="fides-kv-row">' +
+      '<span class="fides-kv-key">' + keyHtml + '</span>' +
+      '<span class="fides-kv-val">' + mark + '</span></div>';
   }
 
   function connectorIsEudi(connector) {
@@ -4559,24 +4584,19 @@
     return null;
   }
 
-  /**
-   * Key capability entry "Business Wallet": active check option with a glossary link on the label
-   * and a link to the record in the wallet catalog (same URL building as the compatible-wallets table).
-   */
-  function renderConnectorBusinessWalletOption(connector, vocabulary, options) {
-    const reference = connectorBusinessWalletReference(connector);
-    if (!reference) return '';
-    const match = vocabulary ? walletVocabEntry(vocabulary, 'connector', 'Organizational Wallet') : null;
-    const labelHtml = match
-      ? '<button type="button" class="fides-kv-glossary-link fides-wallet-check-vocab-link" data-vocab-key="' +
-        escapeHtml(match.key) + '" aria-label="Definition: Business Wallet">Business Wallet</button>'
-      : '<span class="fides-wallet-check-label">Business Wallet</span>';
-    const href = connectorWalletHref(reference.id, options);
-    return '<span class="fides-wallet-check-option is-active fides-connector-business-wallet-option">' +
-      '<span class="fides-wallet-check-box" aria-hidden="true">' + icons.check + '</span>' +
-      labelHtml +
-      '<span class="fides-wallet-check-label">: <a href="' + escapeHtml(href) + '" class="fides-modal-link-inline" data-connector-business-wallet-link="1">' +
-      escapeHtml(String(reference.name || reference.id)) + '</a></span></span>';
+  function connectorEnumOrder(base, selected) {
+    const order = base.slice();
+    selected.forEach(function(value) {
+      if (order.indexOf(value) === -1) order.push(value);
+    });
+    return order;
+  }
+
+  function renderConnectorEnumChecks(order, selected, vocabulary, vocabGroup) {
+    return renderWalletCheckGroup(order.map(function(value) {
+      const vocabKey = resolveWalletVocabKey(vocabGroup, value);
+      return renderConnectorCheckOption(connectorValueLabel(value), selected.has(value), vocabulary, vocabKey);
+    }));
   }
 
   function buildConnectorTechnicalKvHtml(connector, vocabulary, options) {
@@ -4586,10 +4606,23 @@
       '<div class="fides-wallet-key-capabilities fides-wallet-check-group-wrap">' +
       renderWalletCheckGroup([
         renderConnectorCheckOption('Issuer', functions.has('issuer'), vocabulary, 'issuer'),
-        renderConnectorCheckOption('Verifier', functions.has('verifier'), vocabulary, 'verifier'),
-        renderConnectorCheckOption('EUDI Wallet Connector', connectorIsEudi(connector), vocabulary, 'EUDI Wallet ARF'),
-        renderConnectorBusinessWalletOption(connector, vocabulary, options)
-      ].filter(Boolean)) + '</div></div>';
+        renderConnectorCheckOption('Verifier', functions.has('verifier'), vocabulary, 'verifier')
+      ]) + '</div></div>';
+
+    const roles = connectorValueSet(connector.eidasRoles);
+    const providerRoles = CONNECTOR_ROLE_ORDER.filter(function(role) { return role !== 'rp_intermediary'; });
+    const eidasRoleChecks = renderWalletCheckGroup([
+      renderConnectorCheckOption('eIDAS Intermediary', roles.has('rp_intermediary'), vocabulary, 'Intermediary')
+    ].concat(providerRoles.map(function(role) {
+      return renderConnectorCheckOption(connectorValueLabel(role), roles.has(role), vocabulary, resolveWalletVocabKey('connectorEidasRole', role));
+    })));
+    const eudiWallet = '<div class="fides-kv-section" data-section="eudiWallet">' +
+      '<div class="fides-kv-section-title">eIDAS &amp; EUDI Wallet</div>' +
+      '<div class="fides-details-kv fides-details-kv--technical-grid">' +
+      renderEudiWalletConnectorRow(connector, vocabulary) +
+      renderTechnicalKvRow('eIDAS Roles', eidasRoleChecks) +
+      renderTechnicalKvRowText('Certificate management', connector.certificateManagement ? [connector.certificateManagement] : [], connectorValueLabel, vocabulary, 'connectorCertificateManagement') +
+      '</div></div>';
 
     const model = String(connector.deploymentModel || '').toLowerCase();
     const deploymentChecks = model
@@ -4605,9 +4638,11 @@
       renderTechnicalKvRow('License', escapeHtml(walletLicenseKvDisplay(connector)))
     ]);
 
+    const backend = connectorValueSet(connector.backendIntegrations);
+    const frontend = connectorValueSet(connector.frontendIntegrations);
     const integration = buildTechnicalKvSection('Integration', 'integration', [
-      renderTechnicalKvRowText('Backend integration', arrayValues(connector.backendIntegrations), connectorValueLabel, vocabulary, 'connectorBackendIntegration'),
-      renderTechnicalKvRowText('Frontend integration', arrayValues(connector.frontendIntegrations), connectorValueLabel, vocabulary, 'connectorFrontendIntegration')
+      renderTechnicalKvRow('Backend integration', renderConnectorEnumChecks(connectorEnumOrder(CONNECTOR_BACKEND_ORDER, backend), backend, vocabulary, 'connectorBackendIntegration')),
+      renderTechnicalKvRow('Frontend integration', renderConnectorEnumChecks(connectorEnumOrder(CONNECTOR_FRONTEND_ORDER, frontend), frontend, vocabulary, 'connectorFrontendIntegration'))
     ]);
 
     const formats = buildTechnicalKvSection('Formats & protocols', 'compatibility', [
@@ -4618,23 +4653,7 @@
       renderTechnicalKvRowText('Credential status', arrayValues(connector.credentialStatusMethods), null, vocabulary, 'credentialStatus')
     ]);
 
-    const roles = connectorValueSet(connector.eidasRoles);
-    let eidas = '';
-    if (roles.size || connector.certificateManagement) {
-      const roleOptions = CONNECTOR_ROLE_ORDER.map(function(role) {
-        const vocabKey = resolveWalletVocabKey('connectorEidasRole', role);
-        return renderConnectorCheckOption(connectorValueLabel(role), roles.has(role), vocabulary, vocabKey);
-      });
-      eidas = '<div class="fides-kv-section" data-section="eidas">' +
-        '<div class="fides-kv-section-title">eIDAS &amp; certificates</div>' +
-        '<div class="fides-wallet-check-group-wrap">' + renderWalletCheckGroup(roleOptions) + '</div>' +
-        (connector.certificateManagement
-          ? '<div class="fides-details-kv fides-details-kv--technical-grid">' +
-            renderTechnicalKvRowText('Certificate management', [connector.certificateManagement], connectorValueLabel, vocabulary, 'connectorCertificateManagement') + '</div>'
-          : '') +
-        '</div>';
-    }
-    return [keyCapabilities, operations, integration, formats, eidas].filter(Boolean).join('');
+    return [eudiWallet, keyCapabilities, operations, integration, formats].filter(Boolean).join('');
   }
 
   function connectorWalletHref(walletId, options) {
@@ -4648,7 +4667,7 @@
     });
   }
 
-  /** Supported personal wallets accordion (the business wallet itself is a Key capabilities entry). */
+  /** Supported personal wallets accordion. */
   function buildConnectorWalletAccordionsHtml(connector, options) {
     const compatibleRows = connectorWalletRows(connector.compatibleWallets, options);
     if (!compatibleRows.length) return '';
@@ -4670,9 +4689,47 @@
     );
   }
 
+  function buildConnectorAdditionalProductInfoBodyHtml(connector, options) {
+    if (!connector) return '';
+    const linkRows = [];
+    if (catalogListingHasFullFields(connector, options)) {
+      function addRow(label, href, linkType) {
+        const row = buildWalletAdditionalProductLinkRow(
+          label,
+          href,
+          label,
+          null,
+          connectorSalesTrackAttrString(connector, linkType)
+        );
+        if (row) linkRows.push(row);
+      }
+      addRow('Product link', connector.website, 'product');
+      addRow('Documentation', connector.documentation, 'documentation');
+      addRow('Code Repository', connector.repository, 'code_repository');
+    }
+    const rows = [];
+    const offering = buildConnectorBusinessWalletNoteHtml(connector, options);
+    if (offering) rows.push(offering);
+    rows.push.apply(rows, linkRows);
+    if (!rows.length) return '';
+    return '<div class="fides-wallet-additional-product-info">' +
+      '<div class="fides-additional-product-links">' + rows.join('') + '</div></div>';
+  }
+
+  function connectorAdditionalProductInfoCount(connector, options) {
+    if (!connector) return 0;
+    let count = buildConnectorBusinessWalletNoteHtml(connector, options) ? 1 : 0;
+    if (!catalogListingHasFullFields(connector, options)) return count;
+    if (String(connector.website || '').trim()) count += 1;
+    if (String(connector.documentation || '').trim()) count += 1;
+    if (String(connector.repository || '').trim()) count += 1;
+    return count;
+  }
+
   function buildConnectorAccordionsHtml(connector, options) {
     const vocabulary = options && options.vocabulary;
     const technicalKv = buildConnectorTechnicalKvHtml(connector, vocabulary, options);
+    const additionalBody = buildConnectorAdditionalProductInfoBodyHtml(connector, options);
     const accordions = buildConnectorWalletAccordionsHtml(connector, options) +
       renderModalAccordion(
         'fides-accordion-connector-technical',
@@ -4680,53 +4737,62 @@
         icons.fileCheck,
         technicalKv ? '<div class="fides-wallet-technical-specs">' + technicalKv + '</div>' : '',
         true
+      ) +
+      renderModalAccordion(
+        'fides-accordion-connector-additional-product',
+        'Additional Product Information',
+        icons.book,
+        additionalBody,
+        false,
+        connectorAdditionalProductInfoCount(connector, options)
       );
     if (!accordions) return '';
     return '<div class="fides-use-case-modal-accordions">' + accordions + '</div>';
   }
 
   /**
-   * Links bar (same markup as the RP modal): website, documentation, code and playground buttons.
-   * Provider/organization-catalog link lives in the modal header, like the RP and wallet modals.
+   * Shown in Additional Product Information when this connector belongs to a business-wallet offering.
+   * Hidden when there is no wallet catalog link.
+   */
+  function buildConnectorBusinessWalletNoteHtml(connector, options) {
+    const reference = connectorBusinessWalletReference(connector);
+    if (!reference || !reference.id) return '';
+    const href = connectorWalletHref(reference.id, options);
+    if (!href) return '';
+    return '<div class="fides-additional-product-link-row">' +
+      '<span class="fides-additional-product-link-label">Business wallet' +
+      '<button type="button" class="fides-vocab-info fides-kv-glossary-link" data-note="This connector is part of the named business wallet suite. It is the issuer or verifier function of that wallet, not a separate product. The link opens the wallet in the catalog." data-vocab-label="Business wallet" aria-label="What this business wallet link means">i</button>' +
+      '</span>' +
+      '<a href="' + escapeHtml(href) + '" class="fides-modal-link-inline fides-additional-product-link">' +
+      escapeHtml(String(reference.name || reference.id)) + '</a></div>';
+  }
+
+  /**
+   * Top bar keeps the playground only. Website, documentation and code live under Additional Product Information.
    */
   function buildConnectorActionBarHtml(connector, options) {
-    if (!connector || !catalogListingHasFullFields(connector, options)) return '';
+    if (!connector) return '';
     const seen = new Set();
     const buttons = [];
-    function addButton(href, icon, smallText, strongText, matomoName, ariaLabel, salesLinkType, secondary) {
-      const url = String(href || '').trim();
-      if (!url) return;
-      const key = normalizeWalletLinkKey(url);
+    const playgrounds = arrayValues(connector.playgroundUrls);
+    playgrounds.forEach(function(url, index) {
+      const href = String(url || '').trim();
+      if (!href) return;
+      const key = normalizeWalletLinkKey(href);
       if (!key || seen.has(key)) return;
       seen.add(key);
       buttons.push(renderWalletAppStoreButton(
         'web',
-        icon,
-        smallText,
-        strongText,
-        url,
-        true,
-        matomoName,
-        ariaLabel,
-        secondary ? 'fides-rp-link-secondary' : '',
-        connectorSalesTrackAttrString(connector, salesLinkType)
-      ));
-    }
-    addButton(connector.website, icons.globeApp, 'Visit the', 'Website', 'Product website', 'Visit website', 'product', false);
-    addButton(connector.documentation, icons.book, 'Read the', 'Documentation', 'Documentation', 'Read documentation', 'documentation', true);
-    addButton(connector.repository, icons.github, 'View the', 'Code', 'Code Repository', 'View the code', 'code_repository', true);
-    const playgrounds = arrayValues(connector.playgroundUrls);
-    playgrounds.forEach(function(url, index) {
-      addButton(
-        url,
         icons.externalLink,
         'Try the',
         playgrounds.length > 1 ? 'Playground ' + (index + 1) : 'Playground',
+        href,
+        true,
         'Playground',
         'Try the playground',
-        'demo',
-        true
-      );
+        'fides-rp-link-secondary',
+        connectorSalesTrackAttrString(connector, 'demo')
+      ));
     });
     if (!buttons.length) return '';
     return '<div class="fides-wallet-capabilities fides-wallet-app-stores fides-rp-action-bar">' +

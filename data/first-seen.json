@@ -34,8 +34,8 @@
   "orbit-enterprise-connector": "2026-11-27T08:28:22.985Z",
   "credissuer-connector": "2026-11-27T08:28:22.985Z",
   "snapkyc-connector": "2026-11-27T08:28:22.985Z",
-  "scytales-eu-reference-wallet-connector": "2026-11-27T06:47:50.000Z",
   "sicpa-digital-trust-suite-connector": "2026-11-27T08:28:22.985Z",
   "swiyu-generic-issuer-connector": "2026-11-27T08:28:22.985Z",
-  "swiyu-generic-verifier-connector": "2026-11-27T08:28:22.985Z"
+  "swiyu-generic-verifier-connector": "2026-11-27T08:28:22.985Z",
+  "waltid-enterprise-stack": "2026-11-27T05:47:54.000Z"
 }

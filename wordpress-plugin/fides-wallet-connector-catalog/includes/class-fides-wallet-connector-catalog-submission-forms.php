@@ -49,7 +49,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
             'mediaImages'              => 'Screenshots or product images visitors see on your connector page. Upload a file or paste a URL — one per row (max 10).',
             'license'                  => 'Software license of the connector. The catalog shows open vs closed source based on this choice.',
             'licenseOther'             => 'Exact license name when none of the standard options apply. Required if you selected Other (max 100 characters).',
-            'walletRef'                => 'Optional: the business wallet from the Wallet Catalog that ships with or is part of this connector. Only business wallets of the same organization can be selected.',
+            'walletRef'                => 'The business wallet suite this connector belongs to. Only wallets of the same organization are listed. Leave empty when the connector is not part of a business wallet.',
             'walletCompatibility'      => 'Personal wallets from the Wallet Catalog that are known to work with this connector.',
             'vcFormat'                 => 'Credential formats the connector can issue or verify.',
             'issuanceProtocols'        => 'Protocols used to issue credentials. Required for issuer connectors.',

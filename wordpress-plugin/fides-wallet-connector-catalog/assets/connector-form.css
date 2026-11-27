@@ -926,8 +926,17 @@
   gap: 0.3rem;
 }
 
-.fides-use-case-form .fides-form-row > .fides-form-label-with-info > .fides-form-label {
+.fides-use-case-form .fides-form-row > .fides-form-label-with-info > .fides-form-label,
+.fides-use-case-form .fides-form-row > .fides-form-label-with-info > label {
   margin: 0;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.fides-form-grid-pair .fides-form-row select {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Subtle help trigger on submission forms (catalog filters use theme tokens). */

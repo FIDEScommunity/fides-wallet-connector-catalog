@@ -4,7 +4,7 @@
   "connectors": [
     {
       "id": "igrant-organisation-wallet-suite-connector",
-      "name": "Organisation Wallet Suite (Issuer & Verifier)",
+      "name": "Organisation Wallet Suite by iGrant.io",
       "description": "Issuer and verifier functions of the iGrant.io Organisation Wallet Suite, available on-premise or as multi-tenant PaaS. Issues credentials with OpenID4VCI 1.0 and verifies them with OpenID4VP 1.0 and DCQL, supporting SD-JWT VC, mdoc and W3C VC (JWT), with webhook notifications and OpenID Foundation HAIP 1.0 conformance testing.",
       "walletRef": {
         "walletCatalogId": "igrant-organization-wallet"

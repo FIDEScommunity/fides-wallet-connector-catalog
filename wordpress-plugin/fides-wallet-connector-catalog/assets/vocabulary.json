@@ -58,6 +58,13 @@
       "description": "EUDI Wallet Architecture and Reference Framework defining requirements and guidance for interoperable EUDI Wallets.",
       "url": "https://eudi.dev/3.0.0/main/"
     },
+    "EUDI Wallet": {
+      "description": "Whether the connector works with EUDI Wallets, and whether the provider acts as an eIDAS intermediary for relying parties."
+    },
+    "EUDI Wallet Connector": {
+      "description": "A connector that issues credentials to, or verifies presentations from, wallets that follow the EUDI Wallet Architecture and Reference Framework.",
+      "url": "https://eudi.dev/3.0.0/main/"
+    },
     "availability": {
       "description": "Whether the wallet is generally available to users or still in development."
     },
@@ -881,7 +888,7 @@
       "url": "https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/"
     },
     "Intermediary": {
-      "description": "A natural or legal person that, under Article 5b(10) of the European Digital Identity Regulation, interacts with Wallet Units on behalf of one or more relying parties to request and receive user attributes. An intermediary is itself deemed a Relying Party.",
+      "description": "A natural or legal person that, under Article 5b(10) of the European Digital Identity Regulation, interacts with Wallet Units on behalf of one or more relying parties to request and receive user attributes. An intermediary is itself deemed a Relying Party and shall not store data about the content of the transaction.",
       "url": "https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/"
     },
     "EUDI Wallet Trust Mark": {
@@ -2033,7 +2040,7 @@
       "description": "What a wallet connector lets applications do: issue credentials to wallets (issuer), verify credentials presented by wallets (verifier), or both."
     },
     "deploymentModel": {
-      "description": "How customers run the connector: vendor-hosted in the cloud (SaaS), on their own infrastructure (on-premises), or a combination of both (hybrid)."
+      "description": "Where the connector runs. Managed (SaaS) means the provider hosts it. On-premises means the customer runs it. A connector that does both matches both filters."
     },
     "SaaS": {
       "description": "Software as a service: the provider hosts and operates the connector in its own cloud, and customers integrate over the internet without running the software themselves."

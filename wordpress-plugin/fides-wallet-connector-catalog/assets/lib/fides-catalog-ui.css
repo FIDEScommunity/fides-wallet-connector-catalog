@@ -1401,7 +1401,7 @@
 
 .fides-additional-product-link-row {
   display: grid;
-  grid-template-columns: minmax(7rem, 9.5rem) minmax(0, 1fr);
+  grid-template-columns: minmax(8.75rem, 11.25rem) minmax(0, 1fr);
   gap: 0.65rem;
   align-items: baseline;
   padding: 0;
@@ -1409,6 +1409,11 @@
 }
 
 .fides-additional-product-link-label {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--fides-text-muted, #64748b);
@@ -1416,6 +1421,26 @@
 
 .fides-additional-product-link-label::after {
   content: ":";
+}
+
+.fides-additional-product-link-label .fides-vocab-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 1px solid var(--fides-border, #cbd5e1);
+  border-radius: 50%;
+  background: var(--fides-bg-secondary, #f8fafc);
+  color: var(--fides-text-muted, #64748b);
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .fides-additional-product-link {
@@ -1592,6 +1617,10 @@
   border-left-color: #22c55e;
 }
 
+.fides-wallet-technical-specs .fides-kv-section[data-section="eudiWallet"] .fides-kv-section-title {
+  border-left-color: #2563eb;
+}
+
 .fides-wallet-key-capabilities {
   padding-top: 0.15rem;
 }
@@ -1693,6 +1722,7 @@
   white-space: nowrap;
 }
 
+.fides-modal-overlay .fides-kv-key .fides-kv-glossary-link,
 .fides-modal-overlay .fides-kv-val .fides-kv-glossary-link,
 .fides-modal-overlay .fides-wallet-check-group-wrap .fides-kv-glossary-link {
   display: inline;
@@ -1712,6 +1742,8 @@
   text-underline-offset: 2px;
 }
 
+.fides-modal-overlay .fides-kv-key .fides-kv-glossary-link:hover,
+.fides-modal-overlay .fides-kv-key .fides-kv-glossary-link:focus-visible,
 .fides-modal-overlay .fides-kv-val .fides-kv-glossary-link:hover,
 .fides-modal-overlay .fides-kv-val .fides-kv-glossary-link:focus-visible,
 .fides-modal-overlay .fides-wallet-check-group-wrap .fides-kv-glossary-link:hover,

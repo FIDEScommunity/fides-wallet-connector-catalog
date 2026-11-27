@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: Apache-2.0
 
 Searchable wallet connector catalog with shared modal, SSR, SEO, sitemap, query deeplinks, and pretty detail URLs.
@@ -18,6 +18,12 @@ Supported deeplinks:
 * `/connector/<id>/`
 
 == Changelog ==
+
+= 1.2.2 =
+* Listing filters: EUDI Wallet is a filter group at the top, with EUDI Wallet Connector (on by default) and eIDAS Intermediary. Removed the quick-filter row for those options, plus organization, status, credential status, VC format, interop profile, service model, the eIDAS role group, and the "Added last 30 days" quick filter.
+* Deployment is two checkboxes, Managed (SaaS) and On-premises. A hybrid connector matches both.
+* Filter groups are ordered EUDI Wallet, Capabilities, Deployment Model (those three open by default), Backend Integration, Frontend Integration, Country, License.
+* Connector modal: eIDAS and EUDI Wallet is the first block inside Specifications, ahead of Key capabilities, and includes the eIDAS roles and certificate management. A Business wallet field in Additional Product Information links to the suite this connector belongs to. Integration shows every backend and frontend option. The EUDI Wallet filter selection counts toward the active-filter indicator.
 
 = 1.2.1 =
 * Renamed "Compatible personal wallets" to "Supported personal wallets" (modal, forms, validation messages).
