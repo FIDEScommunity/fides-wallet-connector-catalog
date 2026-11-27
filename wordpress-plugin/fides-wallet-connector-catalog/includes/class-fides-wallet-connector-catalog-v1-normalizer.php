@@ -20,6 +20,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
 
         const LIMIT_NAME           = 150;
         const LIMIT_DESCRIPTION    = 2000;
+        const LIMIT_PRICING        = 1000;
         const LIMIT_LICENSE_OTHER  = 100;
         const LIMIT_PLAYGROUND_URLS = 10;
         const LIMIT_MEDIA_VIDEOS   = 3;
@@ -120,6 +121,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
             'id',
             'name',
             'description',
+            'pricing',
             'walletRef',
             'media',
             'logo',
@@ -153,6 +155,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
             return array(
                 'name'           => self::LIMIT_NAME,
                 'description'    => self::LIMIT_DESCRIPTION,
+                'pricing'        => self::LIMIT_PRICING,
                 'licenseOther'   => self::LIMIT_LICENSE_OTHER,
                 'playgroundUrls' => self::LIMIT_PLAYGROUND_URLS,
                 'mediaVideos'    => self::LIMIT_MEDIA_VIDEOS,
@@ -308,6 +311,17 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
                 $errors[] = sprintf('Description must be at most %d characters.', self::LIMIT_DESCRIPTION);
             } else {
                 $out['description'] = $description;
+            }
+
+            // Pricing (optional, full listings only; truncated like the wallet catalog).
+            $pricing = self::plain_textarea($input['pricing'] ?? '');
+            if ($pricing !== '') {
+                if (self::strlen($pricing) > self::LIMIT_PRICING) {
+                    $pricing = function_exists('mb_substr')
+                        ? mb_substr($pricing, 0, self::LIMIT_PRICING, 'UTF-8')
+                        : substr($pricing, 0, self::LIMIT_PRICING);
+                }
+                $out['pricing'] = $pricing;
             }
 
             // Optional URLs.

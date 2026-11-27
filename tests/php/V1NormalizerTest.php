@@ -239,4 +239,15 @@ final class V1NormalizerTest extends TestCase {
             }
         }
     }
+
+    public function test_pricing_is_optional_and_truncated_to_1000_characters(): void {
+        $empty = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($this->issuer(array('pricing' => '   ')), $this->context());
+        $this->assertSame(array(), $empty['errors']);
+        $this->assertArrayNotHasKey('pricing', $empty['connector']);
+
+        $long = str_repeat('a', 1200);
+        $result = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($this->issuer(array('pricing' => $long)), $this->context());
+        $this->assertSame(array(), $result['errors']);
+        $this->assertSame(1000, strlen($result['connector']['pricing']));
+    }
 }

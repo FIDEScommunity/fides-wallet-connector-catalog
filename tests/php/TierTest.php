@@ -55,6 +55,7 @@ final class TierTest extends TestCase {
             'website'       => 'https://acme.example/connect',
             'documentation' => 'https://acme.example/docs',
             'repository'    => 'https://github.com/acme/connect',
+            'pricing'       => 'Enterprise pricing on request.',
             'media'         => array('videos' => array('https://www.youtube.com/watch?v=abc'), 'images' => array('https://acme.example/shot.png')),
         );
     }
@@ -62,7 +63,7 @@ final class TierTest extends TestCase {
     public function test_community_create_strips_pro_fields_and_truncates_description(): void {
         $out = Fides_Wallet_Connector_Catalog_Tier::constrain_submission($this->submission(), 'org:acme', null);
         $this->assertSame(200, strlen($out['description']));
-        foreach (array('website', 'documentation', 'repository', 'media') as $key) {
+        foreach (array('website', 'documentation', 'repository', 'pricing', 'media') as $key) {
             $this->assertArrayNotHasKey($key, $out);
         }
         // Logo is not a Pro field (same as the wallet catalog).
@@ -79,6 +80,7 @@ final class TierTest extends TestCase {
         $this->assertSame('https://published.example', $out['website']);
         $this->assertArrayNotHasKey('documentation', $out);
         $this->assertArrayNotHasKey('repository', $out);
+        $this->assertArrayNotHasKey('pricing', $out);
     }
 
     public function test_community_update_does_not_copy_organization_website_fallback_into_the_connector(): void {
@@ -116,6 +118,7 @@ final class TierTest extends TestCase {
         $this->assertArrayNotHasKey('documentation', $out);
         $this->assertArrayNotHasKey('repository', $out);
         $this->assertArrayNotHasKey('media', $out);
+        $this->assertArrayNotHasKey('pricing', $out);
         $this->assertSame(200, strlen($out['description']));
     }
 

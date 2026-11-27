@@ -84,6 +84,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Adapter')) {
                         'orgId'                     => 'Organization',
                         'name'                      => 'Connector name',
                         'description'               => 'Description',
+                        'pricing'                   => 'Pricing',
                         'walletRef.walletCatalogId' => 'Business wallet reference',
                         'logo'                      => 'Logo URL',
                         'website'                   => 'Website',

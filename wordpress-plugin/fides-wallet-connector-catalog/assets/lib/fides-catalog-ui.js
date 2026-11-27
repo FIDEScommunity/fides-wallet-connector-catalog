@@ -4667,15 +4667,11 @@
     });
   }
 
-  /** Supported personal wallets accordion. */
+  /** Supported personal wallets accordion. Always shown, with a placeholder when none are linked. */
   function buildConnectorWalletAccordionsHtml(connector, options) {
     const compatibleRows = connectorWalletRows(connector.compatibleWallets, options);
-    if (!compatibleRows.length) return '';
-    return renderModalAccordion(
-      'fides-accordion-connector-compatible-wallets',
-      'Supported personal wallets',
-      icons.wallet,
-      buildModalEntityTableHtml({
+    const body = compatibleRows.length
+      ? buildModalEntityTableHtml({
         rows: compatibleRows,
         nameColumnLabel: 'Supported wallet',
         organizationColumnLabel: 'Provider',
@@ -4683,7 +4679,13 @@
         sameWindowLinks: true,
         ariaLabel: 'Supported personal wallets',
         options: options || {}
-      }),
+      })
+      : '<p class="fides-accordion-body-text fides-accordion-body-text--muted">Not provided.</p>';
+    return renderModalAccordion(
+      'fides-accordion-connector-compatible-wallets',
+      'Supported personal wallets',
+      icons.wallet,
+      body,
       true,
       compatibleRows.length
     );
@@ -4730,6 +4732,7 @@
     const vocabulary = options && options.vocabulary;
     const technicalKv = buildConnectorTechnicalKvHtml(connector, vocabulary, options);
     const additionalBody = buildConnectorAdditionalProductInfoBodyHtml(connector, options);
+    const pricingBody = buildConnectorPricingBodyHtml(connector, options);
     const accordions = buildConnectorWalletAccordionsHtml(connector, options) +
       renderModalAccordion(
         'fides-accordion-connector-technical',
@@ -4745,6 +4748,13 @@
         additionalBody,
         false,
         connectorAdditionalProductInfoCount(connector, options)
+      ) +
+      renderModalAccordion(
+        'fides-accordion-connector-pricing',
+        'Pricing',
+        icons.tag,
+        pricingBody,
+        false
       );
     if (!accordions) return '';
     return '<div class="fides-use-case-modal-accordions">' + accordions + '</div>';
@@ -4794,10 +4804,75 @@
         connectorSalesTrackAttrString(connector, 'demo')
       ));
     });
-    if (!buttons.length) return '';
+    if (!buttons.length) {
+      return '<div class="fides-wallet-capabilities fides-wallet-app-stores fides-rp-action-bar">' +
+        '<span class="fides-wallet-capabilities-label">Links</span>' +
+        '<div class="fides-wallet-capabilities-list fides-modal-app-stores">' +
+        '<span class="fides-modal-not-provided">Playground link not provided.</span></div></div>';
+    }
     return '<div class="fides-wallet-capabilities fides-wallet-app-stores fides-rp-action-bar">' +
       '<span class="fides-wallet-capabilities-label">Links</span>' +
       '<div class="fides-wallet-capabilities-list fides-modal-app-stores">' + buttons.join('') + '</div></div>';
+  }
+
+  function buildConnectorPricingBodyHtml(connector, options) {
+    if (!walletListingTierIsPro(connector, options)) return '';
+    const text = connector && connector.pricing ? String(connector.pricing).trim() : '';
+    if (!text) {
+      return '<p class="fides-accordion-body-text fides-accordion-body-text--muted">No pricing information provided.</p>';
+    }
+    return '<p class="fides-accordion-body-text">' + escapeHtml(text) + '</p>';
+  }
+
+  function buildConnectorMediaPlaceholderHtml() {
+    return '<div class="fides-use-case-modal-media fides-use-case-modal-media-empty">' +
+      '<div class="fides-use-case-modal-media-frame"><p class="fides-modal-media-placeholder">Media not provided.</p></div></div>';
+  }
+
+  function buildConnectorHeroSectionHtml(connector, options) {
+    const description = connector && connector.description ? String(connector.description).trim() : '';
+    let mediaHtml = '';
+    if (walletListingTierIsPro(connector, options)) {
+      const slides = buildWalletModalMediaSlides(connector);
+      if (slides.length) mediaHtml = renderModalMediaCarouselHtml(slides, 'Connector media');
+    }
+    if (!mediaHtml) mediaHtml = buildConnectorMediaPlaceholderHtml();
+    const descriptionHtml = description
+      ? '<div class="fides-use-case-modal-copy">' +
+        '<p class="fides-modal-description fides-modal-description--clamp" data-connector-description>' + escapeHtml(description) + '</p>' +
+        '<button type="button" class="fides-description-read-more" data-description-more hidden>Read more</button></div>'
+      : '';
+    return '<section class="fides-use-case-modal-hero has-media">' + descriptionHtml + mediaHtml + '</section>';
+  }
+
+  function initConnectorDescriptionClamp() {
+    const overlay = document.getElementById('fides-modal-overlay');
+    if (!overlay) return;
+    const reveal = function () {
+      overlay.querySelectorAll('[data-connector-description]').forEach(function (paragraph) {
+        const button = paragraph.parentElement && paragraph.parentElement.querySelector('[data-description-more]');
+        if (!button || button.dataset.bound === '1') return;
+        const hero = paragraph.closest('.fides-use-case-modal-hero');
+        const media = hero && hero.querySelector('.fides-use-case-modal-media');
+        const mediaHeight = media ? media.getBoundingClientRect().height : 0;
+        const lineHeight = parseFloat(window.getComputedStyle(paragraph).lineHeight) || 24;
+        const linesBesideMedia = Math.max(1, Math.floor((mediaHeight || lineHeight * 8) / lineHeight));
+        paragraph.style.webkitLineClamp = String(linesBesideMedia);
+        if (paragraph.scrollHeight <= paragraph.clientHeight + 2) return;
+        button.hidden = false;
+        const buttonSpace = button.offsetHeight + (parseFloat(window.getComputedStyle(button).marginTop) || 0);
+        const lines = Math.max(1, Math.floor(((mediaHeight || lineHeight * 8) - buttonSpace) / lineHeight));
+        paragraph.style.webkitLineClamp = String(lines);
+        button.dataset.bound = '1';
+        button.addEventListener('click', function () {
+          paragraph.classList.remove('fides-modal-description--clamp');
+          paragraph.style.webkitLineClamp = '';
+          button.hidden = true;
+        });
+      });
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(reveal);
+    else reveal();
   }
 
   function openConnectorModal(connector, options) {
@@ -4819,7 +4894,7 @@
     const shareButtonHtml = buildModalShareButtonHtml(options, 'connector');
     const editActionHtml = buildConnectorEditActionHtml(connector, options);
     const listingHeaderBadge = buildCatalogListingHeaderBadgeHtml(connector, options);
-    const heroSectionHtml = buildWalletHeroSectionHtml(connector, options);
+    const heroSectionHtml = buildConnectorHeroSectionHtml(connector, options);
     const modalHtml = '<div class="fides-modal-overlay fides-modal-overlay--rp fides-modal-overlay--wallet fides-modal-overlay--connector" id="fides-modal-overlay" data-theme="' + escapeHtml(theme) + '">' +
       '<div class="fides-modal" role="dialog" aria-modal="true">' +
       '<div class="fides-modal-header"><div class="fides-modal-header-content">' +
@@ -4843,6 +4918,7 @@
     if (options && typeof options.onOpen === 'function') options.onOpen(connector);
     initModalAccordions();
     initModalMediaCarousels();
+    initConnectorDescriptionClamp();
     initWalletTechnicalGlossaryLinks(options || {});
     attachModalRating(overlay, 'connector', connector.id, options || {}, connector);
     return true;

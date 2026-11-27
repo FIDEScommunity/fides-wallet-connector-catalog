@@ -134,6 +134,7 @@
     "fides-connector-website",
     "fides-connector-documentation",
     "fides-connector-repository",
+    "fides-connector-pricing",
   ];
 
   function proBadgeHtml() {
@@ -506,6 +507,11 @@
             ${helpHtml("repository")}
             <input id="fides-connector-repository" name="repository" type="url" placeholder="https://github.com/…" />
           </div>
+        </div>
+        <div class="fides-form-row fides-form-section--pro-tier" data-row="pricing">
+          <label for="fides-connector-pricing" data-pro-label="Pricing">${labelWithProIfNeeded("Pricing", true)}</label>
+          ${helpHtml("pricing")}
+          <textarea id="fides-connector-pricing" name="pricing" rows="3" maxlength="${Number(limits.pricing) || 1000}" placeholder="e.g. Free for citizens. Enterprise pricing on request."></textarea>
         </div>
         <div class="fides-form-row" data-row="playgroundUrls">
           <label>Playground URLs</label>
@@ -1413,6 +1419,7 @@
     setVal("#fides-connector-website", data.website);
     setVal("#fides-connector-documentation", data.documentation);
     setVal("#fides-connector-repository", data.repository);
+    setVal("#fides-connector-pricing", data.pricing);
     setVal("#fides-connector-license", data.license || "");
     setVal("#fides-connector-license-other", data.licenseOther);
     setVal("#fides-connector-certificate-management", data.certificateManagement || "");
@@ -1459,7 +1466,7 @@
       walletCompatibility: compatSelected.slice(),
       playgroundUrls: playgroundRowsState.map((entry) => String(entry.url || "").trim()).filter(Boolean),
     };
-    ["logo", "website", "documentation", "repository"].forEach((key) => {
+    ["logo", "website", "documentation", "repository", "pricing"].forEach((key) => {
       const value = val(`#fides-connector-${key}`);
       if (value) payload[key] = value;
     });

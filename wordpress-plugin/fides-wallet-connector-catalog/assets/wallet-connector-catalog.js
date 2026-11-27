@@ -139,7 +139,6 @@
   };
 
   let connectors = [];
-  let filterFacets = null;
   let ratingSummariesById = Object.create(null);
   let mobileFiltersController = null;
   let catalogLoadMeta = { showStaleNotice: false, remoteFailed: false, snapshotDate: '' };
@@ -490,22 +489,27 @@
     return haystack.indexOf(filters.search.toLowerCase()) !== -1;
   }
 
-  function matchesConnector(connector) {
+  // skip is the facet whose own selection must not affect its option counts.
+  function matchesConnectorExcept(connector, skip) {
     if (filters.ids.length && filters.ids.indexOf(connector.id) === -1) return false;
     if (!matchesSearch(connector)) return false;
-    if (filters.eudi && !isEudiConnector(connector)) return false;
-    if (filters.rpIntermediary && !isRpIntermediary(connector)) return false;
-    if (TIER_UI_ENABLED && filters.officialOnly && !tierIsPro(connector)) return false;
-    if (filters.openSource !== null && Boolean(connector.openSource) !== filters.openSource) return false;
+    if (skip !== 'eudi' && filters.eudi && !isEudiConnector(connector)) return false;
+    if (skip !== 'rpIntermediary' && filters.rpIntermediary && !isRpIntermediary(connector)) return false;
+    if (TIER_UI_ENABLED && skip !== 'officialOnly' && filters.officialOnly && !tierIsPro(connector)) return false;
+    if (skip !== 'license' && filters.openSource !== null && Boolean(connector.openSource) !== filters.openSource) return false;
     for (let i = 0; i < FACET_GROUPS.length; i += 1) {
       const group = FACET_GROUPS[i];
-      if (group.special) continue;
+      if (group.special || skip === group.key) continue;
       const selected = filters[group.key];
       if (!selected.length) continue;
       const own = group.values(connector);
       if (!selected.some(function (value) { return own.indexOf(value) !== -1; })) return false;
     }
     return true;
+  }
+
+  function matchesConnector(connector) {
+    return matchesConnectorExcept(connector, '');
   }
 
   // ---- Explore ordering: deterministic daily shuffle inside quality bands (same idea as the wallet catalog) ----
@@ -580,19 +584,22 @@
     return filtered.sort(compareName);
   }
 
-  // Counts per option over the whole catalog (computed once after load, like the wallet catalog).
+  // Option counts respect the other active filters. Poland stays at 0 while EUDI
+  // excludes the only Polish connector, instead of advertising a result that cannot appear.
   function computeFilterFacets(list) {
     const facets = { eudi: 0, rpIntermediary: 0, officialOnly: 0, license: { true: 0, false: 0 } };
     FACET_GROUPS.forEach(function (group) {
       if (!group.special) facets[group.key] = {};
     });
     list.forEach(function (connector) {
-      if (isEudiConnector(connector)) facets.eudi += 1;
-      if (isRpIntermediary(connector)) facets.rpIntermediary += 1;
-      if (tierIsPro(connector)) facets.officialOnly += 1;
-      facets.license[Boolean(connector.openSource)] += 1;
+      if (matchesConnectorExcept(connector, 'eudi') && isEudiConnector(connector)) facets.eudi += 1;
+      if (matchesConnectorExcept(connector, 'rpIntermediary') && isRpIntermediary(connector)) facets.rpIntermediary += 1;
+      if (matchesConnectorExcept(connector, 'officialOnly') && tierIsPro(connector)) facets.officialOnly += 1;
+      if (matchesConnectorExcept(connector, 'license')) {
+        facets.license[Boolean(connector.openSource)] += 1;
+      }
       FACET_GROUPS.forEach(function (group) {
-        if (group.special) return;
+        if (group.special || !matchesConnectorExcept(connector, group.key)) return;
         group.values(connector).forEach(function (value) {
           facets[group.key][value] = (facets[group.key][value] || 0) + 1;
         });
@@ -885,10 +892,20 @@
       options = checkbox('eudi', 'true', filters.eudi, 'EUDI Wallet Connector', facets.eudi) +
         checkbox('rpIntermediary', 'true', filters.rpIntermediary, 'eIDAS Intermediary', facets.rpIntermediary);
     } else if (group.special === 'license') {
-      options = checkbox('openSource', 'true', filters.openSource === true, 'Open Source', facets.license.true) +
-        checkbox('openSource', 'false', filters.openSource === false, 'Proprietary', facets.license.false);
+      const licenseOptions = [];
+      if ((facets.license.true || 0) > 0 || filters.openSource === true) {
+        licenseOptions.push(checkbox('openSource', 'true', filters.openSource === true, 'Open Source', facets.license.true || 0));
+      }
+      if ((facets.license.false || 0) > 0 || filters.openSource === false) {
+        licenseOptions.push(checkbox('openSource', 'false', filters.openSource === false, 'Proprietary', facets.license.false || 0));
+      }
+      if (!licenseOptions.length) return '';
+      options = licenseOptions.join('');
     } else {
-      const values = groupOptionValues(group);
+      const values = groupOptionValues(group).filter(function (value) {
+        const count = facets[group.key][value] || 0;
+        return count > 0 || filters[group.key].indexOf(value) !== -1;
+      });
       if (!values.length) return '';
       options = values.map(function (value) {
         const labelHtml = group.country
@@ -960,7 +977,7 @@
     const visible = visibleSlice(filtered);
     const metrics = getCatalogMetrics(filtered);
     const activeCount = getActiveFilterCount();
-    const facets = filterFacets || computeFilterFacets(connectors);
+    const facets = computeFilterFacets(connectors);
 
     const prevSearch = document.getElementById('fides-search-input');
     const wasSearchFocused = prevSearch && document.activeElement === prevSearch;
@@ -1549,7 +1566,6 @@
       await loadConnectorRatingSummaries(connectors).catch(function (error) {
         if (window.console) console.warn('Failed to load connector likes:', error.message);
       });
-      filterFacets = computeFilterFacets(connectors);
     }
 
     readQueryParams();

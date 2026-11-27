@@ -93,6 +93,12 @@
           "minLength": 1,
           "maxLength": 2000
         },
+        "pricing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "How the connector is priced. Published on full listings only, same as the Wallet Catalog pricing field."
+        },
         "catalogTier": {
           "type": "string",
           "enum": ["Community", "Pro"],

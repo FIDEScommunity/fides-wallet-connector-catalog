@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: Apache-2.0
 
 Searchable wallet connector catalog with shared modal, SSR, SEO, sitemap, query deeplinks, and pretty detail URLs.
@@ -18,6 +18,12 @@ Supported deeplinks:
 * `/connector/<id>/`
 
 == Changelog ==
+
+= 1.2.3 =
+* Filter counts follow the other active filters. A country with no EUDI connector no longer shows a count while the EUDI Wallet Connector filter is on.
+* Pricing, same as the business wallet: optional Pro field (max 1000 characters) in the schema, forms and modal. Empty full listings say "No pricing information provided."
+* The connector modal always shows Supported personal wallets, the playground link and a media box. Empty values say "Not provided.", "Playground link not provided." and "Media not provided."
+* A long description is clamped to the media box height, with Read more for the rest.
 
 = 1.2.2 =
 * Listing filters: EUDI Wallet is a filter group at the top, with EUDI Wallet Connector (on by default) and eIDAS Intermediary. Removed the quick-filter row for those options, plus organization, status, credential status, VC format, interop profile, service model, the eIDAS role group, and the "Added last 30 days" quick filter.

@@ -44,6 +44,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
             'website'                  => 'Official product page. Leave empty to use the organization website.',
             'documentation'            => 'Link to technical or product documentation — API references and integration guides.',
             'repository'               => 'Public source code repository, if applicable — for example GitHub or GitLab.',
+            'pricing'                  => 'Explain how this connector is priced — free, subscription tiers, per-seat, enterprise quotes, and so on. Shown on your public listing to help evaluators compare options (max 1000 characters).',
             'playgroundUrls'           => 'Public sandboxes or demo environments where developers can try the connector. One URL per row.',
             'mediaVideos'              => 'Short product demos embedded on your public listing. Paste YouTube or Vimeo links — one per row (max 3).',
             'mediaImages'              => 'Screenshots or product images visitors see on your connector page. Upload a file or paste a URL — one per row (max 10).',

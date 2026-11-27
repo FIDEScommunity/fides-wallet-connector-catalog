@@ -19,6 +19,8 @@ export interface SourceConnector {
   id: string;
   name: string;
   description: string;
+  /** How the connector is priced. Full listings only, same as the Wallet Catalog. */
+  pricing?: string;
   walletRef?: WalletReference;
   media?: ConnectorMedia;
   logo?: string;

@@ -967,6 +967,50 @@
   overflow-wrap: anywhere;
 }
 
+.fides-modal-description--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fides-description-read-more {
+  margin-top: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fides-accent, #2563eb);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fides-description-read-more:hover,
+.fides-description-read-more:focus-visible {
+  text-decoration: underline;
+}
+
+.fides-modal-not-provided {
+  color: var(--fides-text-secondary, #94a3b8);
+  font-size: 0.875rem;
+}
+
+.fides-use-case-modal-media.fides-use-case-modal-media-empty {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.fides-modal-media-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.9375rem;
+}
+
 .fides-use-case-modal-media-wrap {
   --fides-media-height: 240px;
   min-width: 0;
@@ -2421,7 +2465,9 @@
 .fides-modal-overlay[data-theme="fides"] .fides-modal-provider,
 .fides-modal-overlay[data-theme="light"] .fides-modal-provider,
 .fides-modal-overlay[data-theme="fides"] .fides-modal-description,
-.fides-modal-overlay[data-theme="light"] .fides-modal-description {
+.fides-modal-overlay[data-theme="light"] .fides-modal-description,
+.fides-modal-overlay[data-theme="fides"] .fides-modal-not-provided,
+.fides-modal-overlay[data-theme="light"] .fides-modal-not-provided {
   color: #374151;
 }
 
