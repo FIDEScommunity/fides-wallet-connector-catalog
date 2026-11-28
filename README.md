@@ -17,6 +17,12 @@ The crawler validates source JSON against the v1 schema and checks Organization 
 
 See [the contract](docs/CONTRACT.md) for product-boundary and reference rules.
 
+## Public API
+
+Prepared, not deployed. `GET /api/public/connector` and `GET /api/public/connector/{id}` read `data/aggregated.json` (Vercel copies it to `lib/aggregated.deploy.json` at build time). OpenAPI is `GET /api/public/api-docs`.
+
+Leave this project undeployed, and leave `FIDES_WALLET_CONNECTOR_CATALOG_ORIGIN` unset on the API gateway, until `https://fides.community/ecosystem-explorer/wallet-connectors/` and `/connector/{id}/` exist. The gateway then proxies the same paths and registers `search_connectors` / `get_connector`.
+
 ## GitHub Actions configuration
 
 The `wp-submissions-sync` workflow needs this repository configuration (not stored in the repo):

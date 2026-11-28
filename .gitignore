@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Staged by vercel.json so the public API can read the aggregate in the function bundle.
+lib/aggregated.deploy.json
 .DS_Store
 .phpunit.cache/
 
