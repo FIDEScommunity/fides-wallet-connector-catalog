@@ -19,6 +19,9 @@ Supported deeplinks:
 
 == Changelog ==
 
+= Unreleased =
+* Listing: "Learn more" link above the catalog that opens the Learn article "How do wallet connectors work?". The URL is environment-dependent: default `home_url('/learn/topics/for-businesses/how-do-wallet-connectors-work/')`, override with the option `fides_wallet_connector_learn_url` (full URL or site path) or the filter `fides_wallet_connector_catalog_learn_url`.
+
 = 1.3.0 =
 * Data model simplification. Deployment is now two checkboxes (Hosted (SaaS) and On-premises; both means hybrid, stored in the same deploymentModel field as before).
 * Service models are replaced by one Managed service flag (managedService): the provider runs issuance and/or verification on behalf of the customer. It is only asked for SaaS and hybrid, and eIDAS roles (rp_intermediary, eaa_provider, qeaa_provider) now require it. Stored submissions with the old serviceModels list are converted automatically.

@@ -3861,3 +3861,18 @@ span.fides-tag.platform {
     display: none;
   }
 }
+
+/* "Learn more" link above the listing (points to the Learn article about wallet connectors). */
+.fides-wallet-connector-catalog__learn {
+  margin: 0 0 1rem;
+}
+.fides-wallet-connector-catalog__learn-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.fides-wallet-connector-catalog__learn-link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
