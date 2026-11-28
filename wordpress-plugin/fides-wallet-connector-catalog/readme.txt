@@ -19,6 +19,9 @@ Supported deeplinks:
 
 == Changelog ==
 
+= Unreleased =
+* Listing: "Learn more" link above the catalog that opens the Learn article "How do wallet connectors work?". The URL is environment-dependent: default `home_url('/learn/topics/for-businesses/how-do-wallet-connectors-work/')`, override with the option `fides_wallet_connector_learn_url` (full URL or site path) or the filter `fides_wallet_connector_catalog_learn_url`.
+
 = 1.2.3 =
 * Filter counts follow the other active filters. A country with no EUDI connector no longer shows a count while the EUDI Wallet Connector filter is on.
 * Pricing, same as the business wallet: optional Pro field (max 1000 characters) in the schema, forms and modal. Empty full listings say "No pricing information provided."

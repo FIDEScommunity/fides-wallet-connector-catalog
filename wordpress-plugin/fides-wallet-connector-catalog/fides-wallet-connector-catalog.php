@@ -19,6 +19,9 @@ define('FIDES_WALLET_CONNECTOR_CATALOG_URL', plugin_dir_url(__FILE__));
 /** Default site path of the page hosting [fides_wallet_connector_update_form]. */
 define('FIDES_WALLET_CONNECTOR_CATALOG_DEFAULT_UPDATE_FORM_PATH', '/wallet-connectors-update/');
 
+/** Default site path of the Learn article behind the catalog "Learn more" link. */
+define('FIDES_WALLET_CONNECTOR_CATALOG_DEFAULT_LEARN_PATH', '/learn/topics/for-businesses/how-do-wallet-connectors-work/');
+
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-ssr.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-v1-normalizer.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-tier.php';
@@ -38,6 +41,40 @@ function fides_wallet_connector_catalog_update_form_url(): string {
         return esc_url_raw($option);
     }
     return home_url(FIDES_WALLET_CONNECTOR_CATALOG_DEFAULT_UPDATE_FORM_PATH);
+}
+
+/**
+ * Resolve the Learn article URL for the "Learn more" link.
+ *
+ * Environment-dependent: the Learn base path differs per site (live and staging use /learn/, the local
+ * pilot uses /fides-design-pilot/learn/). Override with the option fides_wallet_connector_learn_url (full URL
+ * or site path) or the filter fides_wallet_connector_catalog_learn_url. Without either, home_url() plus the default path.
+ */
+function fides_wallet_connector_catalog_learn_url(): string {
+    $option = trim((string) get_option('fides_wallet_connector_learn_url', ''));
+    if ($option !== '') {
+        $url = $option[0] === '/' ? home_url($option) : esc_url_raw($option);
+    } else {
+        $url = home_url(FIDES_WALLET_CONNECTOR_CATALOG_DEFAULT_LEARN_PATH);
+    }
+    $filtered = apply_filters('fides_wallet_connector_catalog_learn_url', $url);
+    return is_string($filtered) ? $filtered : $url;
+}
+
+/**
+ * Markup of the "Learn more" link shown above the listing (outside the JS root, so it survives re-rendering).
+ */
+function fides_wallet_connector_catalog_learn_more_html(): string {
+    $url = fides_wallet_connector_catalog_learn_url();
+    if ($url === '') {
+        return '';
+    }
+    return sprintf(
+        '<p class="fides-wallet-connector-catalog__learn"><a class="fides-wallet-connector-catalog__learn-link" href="%1$s" aria-label="%3$s">%2$s</a></p>',
+        esc_url($url),
+        esc_html__('Learn more →', 'fides-wallet-connector-catalog'),
+        esc_attr__('Learn more about how wallet connectors work', 'fides-wallet-connector-catalog')
+    );
 }
 
 function fides_wallet_connector_catalog_register_assets(): void {
@@ -141,7 +178,7 @@ function fides_wallet_connector_catalog_shortcode($atts): string {
     if ($initial === '') {
         $initial = '<div class="fides-loading"><div class="fides-spinner"></div><p>Loading wallet connector catalog…</p></div>';
     }
-    return sprintf(
+    return fides_wallet_connector_catalog_learn_more_html() . sprintf(
         '<div id="fides-wallet-connector-catalog-root" class="fides-wallet-connector-catalog" data-theme="%1$s" data-show-filters="%2$s" data-show-search="%3$s" data-columns="%5$s">%4$s</div>',
         esc_attr((string) $atts['theme']),
         esc_attr((string) $atts['show_filters']),

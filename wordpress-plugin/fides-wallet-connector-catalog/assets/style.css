@@ -3836,3 +3836,18 @@ span.fides-tag.platform {
 .fides-wallet-connector-catalog .fides-wallet-grid[data-view="list"] .fides-wallet-card {
   grid-template-columns: 32px 2fr minmax(54px, 64px) 3fr minmax(130px, 170px) minmax(84px, 108px);
 }
+
+/* "Learn more" link above the listing (points to the Learn article about wallet connectors). */
+.fides-wallet-connector-catalog__learn {
+  margin: 0 0 1rem;
+}
+.fides-wallet-connector-catalog__learn-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.fides-wallet-connector-catalog__learn-link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
