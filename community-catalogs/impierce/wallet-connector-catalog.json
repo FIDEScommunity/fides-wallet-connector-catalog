@@ -1,0 +1,69 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:impierce",
+  "connectors": [
+    {
+      "id": "unicore",
+      "name": "UniCore",
+      "description": "Open-source identity agent that connects existing systems with EUDI Wallets and exposes credential issuance, holding and verification through a REST API.",
+      "website": "https://www.impierce.com/product/unicore",
+      "documentation": "https://docs.impierce.com/unicore/",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    },
+    {
+      "id": "unitrust",
+      "name": "UniTrust",
+      "description": "UniTrust gives your organisation one place to issue, verify and manage credentials, connect with trusted partners and lead your own trust ecosystem.",
+      "website": "https://www.impierce.com/product/unitrust",
+      "documentation": "https://www.impierce.com/legal/unitrust-terms-of-service",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "hybrid",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "walletRef": {
+        "walletCatalogId": "impierce-unitrust"
+      }
+    }
+  ]
+}
