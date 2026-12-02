@@ -60,5 +60,6 @@
   "eu-age-verification-blueprint-issuer-verifier-backend": "2026-11-25T19:41:35.000Z",
   "namirial-wallet-gateway": "2026-12-02T20:01:11.000Z",
   "certsign-eudi-verifier": "2026-12-02T20:01:15.000Z",
-  "passportreader": "2026-12-02T20:01:18.000Z"
+  "passportreader": "2026-12-02T20:01:18.000Z",
+  "idakto-verifier": "2026-12-02T20:01:23.000Z"
 }
