@@ -1,0 +1,39 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:namirial",
+  "connectors": [
+    {
+      "id": "namirial-wallet-gateway",
+      "name": "Namirial Wallet Gateway",
+      "description": "Connect existing systems through an API to issue and verify wallet credentials and attributes in EUDI workflows such as onboarding, KYC or strong authentication.",
+      "website": "https://www.namirial.com/en/wallet/wallet-gateway/",
+      "documentation": "https://playground.france-identite.gouv.fr/doc/marketplace/verifiers/namirial/",
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/namirial/wallet-demo/eudiw_unfold/login/"
+      ],
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
