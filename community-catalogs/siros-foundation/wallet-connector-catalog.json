@@ -1,0 +1,40 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:siros-foundation",
+  "connectors": [
+    {
+      "id": "siros-id",
+      "name": "SIROS ID Platform",
+      "description": "Open-source, multi-tenant platform to issue and verify digital credentials with OpenID4VC-compatible wallets, with separate issuer, verifier and trust components.",
+      "catalogTier": "Community",
+      "website": "https://developers.siros.org/sirosid/overview/",
+      "repository": "https://github.com/SUNET/vc",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "hybrid",
+      "openSource": true,
+      "license": "other",
+      "licenseOther": "BSD-2-Clause",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "oidc_oauth2",
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
