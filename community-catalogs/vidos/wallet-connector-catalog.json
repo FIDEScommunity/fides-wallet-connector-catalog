@@ -1,0 +1,35 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:vidos",
+  "connectors": [
+    {
+      "id": "vidos-eudi-wallet-verification",
+      "name": "Vidos EUDI Wallet Verification",
+      "description": "Integrate EUDI Wallet verification into an existing application. The Vidos services request presentations and check cryptographic validity and business rules.",
+      "website": "https://vidos.id/capabilities/eidas-2-0-and-eudi-wallet-verification",
+      "playgroundUrls": [
+        "https://eudi-usecase.demo.vidos.id/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
