@@ -14,10 +14,10 @@
           "https://www.youtube.com/watch?v=IIZ7dlF4gmM"
         ]
       },
-      "website": "https://www.credenco.com",
+      "website": "https://www.credenco.com/product/business-wallet",
       "documentation": "https://docs.credenco.com/docs/api/api-intro/",
       "playgroundUrls": [
-        "https://playground.credenco.com"
+        "https://playground.credenco.com/"
       ],
       "connectorFunctions": [
         "issuer",
@@ -52,6 +52,62 @@
       ],
       "serviceModels": [
         "software_only"
+      ]
+    },
+    {
+      "id": "credenco-issuance-service",
+      "name": "Credenco Issuance Service",
+      "description": "Service for configuring credential templates and issuing verifiable credentials from existing systems to compatible digital wallets via OpenID4VCI. Credenco provides an issuer test flow in the France Identité Playground.",
+      "website": "https://www.credenco.com/nl/product/issuance-service",
+      "connectorFunctions": [
+        "issuer"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "playgroundUrls": [
+        "https://playground.credenco.com/"
+      ]
+    },
+    {
+      "id": "credenco-verification-service",
+      "name": "Credenco Verification Service",
+      "description": "Service for requesting and verifying verifiable credentials presented by compatible digital wallets via OpenID4VP. Credenco provides a verifier test flow in the France Identité Playground.",
+      "website": "https://www.credenco.com/product/verification-service",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "playgroundUrls": [
+        "https://playground.credenco.com/"
       ]
     }
   ]
