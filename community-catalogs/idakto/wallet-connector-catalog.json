@@ -1,0 +1,35 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:idakto",
+  "connectors": [
+    {
+      "id": "idakto-verifier",
+      "name": "iDAKTO Verifier",
+      "description": "Testing and demonstration interface for requesting verifiable presentations from EUDI Wallets through the France Identité Playground.",
+      "website": "https://playground.france-identite.gouv.fr/doc/marketplace/verifiers/idakto/",
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/v2/idakto/verifier/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
