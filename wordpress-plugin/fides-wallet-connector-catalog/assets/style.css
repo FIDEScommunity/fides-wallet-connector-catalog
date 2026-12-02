@@ -3831,8 +3831,33 @@ span.fides-tag.platform {
   object-fit: contain;
 }
 
-/* List view: the fifth column holds function chips instead of platform icons, so it needs more room. */
+/* List view: the fifth column holds capability chips (Issuer, Verifier, EUDI) instead of
+ * platform icons. It is wide enough for all three on one line. Below 1280px there is no
+ * room for that, so the column is dropped and the row keeps name, provider and date. */
 .fides-wallet-connector-catalog .fides-wallet-list-header,
 .fides-wallet-connector-catalog .fides-wallet-grid[data-view="list"] .fides-wallet-card {
-  grid-template-columns: 32px 2fr minmax(54px, 64px) 3fr minmax(130px, 170px) minmax(84px, 108px);
+  grid-template-columns: 32px minmax(0, 2fr) minmax(54px, 64px) minmax(0, 2fr) 214px minmax(84px, 108px);
+}
+
+.fides-wallet-connector-catalog .fides-wallet-grid[data-view="list"] .fides-row-platforms {
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+}
+
+.fides-wallet-connector-catalog .fides-wallet-grid[data-view="list"] .fides-row-platforms .fides-tag {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.2rem 0.45rem;
+}
+
+@media (max-width: 1279px) {
+  .fides-wallet-connector-catalog .fides-wallet-list-header,
+  .fides-wallet-connector-catalog .fides-wallet-grid[data-view="list"] .fides-wallet-card {
+    grid-template-columns: 32px minmax(0, 2fr) minmax(54px, 64px) minmax(0, 3fr) minmax(84px, 108px);
+  }
+
+  .fides-wallet-connector-catalog .fides-wallet-list-header .fides-list-col-function,
+  .fides-wallet-connector-catalog .fides-wallet-grid[data-view="list"] .fides-row-platforms {
+    display: none;
+  }
 }

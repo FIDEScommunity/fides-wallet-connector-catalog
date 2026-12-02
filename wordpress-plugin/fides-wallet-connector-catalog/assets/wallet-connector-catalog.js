@@ -845,7 +845,7 @@
   }
 
   function renderListHeader() {
-    return '<div class="fides-wallet-list-header" aria-hidden="true"><div></div><div>Name</div><div class="fides-list-col-likes"></div><div>Provider</div><div>Function</div><div class="fides-list-col-updated">Updated</div></div>';
+    return '<div class="fides-wallet-list-header" aria-hidden="true"><div></div><div>Name</div><div class="fides-list-col-likes"></div><div>Provider</div><div class="fides-list-col-function">Capabilities</div><div class="fides-list-col-updated">Updated</div></div>';
   }
 
   function renderConnectorRow(connector) {

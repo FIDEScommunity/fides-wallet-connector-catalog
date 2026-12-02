@@ -42,7 +42,10 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_SSR')) {
             protected function loading_label(): string {
                 return __('Loading wallet connector catalog…', 'fides-wallet-connector-catalog');
             }
-            protected function supports_standalone_detail_page(): bool { return true; }
+            // Keep the hidden SSR block + spinner on ?connector= and /connector/{id}/.
+            // A visible standalone detail paints first and flashes before JS opens the
+            // modal. Crawlers still get the detail HTML in the hidden block.
+            protected function supports_standalone_detail_page(): bool { return false; }
 
             public function register_with_core(): void {
                 if (! class_exists('Fides_Catalog_Registry')) {
