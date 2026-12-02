@@ -31,6 +31,32 @@
       "serviceModels": [
         "managed_verification"
       ]
+    },
+    {
+      "id": "hopae-auth",
+      "name": "Hopae Auth",
+      "description": "Add EUDI Wallet as a sign-in option in an existing customer identity and access management platform.",
+      "website": "https://www.hopae.com/products/auth",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
     }
   ]
 }
