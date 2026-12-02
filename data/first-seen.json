@@ -37,5 +37,7 @@
   "sicpa-digital-trust-suite-connector": "2026-11-27T08:28:22.985Z",
   "swiyu-generic-issuer-connector": "2026-11-27T08:28:22.985Z",
   "swiyu-generic-verifier-connector": "2026-11-27T08:28:22.985Z",
-  "waltid-enterprise-stack": "2026-11-27T05:47:54.000Z"
+  "waltid-enterprise-stack": "2026-11-27T05:47:54.000Z",
+  "credenco-issuance-service": "2026-11-25T19:41:35.000Z",
+  "credenco-verification-service": "2026-11-25T19:41:35.000Z"
 }
