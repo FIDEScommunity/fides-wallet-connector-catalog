@@ -29,7 +29,8 @@
         "software_only"
       ],
       "interoperabilityProfiles": [
-        "HAIP v1"
+        "HAIP v1",
+        "EUDI Wallet ARF"
       ]
     }
   ]

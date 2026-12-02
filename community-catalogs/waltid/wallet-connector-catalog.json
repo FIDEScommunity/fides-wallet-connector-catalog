@@ -118,6 +118,9 @@
       ],
       "serviceModels": [
         "software_only"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
       ]
     },
     {
@@ -148,6 +151,9 @@
       ],
       "serviceModels": [
         "software_only"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
       ]
     }
   ]

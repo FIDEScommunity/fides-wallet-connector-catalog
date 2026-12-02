@@ -30,6 +30,9 @@
       ],
       "serviceModels": [
         "software_only"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
       ]
     },
     {
@@ -63,7 +66,10 @@
       ],
       "walletRef": {
         "walletCatalogId": "impierce-unitrust"
-      }
+      },
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ]
     }
   ]
 }
