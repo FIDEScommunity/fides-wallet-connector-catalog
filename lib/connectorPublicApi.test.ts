@@ -25,12 +25,17 @@ describe('connector public API', () => {
     }
   });
 
-  it('keeps Poland hidden while the EUDI filter is on', () => {
-    const poland = queryConnectors(connectors, { country: 'PL' });
-    const polandEudi = queryConnectors(connectors, { country: 'PL', eudi: 'true' });
-    assert.equal(poland.totalElements, 1);
-    assert.equal(poland.content[0]?.id, 'authologic-eudi-wallet-playground');
-    assert.equal(polandEudi.totalElements, 0);
+  it('applies the country and EUDI filters together', () => {
+    const poland = queryConnectors(connectors, { country: 'PL', size: '100' });
+    const polandEudi = queryConnectors(connectors, { country: 'PL', eudi: 'true', size: '100' });
+    const polandOther = queryConnectors(connectors, { country: 'PL', eudi: 'false', size: '100' });
+
+    assert.ok(poland.totalElements > 0);
+    assert.ok(poland.content.every((c) => c.organization?.country === 'PL'));
+    assert.ok(polandEudi.content.every((c) => c.isEudiWalletConnector === true));
+    assert.ok(polandOther.content.every((c) => c.isEudiWalletConnector === false));
+    assert.equal(polandEudi.totalElements + polandOther.totalElements, poland.totalElements);
+    assert.ok(poland.content.some((c) => c.id === 'authologic-eudi-wallet-playground'));
   });
 
   it('filters by text, function and deployment model', () => {

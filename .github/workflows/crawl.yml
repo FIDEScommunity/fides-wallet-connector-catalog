@@ -15,6 +15,12 @@ on:
     paths:
       - 'community-catalogs/**/wallet-connector-catalog.json'
 
+# One crawl at a time, and never cancel one mid-push. Several merges in a row
+# queue up instead of racing each other on main.
+concurrency:
+  group: connector-catalog-main-writes
+  cancel-in-progress: false
+
 jobs:
   crawl:
     name: Crawl and Aggregate
@@ -76,6 +82,10 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add data/aggregated.json data/first-seen.json wordpress-plugin/fides-wallet-connector-catalog/data/aggregated.json
           git commit -m "chore: update aggregated wallet connector data [skip ci]"
+          # main may have moved while the crawl ran (merged pull requests). The
+          # generated files are fully rebuilt by the next crawl, so on a clash
+          # prefer our fresh output.
+          git pull --rebase -X theirs origin main
           git push
 
       # Tells the production WordPress site to flush its aggregated.json cache
