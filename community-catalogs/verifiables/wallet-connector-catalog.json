@@ -1,0 +1,40 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:verifiables",
+  "connectors": [
+    {
+      "id": "verifiables",
+      "name": "Verifiables",
+      "description": "Issue and verify digital credentials from an SDK or API. The platform connects existing services to digital identity wallets and authoritative identity sources.",
+      "website": "https://verifiables.com/en/",
+      "documentation": "https://docs.verifiables.com/docs/verification/schemes/",
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/verifiables/demos/"
+      ],
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
