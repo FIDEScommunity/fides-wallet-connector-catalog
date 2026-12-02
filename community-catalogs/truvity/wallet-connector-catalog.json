@@ -1,0 +1,40 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:truvity",
+  "connectors": [
+    {
+      "id": "truvity-eudi-wallet-connector",
+      "name": "Truvity EUDI Wallet Connector",
+      "description": "Issue and verify credentials through one API for EU national wallets, with deployment in your own cloud or on-premises.",
+      "website": "https://www.truvity.com/eudi-wallet-connector",
+      "documentation": "https://www.truvity.com/faq",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "hybrid",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ]
+    }
+  ]
+}
