@@ -40,6 +40,97 @@
         "managed_issuance",
         "managed_verification"
       ]
+    },
+    {
+      "id": "paradym-issuer",
+      "name": "Paradym Issuer",
+      "description": "Design, customize, and issue credentials with the highest level of assurance using the Paradym Issuer API & Dashboard.",
+      "website": "https://paradym.id/products/paradym-issuer",
+      "documentation": "https://docs.paradym.id/api-and-dashboard/issue-credentials",
+      "playgroundUrls": [
+        "https://playground.paradym.id/"
+      ],
+      "connectorFunctions": [
+        "issuer"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    },
+    {
+      "id": "paradym-verifier",
+      "name": "Paradym Verifier",
+      "description": "Verify credentials across formats, protocols, and trust layers with the Paradym Verifier API & Dashboard.",
+      "website": "https://paradym.id/products/paradym-verifier",
+      "documentation": "https://docs.paradym.id/api-and-dashboard/issue-credentials",
+      "playgroundUrls": [
+        "https://playground.paradym.id/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    },
+    {
+      "id": "on-premise-paradym",
+      "name": "On-premise Paradym",
+      "description": "Run Paradym on infrastructure you control while using its credential issuance and verification capabilities.",
+      "website": "https://paradym.id/products/on-premise-paradym",
+      "documentation": "https://docs.paradym.id/api-and-dashboard/issue-credentials",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
     }
   ]
 }
