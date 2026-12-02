@@ -1,0 +1,32 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:authbound",
+  "connectors": [
+    {
+      "id": "authbound-eudi-verifier",
+      "name": "Authbound EUDI Verifier",
+      "description": "REST backend for requesting OpenID4VP presentations and receiving verification results from an EUDI wallet, based on the EU reference verifier.",
+      "website": "https://github.com/Authbound/eudi-verifier",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
