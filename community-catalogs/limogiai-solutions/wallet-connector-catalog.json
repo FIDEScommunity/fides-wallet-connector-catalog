@@ -1,0 +1,36 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:limogiai-solutions",
+  "connectors": [
+    {
+      "id": "verysafe-eudi-verifier",
+      "name": "VerySafe EUDI Verifier",
+      "description": "Hosted OpenID4VP and HAIP verifier for checking credentials presented by EUDI Wallets, including SD-JWT VC and ISO mdoc.",
+      "website": "https://verysafe.id/eudi-verifier",
+      "documentation": "https://www.openid.net/certification/certified-openid-connect-implementations/",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "interoperabilityProfiles": [
+        "HAIP v1"
+      ]
+    }
+  ]
+}
