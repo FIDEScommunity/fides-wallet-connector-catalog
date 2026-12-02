@@ -1,0 +1,38 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:passportreader",
+  "connectors": [
+    {
+      "id": "passportreader",
+      "name": "PassportReader",
+      "description": "Test remote PID verification against EUDI Wallet implementations in a browser using a QR code or deep link.",
+      "website": "https://playground.france-identite.gouv.fr/marketplace/verifiers/passportreader/",
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/passportreader/passportreader/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "interoperabilityProfiles": [
+        "HAIP v1"
+      ]
+    }
+  ]
+}
