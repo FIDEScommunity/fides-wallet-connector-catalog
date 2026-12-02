@@ -89,6 +89,66 @@
       "serviceModels": [
         "software_only"
       ]
+    },
+    {
+      "id": "walt-id-issuer2",
+      "name": "walt.id Issuer2",
+      "description": "Create, sign and deliver verifiable credentials through an API with support for OpenID4VCI 1.0, PID and electronic attestations of attributes.",
+      "website": "https://walt.id/eidas2/issuer",
+      "documentation": "https://docs.walt.id/community-stack/issuer2/getting-started",
+      "playgroundUrls": [
+        "https://eudi-demo.walt.id/"
+      ],
+      "connectorFunctions": [
+        "issuer"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    },
+    {
+      "id": "walt-id-verifier2",
+      "name": "walt.id Verifier2",
+      "description": "Request and check credentials presented by identity wallets through a verifier API that supports OpenID4VP 1.0 and EUDI credential formats.",
+      "website": "https://walt.id/eidas2/verifier",
+      "documentation": "https://docs.walt.id/community-stack/verifier2/getting-started",
+      "playgroundUrls": [
+        "https://eudi-demo.walt.id/verify"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
     }
   ]
 }
