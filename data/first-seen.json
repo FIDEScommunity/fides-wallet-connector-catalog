@@ -47,5 +47,8 @@
   "identity-acceptance-api": "2026-12-02T20:00:05.000Z",
   "truvity-eudi-wallet-connector": "2026-12-02T20:00:08.000Z",
   "walt-id-issuer2": "2026-11-27T05:47:54.000Z",
-  "walt-id-verifier2": "2026-11-27T05:47:54.000Z"
+  "walt-id-verifier2": "2026-11-27T05:47:54.000Z",
+  "paradym-issuer": "2026-11-27T08:28:38.000Z",
+  "paradym-verifier": "2026-11-27T08:28:38.000Z",
+  "on-premise-paradym": "2026-11-27T08:28:38.000Z"
 }
