@@ -32,6 +32,34 @@
         "managed_issuance",
         "managed_verification"
       ]
+    },
+    {
+      "id": "omniverifier",
+      "name": "OmniVerifier",
+      "description": "Authologic test verifier for requesting and checking wallet presentations via OpenID4VP or the Digital Credentials API, with scenarios such as age verification.",
+      "website": "https://verifier.devel.authologic.com/",
+      "playgroundUrls": [
+        "https://eudi.authologic.com/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
     }
   ]
 }
