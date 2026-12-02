@@ -1,0 +1,42 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:sunet",
+  "connectors": [
+    {
+      "id": "sunet-vc",
+      "name": "European Union Identity Suite",
+      "description": "Open-source microservice backend from the DC4EU project for issuing and verifying digital credentials in European wallet ecosystems.",
+      "catalogTier": "Community",
+      "website": "https://github.com/SUNET/vc",
+      "repository": "https://github.com/SUNET/vc",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": true,
+      "license": "other",
+      "licenseOther": "BSD-2-Clause",
+      "status": "development",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc",
+        "vcdm_2_0"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "oidc_oauth2",
+        "saml2",
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
