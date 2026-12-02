@@ -1,0 +1,35 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:certsign",
+  "connectors": [
+    {
+      "id": "certsign-eudi-verifier",
+      "name": "certSIGN EUDI Verifier",
+      "description": "certSIGN’s interoperability sandbox provides issuer and verifier test services for exchanging credentials with EUDI Wallets.",
+      "website": "https://playground.france-identite.gouv.fr/marketplace/verifiers/certSIGN/",
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/certsign/verifier/home"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
