@@ -1,0 +1,32 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:trinsic",
+  "connectors": [
+    {
+      "id": "identity-acceptance-api",
+      "name": "Identity Acceptance API",
+      "description": "Verify identities through one API that connects to digital ID wallets and government-backed identity providers, including supported EUDI Wallets.",
+      "website": "https://www.trinsic.id/",
+      "documentation": "https://docs.trinsic.id/docs/available-documents",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
