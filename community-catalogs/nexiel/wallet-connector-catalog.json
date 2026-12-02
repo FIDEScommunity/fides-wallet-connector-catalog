@@ -1,0 +1,37 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:nexiel",
+  "connectors": [
+    {
+      "id": "nexiel-eudi-wallet-connector",
+      "name": "Nexiel EUDI Wallet Connector",
+      "description": "Add EUDI Wallet support to existing services for identification, age verification, sign-in and issuing attestations.",
+      "website": "https://nexiel.eu/",
+      "documentation": "https://nexiel.eu/docs/credentials-api",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
