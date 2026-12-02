@@ -1,0 +1,40 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:lutra-labs",
+  "connectors": [
+    {
+      "id": "lutraid",
+      "name": "LutraID",
+      "description": "Issue, verify, and manage digital identity and documents — everything your company needs for the EUDI Wallets and eIDAS 2.0.",
+      "website": "https://id.lutralabs.io/",
+      "documentation": "https://lutraid-docs.lutralabs.io/eudiw/questions/supported-wallets",
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/lutralabs/lutraid"
+      ],
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
