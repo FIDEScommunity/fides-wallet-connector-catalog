@@ -8,6 +8,7 @@
     "build": "tsc",
     "crawl": "tsx src/crawler/index.ts",
     "validate": "ajv validate --spec=draft2020 -c ajv-formats -s schemas/wallet-connector-catalog.schema.json -d 'community-catalogs/**/wallet-connector-catalog.json'",
+    "check-links": "tsx scripts/check-links.ts",
     "migration-report": "tsx scripts/report-wallet-migration.ts",
     "test": "tsx --test src/crawler/validation.test.ts src/crawler/tier.test.ts src/import-wp-submissions.test.ts tests/connector-form-rules.test.mjs lib/connectorPublicApi.test.ts",
     "import-wp-submissions": "tsx scripts/import-wp-submissions.ts",

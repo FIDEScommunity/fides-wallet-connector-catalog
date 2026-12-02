@@ -10,6 +10,10 @@ lib/aggregated.deploy.json
 .env.local
 .env.*.local
 
+# Linkcheck output (workflow artifact)
+data/linkcheck-report.json
+data/linkcheck-summary.md
+
 # Logs
 *.log
 

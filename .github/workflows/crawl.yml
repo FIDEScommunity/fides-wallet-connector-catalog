@@ -1,0 +1,103 @@
+name: Crawl Wallet Connector Catalogs
+
+on:
+  # Run daily at 6:30 UTC, after the organization and wallet catalogs have crawled
+  schedule:
+    - cron: '30 6 * * *'
+
+  # Allow manual trigger
+  workflow_dispatch:
+
+  # Also run when catalogs are updated (to immediately reflect changes)
+  push:
+    branches:
+      - main
+    paths:
+      - 'community-catalogs/**/wallet-connector-catalog.json'
+
+jobs:
+  crawl:
+    name: Crawl and Aggregate
+    runs-on: ubuntu-latest
+
+    # Only run on main repository, not on forks
+    if: github.repository == 'FIDEScommunity/fides-wallet-connector-catalog'
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # Full history needed so the crawler can use git log for accurate lastUpdated per catalog file
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The crawler checks organization and wallet references against their
+      # aggregates. Locally those are sibling checkouts; in CI we fetch them.
+      - name: Fetch organization and wallet aggregates
+        run: |
+          curl -fsS -o "$RUNNER_TEMP/organization-aggregated.json" \
+            https://raw.githubusercontent.com/FIDEScommunity/fides-organization-catalog/main/data/aggregated.json
+          curl -fsS -o "$RUNNER_TEMP/wallet-aggregated.json" \
+            https://raw.githubusercontent.com/FIDEScommunity/fides-wallet-catalog/main/data/aggregated.json
+          echo "ORGANIZATION_CATALOG_AGGREGATED_PATH=$RUNNER_TEMP/organization-aggregated.json" >> "$GITHUB_ENV"
+          echo "WALLET_CATALOG_AGGREGATED_PATH=$RUNNER_TEMP/wallet-aggregated.json" >> "$GITHUB_ENV"
+
+      - name: Validate catalog files
+        run: npm run validate
+
+      - name: Run crawler
+        run: npm run crawl
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain data/aggregated.json data/first-seen.json wordpress-plugin/fides-wallet-connector-catalog/data/aggregated.json)" ]; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit and push changes
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/aggregated.json data/first-seen.json wordpress-plugin/fides-wallet-connector-catalog/data/aggregated.json
+          git commit -m "chore: update aggregated wallet connector data [skip ci]"
+          git push
+
+      # Tells the production WordPress site to flush its aggregated.json cache
+      # so freshly crawled connectors show up in seconds instead of after the TTL.
+      # Set both `vars.WP_INVALIDATE_URL` and `secrets.WP_INVALIDATE_SECRET`
+      # in the repo settings to enable. Unconfigured repos skip silently. A
+      # failed call does not break the workflow.
+      - name: Notify production WordPress to flush catalog cache
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          WP_INVALIDATE_URL: ${{ vars.WP_INVALIDATE_URL }}
+          WP_INVALIDATE_SECRET: ${{ secrets.WP_INVALIDATE_SECRET }}
+          CATALOG_TYPE: connector
+        run: |
+          if [ -z "${WP_INVALIDATE_URL}" ] || [ -z "${WP_INVALIDATE_SECRET}" ]; then
+            echo "Skipping: WP_INVALIDATE_URL/SECRET not configured for this repo."
+            exit 0
+          fi
+          echo "Notifying ${WP_INVALIDATE_URL} (type=${CATALOG_TYPE})..."
+          curl -fsS -X POST "${WP_INVALIDATE_URL}" \
+            -H "User-Agent: FIDES-Catalog-Automation/1.0" \
+            -H "X-FIDES-Catalog-Secret: ${WP_INVALIDATE_SECRET}" \
+            --data-urlencode "type=${CATALOG_TYPE}" \
+            -w '\nHTTP %{http_code}\n' \
+            || echo "WP invalidate failed (non-fatal; production has a TTL fallback)"

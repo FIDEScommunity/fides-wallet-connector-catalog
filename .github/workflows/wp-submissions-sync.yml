@@ -43,6 +43,17 @@ jobs:
       - name: Validate catalog files
         run: npm run validate
 
+      # The crawler checks organization and wallet references against their
+      # aggregates. Locally those are sibling checkouts; in CI we fetch them.
+      - name: Fetch organization and wallet aggregates
+        run: |
+          curl -fsS -o "$RUNNER_TEMP/organization-aggregated.json" \
+            https://raw.githubusercontent.com/FIDEScommunity/fides-organization-catalog/main/data/aggregated.json
+          curl -fsS -o "$RUNNER_TEMP/wallet-aggregated.json" \
+            https://raw.githubusercontent.com/FIDEScommunity/fides-wallet-catalog/main/data/aggregated.json
+          echo "ORGANIZATION_CATALOG_AGGREGATED_PATH=$RUNNER_TEMP/organization-aggregated.json" >> "$GITHUB_ENV"
+          echo "WALLET_CATALOG_AGGREGATED_PATH=$RUNNER_TEMP/wallet-aggregated.json" >> "$GITHUB_ENV"
+
       - name: Rebuild aggregated data
         run: npm run crawl
 
