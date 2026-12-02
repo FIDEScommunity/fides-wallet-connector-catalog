@@ -41,5 +41,9 @@
   "credenco-issuance-service": "2026-11-25T19:41:35.000Z",
   "credenco-verification-service": "2026-11-25T19:41:35.000Z",
   "nexiel-eudi-wallet-connector": "2026-12-02T20:00:00.000Z",
-  "trust-platform-eudi-wallet-v2": "2026-12-02T20:00:02.000Z"
+  "trust-platform-eudi-wallet-v2": "2026-12-02T20:00:02.000Z",
+  "verysafe-eudi-verifier": "2026-12-02T20:00:07.000Z",
+  "passcreator-eudi-wallet-connector": "2026-12-02T20:00:13.000Z",
+  "identity-acceptance-api": "2026-12-02T20:00:05.000Z",
+  "truvity-eudi-wallet-connector": "2026-12-02T20:00:08.000Z"
 }
