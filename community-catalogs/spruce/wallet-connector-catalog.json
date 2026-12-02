@@ -1,0 +1,34 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:spruce",
+  "connectors": [
+    {
+      "id": "openid4vp-verifier",
+      "name": "OpenID4VP-verifier",
+      "description": "Integrate mobile credential verification into a website with the SpruceID Verify SDK, including remote presentation flows over OpenID4VP or the Digital Credentials API.",
+      "website": "https://docs.verify.spruceid.com/getting-started/overview/",
+      "playgroundUrls": [
+        "https://demo.verify.staging.spruceid.com/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
