@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1",
   "catalogType": "wallet-connector-catalog",
-  "lastUpdated": "2026-12-02T20:17:35.272Z",
+  "lastUpdated": "2026-12-02T20:21:06.948Z",
   "connectors": [
     {
       "id": "affinidi-portal-connector",
@@ -58,7 +58,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/affinidi/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "auth0-platform-connector",
@@ -114,7 +114,49 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/auth0/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "authbound-eudi-verifier",
+      "name": "Authbound EUDI Verifier",
+      "description": "REST backend for requesting OpenID4VP presentations and receiving verification results from an EUDI wallet, based on the EU reference verifier.",
+      "website": "https://github.com/Authbound/eudi-verifier",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "firstSeenAt": "2026-12-02T20:01:32.000Z",
+      "orgId": "org:authbound",
+      "organization": {
+        "id": "org:authbound",
+        "name": "Authbound",
+        "country": "FI",
+        "website": "https://authbound.io",
+        "logoUri": "https://www.google.com/s2/favicons?domain=authbound.io&sz=128",
+        "catalogTier": "Community"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=authbound.io&sz=128",
+      "isEudiWalletConnector": false,
+      "catalogTier": "Community",
+      "sourcePath": "community-catalogs/authbound/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:01:32.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "certsign-eudi-verifier",
@@ -159,7 +201,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/certsign/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:15.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "cleverbase-wallet-connector",
@@ -209,7 +251,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/cleverbase-id/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:33:16.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "credenco-business-wallet-connector",
@@ -315,7 +357,7 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/credenco/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T19:53:51.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "credenco-issuance-service",
@@ -359,7 +401,7 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/credenco/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T19:53:51.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "credenco-verification-service",
@@ -403,7 +445,7 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/credenco/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T19:53:51.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "credissuer-connector",
@@ -455,7 +497,50 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/ooru/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "curity-identity-server-verifiable-credentials",
+      "name": "Curity Identity Server – Verifiable Credentials",
+      "description": "Use Curity Identity Server to issue verifiable credentials and authenticate users by requesting credential presentations from compatible wallets.",
+      "website": "https://curity.io/resources/learn/use-verifiable-credentials-with-demo-wallet/",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "firstSeenAt": "2026-12-02T20:01:37.000Z",
+      "orgId": "org:curity",
+      "organization": {
+        "id": "org:curity",
+        "name": "Curity",
+        "country": "SE",
+        "website": "https://curity.io/",
+        "logoUri": "https://www.google.com/s2/favicons?domain=curity.io&sz=128"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=curity.io&sz=128",
+      "isEudiWalletConnector": false,
+      "sourcePath": "community-catalogs/curity/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:01:37.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "dalion-org-wallet-connector",
@@ -513,7 +598,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/inetum/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "didroom-connector",
@@ -569,7 +654,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/forkbomb/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "digidentity-eudi-wallet-verifier",
@@ -619,7 +704,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/digidentity/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:47:50.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "eu-age-verification-blueprint-issuer-verifier-backend",
@@ -665,7 +750,7 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/eu/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:18.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "authologic-eudi-wallet-playground",
@@ -711,7 +796,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/authologic/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:14.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "eudi-wallet-reference-implementation-issuer-en-verifierdiensten",
@@ -764,7 +849,7 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/eu/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:18.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "eudiplo",
@@ -823,7 +908,101 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/eudiplo/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T05:47:54.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "sunet-vc",
+      "name": "European Union Identity Suite",
+      "description": "Open-source microservice backend from the DC4EU project for issuing and verifying digital credentials in European wallet ecosystems.",
+      "catalogTier": "Community",
+      "website": "https://github.com/SUNET/vc",
+      "repository": "https://github.com/SUNET/vc",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": true,
+      "license": "other",
+      "licenseOther": "BSD-2-Clause",
+      "status": "development",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc",
+        "vcdm_2_0"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "oidc_oauth2",
+        "saml2",
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "firstSeenAt": "2026-12-02T20:02:18.000Z",
+      "orgId": "org:sunet",
+      "organization": {
+        "id": "org:sunet",
+        "name": "SUNET",
+        "country": "SE",
+        "website": "https://www.sunet.se/en/",
+        "logoUri": "https://www.google.com/s2/favicons?domain=sunet.se&sz=128"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=sunet.se&sz=128",
+      "isEudiWalletConnector": false,
+      "sourcePath": "community-catalogs/sunet/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:02:18.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "fullverify-mdoc-web-verifier",
+      "name": "FullVerify / mDoc Web Verifier",
+      "description": "Verify mobile documents, such as a mobile driving licence or EU PID, in a browser using ISO 18013-5 proximity presentation.",
+      "website": "https://www.stelau.com/en/blog/mdoc-web-verifier-deep-dive/",
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/france-titres/stelau-playground/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "ISO 18013-5"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "firstSeenAt": "2026-12-02T20:01:33.000Z",
+      "orgId": "org:stelausoftware",
+      "organization": {
+        "id": "org:stelausoftware",
+        "name": "Stelau Software",
+        "country": "FR",
+        "website": "https://www.stelau.com",
+        "logoUri": "https://www.google.com/s2/favicons?domain=www.stelau.com&sz=128",
+        "catalogTier": "Community"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=www.stelau.com&sz=128",
+      "isEudiWalletConnector": false,
+      "catalogTier": "Community",
+      "sourcePath": "community-catalogs/stelausoftware/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:01:33.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "gataca-studio-connector",
@@ -893,7 +1072,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/gataca/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:33:16.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "hopae-auth",
@@ -933,7 +1112,7 @@
       "isEudiWalletConnector": false,
       "sourcePath": "community-catalogs/hopae/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:57.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "hopae-connect",
@@ -977,7 +1156,7 @@
       "isEudiWalletConnector": false,
       "sourcePath": "community-catalogs/hopae/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:57.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "hovi-connect",
@@ -1023,7 +1202,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/hovi/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:01.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "idakto-verifier",
@@ -1067,7 +1246,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/idakto/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:23.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "identfy-business-wallet-connector",
@@ -1132,7 +1311,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/izertis/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:33:16.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "identity-acceptance-api",
@@ -1172,7 +1351,7 @@
       "isEudiWalletConnector": false,
       "sourcePath": "community-catalogs/trinsic/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:05.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "inji-certifier-connector",
@@ -1226,7 +1405,7 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/mosip/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "inji-verifier-connector",
@@ -1280,7 +1459,7 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/mosip/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "lissi-eudi-wallet-connector",
@@ -1373,7 +1552,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/lissi/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T12:08:49.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "lutraid",
@@ -1424,7 +1603,7 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/lutra-labs/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:03.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "mattr-vii",
@@ -1483,7 +1662,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/mattr/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T05:47:54.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "namirial-wallet-gateway",
@@ -1532,7 +1711,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/namirial/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:11.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "nexiel-eudi-wallet-connector",
@@ -1577,7 +1756,7 @@
       "isEudiWalletConnector": false,
       "sourcePath": "community-catalogs/nexiel/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:00.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "omniverifier",
@@ -1620,7 +1799,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/authologic/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:14.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "on-premise-paradym",
@@ -1667,7 +1846,51 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/animo/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:53.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "openid4vp-verifier",
+      "name": "OpenID4VP-verifier",
+      "description": "Integrate mobile credential verification into a website with the SpruceID Verify SDK, including remote presentation flows over OpenID4VP or the Digital Credentials API.",
+      "website": "https://docs.verify.spruceid.com/getting-started/overview/",
+      "playgroundUrls": [
+        "https://demo.verify.staging.spruceid.com/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "firstSeenAt": "2026-12-02T20:01:36.000Z",
+      "orgId": "org:spruce",
+      "organization": {
+        "id": "org:spruce",
+        "name": "Spruce Systems, Inc. (SpruceID)",
+        "country": "US",
+        "website": "https://spruceid.com/",
+        "logoUri": "https://www.google.com/s2/favicons?domain=spruceid.com&sz=128",
+        "catalogTier": "Community"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=spruceid.com&sz=128",
+      "isEudiWalletConnector": false,
+      "catalogTier": "Community",
+      "sourcePath": "community-catalogs/spruce/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:01:36.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "orbit-enterprise-connector",
@@ -1725,7 +1948,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/northernblock/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "igrant-organisation-wallet-suite-connector",
@@ -1883,7 +2106,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/igrant/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T12:08:49.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "paradym-issuer",
@@ -1929,7 +2152,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/animo/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:53.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "paradym-platform-connector",
@@ -1990,7 +2213,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/animo/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:53.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "paradym-verifier",
@@ -2036,7 +2259,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/animo/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:53.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "passcreator-eudi-wallet-connector",
@@ -2079,7 +2302,7 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/passcreator/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:13.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "passportreader",
@@ -2126,7 +2349,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/passportreader/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:18.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "procivis-one",
@@ -2193,7 +2416,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/procivis/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T12:08:49.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "scytales-wallet-connector",
@@ -2238,7 +2461,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/scytales/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T12:08:49.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "sicpa-digital-trust-suite-connector",
@@ -2294,7 +2517,54 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/sicpa/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "siros-id",
+      "name": "SIROS ID Platform",
+      "description": "Open-source, multi-tenant platform to issue and verify digital credentials with OpenID4VC-compatible wallets, with separate issuer, verifier and trust components.",
+      "catalogTier": "Community",
+      "website": "https://developers.siros.org/sirosid/overview/",
+      "repository": "https://github.com/SUNET/vc",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "hybrid",
+      "openSource": true,
+      "license": "other",
+      "licenseOther": "BSD-2-Clause",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "oidc_oauth2",
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "firstSeenAt": "2026-12-02T20:02:15.000Z",
+      "orgId": "org:siros-foundation",
+      "organization": {
+        "id": "org:siros-foundation",
+        "name": "SIROS Foundation",
+        "country": "SE",
+        "catalogTier": "Community"
+      },
+      "logo": "",
+      "isEudiWalletConnector": false,
+      "sourcePath": "community-catalogs/siros-foundation/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:02:15.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "snapkyc-connector",
@@ -2346,7 +2616,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/ooru/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "sphereon-business-wallet-connector",
@@ -2418,7 +2688,7 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/sphereon/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:33:16.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "sphereon-vdx-platform-connector",
@@ -2492,7 +2762,7 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/sphereon/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:33:16.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "spherity-business-wallet-connector",
@@ -2560,7 +2830,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/spherity/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:33:16.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "swiyu-generic-issuer-connector",
@@ -2611,7 +2881,7 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/swiyu/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "swiyu-generic-verifier-connector",
@@ -2662,7 +2932,51 @@
       "catalogTier": "Pro",
       "sourcePath": "community-catalogs/swiyu/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "todis",
+      "name": "Todis",
+      "description": "Request proof from a customer’s EUDI Wallet and receive a verification response through the Todis API for use in a web service or online shop.",
+      "website": "https://todis.eu/",
+      "documentation": "https://todis.eu/faq.html",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "interoperabilityProfiles": [
+        "HAIP v1"
+      ],
+      "firstSeenAt": "2026-12-02T20:01:28.000Z",
+      "orgId": "org:kohex",
+      "organization": {
+        "id": "org:kohex",
+        "name": "Kohex",
+        "country": "FR",
+        "website": "https://todis.eu/",
+        "logoUri": "https://www.google.com/s2/favicons?domain=todis.eu&sz=128"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=todis.eu&sz=128",
+      "isEudiWalletConnector": false,
+      "sourcePath": "community-catalogs/kohex/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:01:28.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "trust-platform-eudi-wallet-v2",
@@ -2702,7 +3016,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/idnow-trust-services/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:02.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "trusttech-id-connector",
@@ -2791,7 +3105,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/trusttech/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:47:50.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "truvera-platform-connector",
@@ -2850,7 +3164,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/docklabs/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "truvity-eudi-wallet-connector",
@@ -2898,7 +3212,108 @@
       "isEudiWalletConnector": true,
       "sourcePath": "community-catalogs/truvity/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:08.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "unicore",
+      "name": "UniCore",
+      "description": "Open-source identity agent that connects existing systems with EUDI Wallets and exposes credential issuance, holding and verification through a REST API.",
+      "website": "https://www.impierce.com/product/unicore",
+      "documentation": "https://docs.impierce.com/unicore/",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "firstSeenAt": "2026-12-02T20:01:37.000Z",
+      "orgId": "org:impierce",
+      "organization": {
+        "id": "org:impierce",
+        "name": "Impierce Technologies",
+        "country": "NL",
+        "website": "https://impierce.com",
+        "logoUri": "https://www.google.com/s2/favicons?domain=impierce.com&sz=128",
+        "catalogTier": "Community"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=impierce.com&sz=128",
+      "isEudiWalletConnector": false,
+      "catalogTier": "Community",
+      "sourcePath": "community-catalogs/impierce/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:01:37.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "unitrust",
+      "name": "UniTrust",
+      "description": "UniTrust gives your organisation one place to issue, verify and manage credentials, connect with trusted partners and lead your own trust ecosystem.",
+      "website": "https://www.impierce.com/product/unitrust",
+      "documentation": "https://www.impierce.com/legal/unitrust-terms-of-service",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "hybrid",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "walletRef": {
+        "walletCatalogId": "impierce-unitrust"
+      },
+      "walletReference": {
+        "id": "impierce-unitrust",
+        "name": "UniTrust",
+        "logo": "https://www.google.com/s2/favicons?domain=impierce.com&sz=128",
+        "providerName": "Impierce Technologies"
+      },
+      "firstSeenAt": "2026-12-02T20:01:37.000Z",
+      "orgId": "org:impierce",
+      "organization": {
+        "id": "org:impierce",
+        "name": "Impierce Technologies",
+        "country": "NL",
+        "website": "https://impierce.com",
+        "logoUri": "https://www.google.com/s2/favicons?domain=impierce.com&sz=128",
+        "catalogTier": "Community"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=impierce.com&sz=128",
+      "isEudiWalletConnector": false,
+      "catalogTier": "Community",
+      "sourcePath": "community-catalogs/impierce/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:01:37.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "ver-id-platform",
@@ -2984,7 +3399,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/ver-id/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T05:47:54.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "veres-wallet-connector",
@@ -3044,7 +3459,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/digitalbazaar/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T08:28:38.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "verifiables",
@@ -3095,7 +3510,7 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/verifiables/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:01:05.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "verysafe-eudi-verifier",
@@ -3139,7 +3554,50 @@
       "isEudiWalletConnector": false,
       "sourcePath": "community-catalogs/limogiai-solutions/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:07.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
+    },
+    {
+      "id": "vidos-eudi-wallet-verification",
+      "name": "Vidos EUDI Wallet Verification",
+      "description": "Integrate EUDI Wallet verification into an existing application. The Vidos services request presentations and check cryptographic validity and business rules.",
+      "website": "https://vidos.id/capabilities/eidas-2-0-and-eudi-wallet-verification",
+      "playgroundUrls": [
+        "https://eudi-usecase.demo.vidos.id/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "firstSeenAt": "2026-12-02T20:01:45.000Z",
+      "orgId": "org:vidos",
+      "organization": {
+        "id": "org:vidos",
+        "name": "Vidos Limited",
+        "country": "IE",
+        "website": "https://vidos.id/",
+        "logoUri": "https://www.google.com/s2/favicons?domain=vidos.id&sz=128"
+      },
+      "logo": "https://www.google.com/s2/favicons?domain=vidos.id&sz=128",
+      "isEudiWalletConnector": false,
+      "sourcePath": "community-catalogs/vidos/wallet-connector-catalog.json",
+      "updatedAt": "2026-12-02T20:01:45.000Z",
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "vs-agent-verana-business-wallet-connector",
@@ -3199,7 +3657,7 @@
       "catalogTier": "Community",
       "sourcePath": "community-catalogs/verana/wallet-connector-catalog.json",
       "updatedAt": "2026-11-27T06:33:16.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "waltid-community-stack",
@@ -3264,7 +3722,7 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/waltid/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:57.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "waltid-enterprise-stack",
@@ -3321,7 +3779,7 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/waltid/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:57.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "walt-id-issuer2",
@@ -3368,7 +3826,7 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/waltid/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:57.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     },
     {
       "id": "walt-id-verifier2",
@@ -3415,21 +3873,21 @@
       "catalogListingDepth": "full",
       "sourcePath": "community-catalogs/waltid/wallet-connector-catalog.json",
       "updatedAt": "2026-12-02T20:00:57.000Z",
-      "fetchedAt": "2026-12-02T20:17:35.272Z"
+      "fetchedAt": "2026-12-02T20:21:06.948Z"
     }
   ],
   "stats": {
-    "totalConnectors": 60,
-    "totalOrganizations": 45,
+    "totalConnectors": 70,
+    "totalOrganizations": 54,
     "eudiWalletConnectors": 11,
     "byFunction": {
-      "issuer": 41,
-      "verifier": 53
+      "issuer": 46,
+      "verifier": 63
     },
     "byDeploymentModel": {
-      "saas": 41,
-      "on_premises": 9,
-      "hybrid": 10
+      "saas": 45,
+      "on_premises": 13,
+      "hybrid": 12
     }
   }
 }

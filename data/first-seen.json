@@ -61,5 +61,15 @@
   "namirial-wallet-gateway": "2026-12-02T20:01:11.000Z",
   "certsign-eudi-verifier": "2026-12-02T20:01:15.000Z",
   "passportreader": "2026-12-02T20:01:18.000Z",
-  "idakto-verifier": "2026-12-02T20:01:23.000Z"
+  "idakto-verifier": "2026-12-02T20:01:23.000Z",
+  "authbound-eudi-verifier": "2026-12-02T20:01:32.000Z",
+  "curity-identity-server-verifiable-credentials": "2026-12-02T20:01:37.000Z",
+  "unicore": "2026-12-02T20:01:37.000Z",
+  "unitrust": "2026-12-02T20:01:37.000Z",
+  "todis": "2026-12-02T20:01:28.000Z",
+  "siros-id": "2026-12-02T20:02:15.000Z",
+  "openid4vp-verifier": "2026-12-02T20:01:36.000Z",
+  "fullverify-mdoc-web-verifier": "2026-12-02T20:01:33.000Z",
+  "sunet-vc": "2026-12-02T20:02:18.000Z",
+  "vidos-eudi-wallet-verification": "2026-12-02T20:01:45.000Z"
 }
