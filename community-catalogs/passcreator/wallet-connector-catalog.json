@@ -1,0 +1,32 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:passcreator",
+  "connectors": [
+    {
+      "id": "passcreator-eudi-wallet-connector",
+      "name": "Passcreator EUDI Wallet Connector",
+      "description": "Use a central API to connect to EUDI Wallets and exchange identity data without building a separate integration for each wallet.",
+      "website": "https://www.passcreator.com/en/products/eudi-wallet-connector",
+      "documentation": "https://www.passcreator.com/en/facts/passcreator",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
