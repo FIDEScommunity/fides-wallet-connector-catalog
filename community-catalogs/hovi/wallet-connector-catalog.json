@@ -1,0 +1,36 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:hovi",
+  "connectors": [
+    {
+      "id": "hovi-connect",
+      "name": "Hovi Connect",
+      "description": "Request and verify credentials from your own application using an API that sends proof requests to a holder’s digital identity wallet.",
+      "website": "https://docs.hovi.id/api-guide/business-wallet-api/verifying-credentials",
+      "documentation": "https://www.hovi.id/cloud-api",
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/hovi/playground/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
