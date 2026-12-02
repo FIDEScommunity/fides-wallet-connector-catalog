@@ -1,0 +1,31 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:idnow-trust-services",
+  "connectors": [
+    {
+      "id": "trust-platform-eudi-wallet-v2",
+      "name": "Trust Platform – EUDI Wallet v2",
+      "description": "Add a verification step to an IDnow workflow that requests and verifies personal identity data from an EU Digital Identity Wallet.",
+      "website": "https://docs.idnow.io/docs/platform-guides/eudi-wallet-v2/",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
