@@ -22,7 +22,8 @@
         "OpenID4VP"
       ],
       "interoperabilityProfiles": [
-        "HAIP v1"
+        "HAIP v1",
+        "EUDI Wallet ARF"
       ],
       "backendIntegrations": [
         "oidc_oauth2"

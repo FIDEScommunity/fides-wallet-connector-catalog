@@ -52,6 +52,9 @@
       ],
       "serviceModels": [
         "software_only"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
       ]
     },
     {
@@ -80,6 +83,9 @@
       ],
       "playgroundUrls": [
         "https://playground.credenco.com/"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
       ]
     },
     {
@@ -108,6 +114,9 @@
       ],
       "playgroundUrls": [
         "https://playground.credenco.com/"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
       ]
     }
   ]
