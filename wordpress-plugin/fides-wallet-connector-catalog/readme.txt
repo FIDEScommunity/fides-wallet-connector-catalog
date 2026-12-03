@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: Apache-2.0
 
 Searchable wallet connector catalog with shared modal, SSR, SEO, sitemap, query deeplinks, and pretty detail URLs.
@@ -18,6 +18,9 @@ Supported deeplinks:
 * `/connector/<id>/`
 
 == Changelog ==
+
+= 1.2.5 =
+* Add the shared outbound attribution from tiles 1.13.76 to the connector modal (the rest of the connector UI is unchanged): outbound links in the modal now carry utm_source=fides.community, utm_medium=referral and utm_campaign=<type>_catalog so receiving sites can see FIDES as the source. Links that already have a utm_source, links to fides.community and mailto links are left alone. Set window.fidesCatalogOutboundUtm = false to switch it off.
 
 = 1.2.4 =
 * Deeplinks (`?connector=` and `/connector/{id}/`) no longer flash the server-rendered detail page before the modal opens. Crawlers still get the detail HTML in a hidden block.
