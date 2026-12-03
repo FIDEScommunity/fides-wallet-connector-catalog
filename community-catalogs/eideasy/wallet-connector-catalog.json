@@ -1,0 +1,38 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:eideasy",
+  "connectors": [
+    {
+      "id": "eideasy-eid-and-wallet-hub",
+      "name": "eID and Wallet Hub",
+      "description": "A hosted hub that lets relying parties verify identity data from EUDI Wallets and authenticate users through a single OpenID Connect integration. The EUDI Wallet integration is available in beta through the sandbox.",
+      "website": "https://www.eideasy.com/eudiw",
+      "documentation": "https://docs.eideasy.com/oidc/",
+      "playgroundUrls": [
+        "https://eudiw-playground.eideasy.com/"
+      ],
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "backendIntegrations": [
+        "oidc_oauth2"
+      ],
+      "serviceModels": [
+        "managed_verification"
+      ]
+    }
+  ]
+}
