@@ -1,0 +1,71 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:in-groupe",
+  "connectors": [
+    {
+      "id": "in-groupe-credential-issuance",
+      "name": "Credential Issuance",
+      "description": "IN Groupe solution for issuing and managing digital identity credentials for citizens. The wallet integration supports issuance through OpenID4VCI.",
+      "website": "https://ingroupe.com/solutions/identity-solutions-for-citizens/credential-issuance-management/",
+      "connectorFunctions": [
+        "issuer"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "playgroundUrls": [
+        "https://aptitude-verifier-playground.utoconnect.com/"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    },
+    {
+      "id": "in-groupe-identity-verification",
+      "name": "Identity Verification",
+      "description": "IN Groupe solution for verifying digital identity credentials presented by citizens. Relying parties can request and verify wallet presentations through OpenID4VP.",
+      "website": "https://ingroupe.com/solutions/identity-solutions-for-citizens/identity-verificatio-n-usage/",
+      "documentation": "https://playground.france-identite.gouv.fr/doc/marketplace/verifiers/ingroupe/",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "playgroundUrls": [
+        "https://aptitude-verifier-playground.utoconnect.com/"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ]
+    }
+  ]
+}
