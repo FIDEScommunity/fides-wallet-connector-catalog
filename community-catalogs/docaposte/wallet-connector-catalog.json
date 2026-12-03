@@ -1,0 +1,43 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:docaposte",
+  "connectors": [
+    {
+      "id": "docaposte-wallet-ready",
+      "name": "Wallet Ready",
+      "description": "Integrate the European Digital Identity Wallet into existing user journeys for issuing and verifying attestations. Docaposte can operate the solution or deploy it in customer infrastructure.",
+      "website": "https://www.docaposte.com/solutions/wallet-ready",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "hybrid",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/docaposte/console-icp/templates"
+      ],
+      "documentation": "https://playground.france-identite.gouv.fr/doc/marketplace/verifiers/docaposte/"
+    }
+  ]
+}

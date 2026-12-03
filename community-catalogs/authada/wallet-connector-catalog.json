@@ -1,0 +1,38 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:authada",
+  "connectors": [
+    {
+      "id": "authada-authada-eudi-wallet-platform",
+      "name": "AUTHADA EUDI Wallet Platform",
+      "description": "Use EUDI Wallets to receive Personal Identification Data and electronic attestations directly from customers through an integration for relying parties.",
+      "website": "https://authada.de/en/solutions/wallet-platform/",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ]
+    }
+  ]
+}

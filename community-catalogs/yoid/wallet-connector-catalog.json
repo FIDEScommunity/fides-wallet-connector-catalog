@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:yoid",
+  "connectors": [
+    {
+      "id": "yoid-yoid-eudi-wallet-api",
+      "name": "YOiD EUDI Wallet API",
+      "description": "Connect existing services to EUDI Wallets for onboarding, login, approving transactions, and issuing or verifying digital credentials. The YOiD offering is based on the Lissi ID-Wallet Connector.",
+      "website": "https://www.yoid.es/en/eudi-wallet.html",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "on_premises",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "HAIP v1",
+        "EUDI Wallet ARF"
+      ],
+      "documentation": "https://docs.wallet.lissi.id/home/technical-specifications",
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "walletCompatibility": [
+        "lissi-wallet",
+        "authbound-wallet",
+        "procivis-one-wallet",
+        "eudi-reference-personal-wallet"
+      ],
+      "certificateManagement": "customer_managed"
+    }
+  ]
+}

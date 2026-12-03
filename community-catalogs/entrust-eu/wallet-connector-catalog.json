@@ -1,0 +1,38 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:entrust-eu",
+  "connectors": [
+    {
+      "id": "entrust-eu-workflow-studio-present-digital-identity-wallet",
+      "name": "Workflow Studio – Present Digital Identity Wallet",
+      "description": "Add a Present Digital Identity Wallet task to an Entrust onboarding workflow so users can present a government-issued digital identity credential.",
+      "website": "https://documentation.identity.entrust.com/guide/eu-digital-identity-wallet/",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "mdoc"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ]
+    }
+  ]
+}
