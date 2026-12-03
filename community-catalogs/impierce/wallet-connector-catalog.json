@@ -34,8 +34,11 @@
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ],
-      "catalogTier": "Community"
+      "catalogTier": "Community",
+      "walletCompatibility": [
+        "unime-wallet"
+      ]
     }
   ],
-  "lastUpdated": "2026-12-03T14:44:34+00:00"
+  "lastUpdated": "2026-12-03T14:47:34+00:00"
 }
