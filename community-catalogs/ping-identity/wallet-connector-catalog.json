@@ -1,0 +1,35 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:ping-identity",
+  "connectors": [
+    {
+      "id": "ping-identity-pingone-credentials-connector",
+      "name": "PingOne Credentials Connector",
+      "description": "Build flows in PingOne DaVinci to issue, verify and manage digital verifiable credentials through PingOne Credentials.",
+      "website": "https://docs.pingidentity.com/connectors/p1_credentials_connector.html",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ]
+    }
+  ]
+}

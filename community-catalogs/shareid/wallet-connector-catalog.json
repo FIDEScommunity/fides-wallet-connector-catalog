@@ -1,0 +1,37 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:shareid",
+  "connectors": [
+    {
+      "id": "shareid-shareid-identity-hub",
+      "name": "ShareID Identity Hub",
+      "description": "Combine document checks, liveness verification and EUDI Wallet attestations in an identity verification and authentication platform.",
+      "website": "https://www.shareid.ai/en",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "playgroundUrls": [
+        "https://api.playground.france-identite.gouv.fr/shareid/en/bank"
+      ]
+    }
+  ]
+}

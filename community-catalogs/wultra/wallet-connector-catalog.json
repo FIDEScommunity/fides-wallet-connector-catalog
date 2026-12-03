@@ -1,0 +1,38 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:wultra",
+  "connectors": [
+    {
+      "id": "wultra-digital-id-wallet-gateway",
+      "name": "Digital ID Wallet Gateway",
+      "description": "Integrate digital identity wallets with existing systems to issue, accept and verify attestations across digital and in-person channels.",
+      "website": "https://www.wultra.com/products/digital-identity-wallet-gateway",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ]
+    }
+  ]
+}

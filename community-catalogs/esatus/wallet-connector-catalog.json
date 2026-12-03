@@ -1,0 +1,39 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:esatus",
+  "connectors": [
+    {
+      "id": "esatus-sowl",
+      "name": "SOWL",
+      "description": "Integrate verifiable credentials into existing IAM and KYC processes with components for issuance, verification and wallet-based exchanges.",
+      "website": "https://esatus.com/sowl-platform/",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ]
+    }
+  ]
+}

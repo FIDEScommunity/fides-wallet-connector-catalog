@@ -1,0 +1,31 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:didit",
+  "connectors": [
+    {
+      "id": "didit-didit-eid-verification-eudi-aangekondigd",
+      "name": "Didit eID Verification – EUDI aangekondigd",
+      "description": "Configure digital identity providers for verification in Didit. EUDI Wallet availability is listed as coming soon in the referenced integration information.",
+      "website": "https://didit.me/solutions/eid-verification/",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "development",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ]
+    }
+  ]
+}

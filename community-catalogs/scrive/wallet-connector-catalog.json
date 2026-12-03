@@ -1,0 +1,37 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:scrive",
+  "connectors": [
+    {
+      "id": "scrive-eid-hub-eudi-wallet",
+      "name": "eID Hub – EUDI Wallet",
+      "description": "Connect applications to Scrive’s electronic identity providers through one integration. EUDI Wallet is available as an experimental provider in the testbed.",
+      "website": "https://www.scrive.com/nl/producten/eid-hub",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "playgroundUrls": [
+        "https://testbed-eid.scrive.com/"
+      ]
+    }
+  ]
+}

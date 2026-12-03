@@ -1,0 +1,36 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:microsoft",
+  "connectors": [
+    {
+      "id": "microsoft-entra-verified-id",
+      "name": "Entra Verified ID",
+      "description": "Use the Request Service REST API in Microsoft Entra Verified ID to create issuance and verification requests for verifiable credentials.",
+      "website": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-verified-id",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "jwt_vc",
+        "vcdm_1_1"
+      ],
+      "backendIntegrations": [
+        "rest_api"
+      ],
+      "serviceModels": [
+        "software_only"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ]
+    }
+  ]
+}
