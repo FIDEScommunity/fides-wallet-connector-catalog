@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-03T14:44:34+00:00",
+    "generatedAt": "2026-12-03T14:47:34+00:00",
     "entries": [
         {
             "itemId": "unicore",
@@ -38,6 +38,9 @@
                         "interoperabilityProfiles": [
                             "EUDI Wallet ARF"
                         ],
+                        "walletCompatibility": [
+                            "unime-wallet"
+                        ],
                         "backendIntegrations": [
                             "rest_api"
                         ],
@@ -47,10 +50,10 @@
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-12-03T14:44:34+00:00"
+                "lastUpdated": "2026-12-03T14:47:34+00:00"
             },
-            "publishedAt": "2026-12-03 14:44:34",
-            "updatedAt": "2026-12-03 14:44:34"
+            "publishedAt": "2026-12-03 14:47:34",
+            "updatedAt": "2026-12-03 14:47:34"
         }
     ]
 }
