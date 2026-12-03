@@ -8,6 +8,7 @@
       "description": "Add a Present Digital Identity Wallet task to an Entrust onboarding workflow so users can present a government-issued digital identity credential.",
       "website": "https://documentation.identity.entrust.com/guide/eu-digital-identity-wallet/",
       "connectorFunctions": [
+        "issuer",
         "verifier"
       ],
       "deploymentModel": "saas",
@@ -15,7 +16,7 @@
       "license": "proprietary",
       "status": "beta",
       "vcFormat": [
-        "sd_jwt_vc"
+        "mdoc"
       ],
       "backendIntegrations": [
         "other"
@@ -28,6 +29,9 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
       ]
     }
   ]

@@ -11,7 +11,7 @@
         "issuer",
         "verifier"
       ],
-      "deploymentModel": "saas",
+      "deploymentModel": "on_premises",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
