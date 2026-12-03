@@ -1,0 +1,56 @@
+{
+    "schemaVersion": "1.0.0",
+    "catalogType": "wallet-connector",
+    "generatedAt": "2026-12-03T14:44:34+00:00",
+    "entries": [
+        {
+            "itemId": "unicore",
+            "slug": "impierce",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:impierce",
+                "connectors": [
+                    {
+                        "id": "unicore",
+                        "name": "UniCore",
+                        "description": "Open-source identity agent that connects existing systems with EUDI Wallets and exposes credential issuance, holding and verification through a REST API.",
+                        "website": "https://www.impierce.com/product/unicore",
+                        "documentation": "https://docs.impierce.com/unicore/",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "on_premises",
+                        "openSource": true,
+                        "license": "Apache-2.0",
+                        "status": "beta",
+                        "vcFormat": [
+                            "sd_jwt_vc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "backendIntegrations": [
+                            "rest_api"
+                        ],
+                        "serviceModels": [
+                            "software_only"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-03T14:44:34+00:00"
+            },
+            "publishedAt": "2026-12-03 14:44:34",
+            "updatedAt": "2026-12-03 14:44:34"
+        }
+    ]
+}
