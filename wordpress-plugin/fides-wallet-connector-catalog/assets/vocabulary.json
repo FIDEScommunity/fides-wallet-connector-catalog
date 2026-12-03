@@ -2040,7 +2040,7 @@
       "description": "What a wallet connector lets applications do: issue credentials to wallets (issuer), verify credentials presented by wallets (verifier), or both."
     },
     "deploymentModel": {
-      "description": "Where the connector runs. Managed (SaaS) means the provider hosts it. On-premises means the customer runs it. A connector that does both matches both filters."
+      "description": "Where the connector runs. Hosted (SaaS) means the provider hosts it. On-premises means the customer runs it. A connector that does both matches both filters."
     },
     "SaaS": {
       "description": "Software as a service: the provider hosts and operates the connector in its own cloud, and customers integrate over the internet without running the software themselves."
@@ -2051,17 +2051,8 @@
     "Hybrid deployment": {
       "description": "A mix of hosted and self-operated components, for example a provider-hosted service combined with customer-hosted parts such as a gateway or key store."
     },
-    "serviceModels": {
-      "description": "Whether the provider only delivers software, or also operates part of the credential flow as a managed service on behalf of the customer."
-    },
-    "Software only": {
-      "description": "The provider supplies the connector software or API. The customer operates the issuance or verification flow and remains responsible for it."
-    },
-    "Managed verification": {
-      "description": "The provider runs credential verification as a service: it requests and checks credentials from wallets and returns the verified result to the customer's application."
-    },
-    "Managed issuance": {
-      "description": "The provider runs credential issuance as a service: it issues credentials to wallets on the customer's behalf, under the customer's issuer identity."
+    "managedService": {
+      "description": "Whether the provider runs issuance and/or verification on behalf of the customer, so the customer does not operate that part of the credential flow. Without a managed service the customer runs the flow with the provider's software or API. On-premises connectors are never a managed service."
     },
     "backendIntegrations": {
       "description": "How a customer's backend systems connect to the connector, for example through standard authentication protocols, an API, event callbacks or a server-side library."
@@ -2099,7 +2090,7 @@
       "description": "A reusable, framework-independent HTML element that the application embeds in its pages to show the wallet interaction, for example a QR code or a button."
     },
     "eidasRoles": {
-      "description": "Optional eIDAS-related roles the provider fulfils with this connector. Each role has prerequisites, such as the verifier function, a managed service model and the EUDI Wallet ARF interop profile."
+      "description": "Optional eIDAS-related roles the provider fulfils with this connector. Each role has prerequisites, such as the verifier function, a managed service and the EUDI Wallet ARF interop profile."
     },
     "EAA Provider": {
       "description": "A provider that issues electronic attestations of attributes (EAA) that are not qualified, for use in EUDI Wallets.",
@@ -2108,21 +2099,6 @@
     "QEAA Provider": {
       "description": "A provider that issues qualified electronic attestations of attributes (QEAA). It must be a Qualified Trust Service Provider.",
       "url": "https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/"
-    },
-    "certificateManagement": {
-      "description": "Who manages the certificates the connector uses in wallet interactions, such as access and seal certificates: the provider, the customer, or either."
-    },
-    "Provider-managed certificates": {
-      "description": "The connector provider obtains, installs and renews the certificates on behalf of the customer."
-    },
-    "Customer-managed certificates": {
-      "description": "The customer obtains and renews its own certificates and configures them in the connector."
-    },
-    "Provider- or customer-managed certificates": {
-      "description": "Both models are supported: the provider can manage the certificates, or the customer can bring its own."
-    },
-    "connectorStatus": {
-      "description": "Maturity of the connector. In Development: still being built. Beta: available for early adopters and testing. Production: ready for live use. Deprecated: still listed but being phased out."
     }
   }
 }

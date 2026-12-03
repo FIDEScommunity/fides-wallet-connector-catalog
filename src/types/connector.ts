@@ -1,9 +1,7 @@
 export type ConnectorFunction = 'issuer' | 'verifier';
 export type DeploymentModel = 'saas' | 'on_premises' | 'hybrid';
 export type ConnectorStatus = 'development' | 'beta' | 'production' | 'deprecated';
-export type ServiceModel = 'software_only' | 'managed_verification' | 'managed_issuance';
 export type EidasRole = 'rp_intermediary' | 'eaa_provider' | 'qeaa_provider';
-export type CertificateManagement = 'provider_managed' | 'customer_managed' | 'both';
 
 export interface WalletReference {
   walletCatalogId: string;
@@ -28,23 +26,25 @@ export interface SourceConnector {
   documentation?: string;
   repository?: string;
   playgroundUrls?: string[];
-  connectorFunctions: ConnectorFunction[];
-  deploymentModel: DeploymentModel;
-  openSource: boolean;
-  license: string;
+  // Optional in the source data so listings can be prepared with partial information; the forms still require them.
+  connectorFunctions?: ConnectorFunction[];
+  deploymentModel?: DeploymentModel;
+  openSource?: boolean;
+  license?: string;
   licenseOther?: string;
-  status: ConnectorStatus;
-  vcFormat: string[];
+  /** Optional and no longer shown in the UI; kept for compatibility with the wallet catalog. */
+  status?: ConnectorStatus;
+  vcFormat?: string[];
   issuanceProtocols?: string[];
   presentationProtocols?: string[];
   interoperabilityProfiles?: string[];
   credentialStatusMethods?: string[];
   walletCompatibility?: string[];
-  backendIntegrations: string[];
+  backendIntegrations?: string[];
   frontendIntegrations?: string[];
-  serviceModels: ServiceModel[];
+  /** The provider runs issuance or verification on behalf of the customer. Always false for on-premises. */
+  managedService?: boolean;
   eidasRoles?: EidasRole[];
-  certificateManagement?: CertificateManagement;
   /** Stamped by the WordPress export (Community | Pro); inherited from the organization when absent. */
   catalogTier?: string;
   /** Set by the WordPress export for Community organizations with a curated full listing. */

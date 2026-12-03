@@ -108,13 +108,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
         const FRONTEND_INTEGRATIONS = array('hosted_ui_redirect', 'headless_api', 'frontend_sdk', 'web_component', 'other');
 
         /** @var string[] */
-        const SERVICE_MODELS = array('software_only', 'managed_verification', 'managed_issuance');
-
-        /** @var string[] */
         const EIDAS_ROLES = array('rp_intermediary', 'eaa_provider', 'qeaa_provider');
-
-        /** @var string[] */
-        const CERTIFICATE_MANAGEMENT = array('provider_managed', 'customer_managed', 'both');
 
         /** @var string[] Connector keys that can be stored/exported (schema property order). */
         const CONNECTOR_KEYS = array(
@@ -143,9 +137,8 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
             'walletCompatibility',
             'backendIntegrations',
             'frontendIntegrations',
-            'serviceModels',
+            'managedService',
             'eidasRoles',
-            'certificateManagement',
         );
 
         /**
@@ -226,20 +219,10 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
                     'web_component'      => 'Web component',
                     'other'              => 'Other',
                 ),
-                'serviceModels'      => array(
-                    'software_only'        => 'Software only',
-                    'managed_verification' => 'Managed verification',
-                    'managed_issuance'     => 'Managed issuance',
-                ),
                 'eidasRoles'         => array(
                     'rp_intermediary' => 'RP intermediary',
                     'eaa_provider'    => 'EAA provider',
                     'qeaa_provider'   => 'QEAA provider',
-                ),
-                'certificateManagement' => array(
-                    'provider_managed' => 'Provider-managed',
-                    'customer_managed' => 'Customer-managed',
-                    'both'             => 'Provider- or customer-managed',
                 ),
             );
         }
@@ -262,9 +245,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
                 'credentialStatusMethods'  => self::CREDENTIAL_STATUS_METHODS,
                 'backendIntegrations'      => self::BACKEND_INTEGRATIONS,
                 'frontendIntegrations'     => self::FRONTEND_INTEGRATIONS,
-                'serviceModels'            => self::SERVICE_MODELS,
                 'eidasRoles'               => self::EIDAS_ROLES,
-                'certificateManagement'    => self::CERTIFICATE_MANAGEMENT,
             );
         }
 
@@ -407,16 +388,27 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
             $is_verifier = in_array('verifier', $functions, true);
 
             // Single-value enums.
-            $deployment = self::text($input['deploymentModel'] ?? '');
+            // The form sends the checkboxes as deploymentModels (saas and/or on_premises);
+            // both checked is stored as "hybrid". A single deploymentModel value is still accepted.
+            $deployment_picks = array();
+            foreach (self::as_list($input['deploymentModels'] ?? array()) as $pick) {
+                $deployment_picks[] = self::text($pick);
+            }
+            if ($deployment_picks) {
+                $has_saas = in_array('saas', $deployment_picks, true) || in_array('hybrid', $deployment_picks, true);
+                $has_prem = in_array('on_premises', $deployment_picks, true) || in_array('hybrid', $deployment_picks, true);
+                $deployment = $has_saas && $has_prem ? 'hybrid' : ($has_saas ? 'saas' : ($has_prem ? 'on_premises' : ''));
+            } else {
+                $deployment = self::text($input['deploymentModel'] ?? '');
+            }
             if (! in_array($deployment, self::DEPLOYMENT_MODELS, true)) {
                 $errors[] = 'Select a deployment model.';
             } else {
                 $out['deploymentModel'] = $deployment;
             }
+            // Status is optional and no longer shown; an existing valid value is kept.
             $status = self::text($input['status'] ?? '');
-            if (! in_array($status, self::STATUSES, true)) {
-                $errors[] = 'Select a connector status.';
-            } else {
+            if ($status !== '' && in_array($status, self::STATUSES, true)) {
                 $out['status'] = $status;
             }
 
@@ -487,27 +479,26 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
             if ($frontend) {
                 $out['frontendIntegrations'] = $frontend;
             }
-            $service_models = self::enum_list($input['serviceModels'] ?? array(), self::SERVICE_MODELS, $errors, 'Service models');
-            if (! $service_models) {
-                $errors[] = 'Select at least one service model.';
+            // Managed service: the provider runs issuance or verification on behalf of the customer.
+            // On-premises connectors are always software only.
+            // Submissions stored before managedService existed carry the old serviceModels list.
+            if (array_key_exists('managedService', $input)) {
+                $managed_input = self::truthy($input['managedService']);
             } else {
-                $out['serviceModels'] = $service_models;
+                $legacy_models = array();
+                foreach (self::as_list($input['serviceModels'] ?? array()) as $legacy) {
+                    $legacy_models[] = self::text($legacy);
+                }
+                $managed_input = (bool) array_intersect($legacy_models, array('managed_verification', 'managed_issuance'));
             }
+            $managed_service = $managed_input && $deployment !== 'on_premises';
+            $out['managedService'] = $managed_service;
 
             // eIDAS roles.
             $roles = self::enum_list($input['eidasRoles'] ?? array(), self::EIDAS_ROLES, $errors, 'eIDAS roles');
             if ($roles) {
                 $out['eidasRoles'] = $roles;
-                array_push($errors, ...self::eidas_role_errors($roles, $functions, $service_models, $profiles, $org_id, $context));
-            }
-
-            $cert = self::text($input['certificateManagement'] ?? '');
-            if ($cert !== '') {
-                if (! in_array($cert, self::CERTIFICATE_MANAGEMENT, true)) {
-                    $errors[] = 'Certificate management has an invalid value.';
-                } else {
-                    $out['certificateManagement'] = $cert;
-                }
+                array_push($errors, ...self::eidas_role_errors($roles, $functions, $managed_service, $profiles, $org_id, $context));
             }
 
             // Wallet references.
@@ -570,20 +561,20 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
          *
          * @param string[]             $roles          Selected roles.
          * @param string[]             $functions      Selected functions.
-         * @param string[]             $service_models Selected service models.
+         * @param bool                 $managed_service Whether the provider runs the service on behalf of the customer.
          * @param string[]             $profiles       Selected interop profiles.
          * @param string               $org_id         Owning organization id.
          * @param array<string, mixed> $context        Lookups.
          * @return string[]
          */
-        public static function eidas_role_errors(array $roles, array $functions, array $service_models, array $profiles, string $org_id, array $context = array()): array {
+        public static function eidas_role_errors(array $roles, array $functions, bool $managed_service, array $profiles, string $org_id, array $context = array()): array {
             $errors = array();
             if (in_array('rp_intermediary', $roles, true)) {
                 if (! in_array('verifier', $functions, true)) {
                     $errors[] = 'The RP intermediary role requires the verifier function.';
                 }
-                if (! in_array('managed_verification', $service_models, true)) {
-                    $errors[] = 'The RP intermediary role requires the "Managed verification" service model.';
+                if (! $managed_service) {
+                    $errors[] = 'The RP intermediary role requires a managed service.';
                 }
                 if (! in_array('EUDI Wallet ARF', $profiles, true)) {
                     $errors[] = 'The RP intermediary role requires the "EUDI Wallet ARF" interop profile.';
@@ -594,8 +585,8 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
                 if (! in_array('issuer', $functions, true)) {
                     $errors[] = 'The EAA and QEAA provider roles require the issuer function.';
                 }
-                if (! in_array('managed_issuance', $service_models, true)) {
-                    $errors[] = 'The EAA and QEAA provider roles require the "Managed issuance" service model.';
+                if (! $managed_service) {
+                    $errors[] = 'The EAA and QEAA provider roles require a managed service.';
                 }
             }
             if (in_array('qeaa_provider', $roles, true)) {
@@ -792,6 +783,13 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
         /**
          * @param mixed $value
          */
+        private static function truthy($value): bool {
+            if (is_bool($value)) {
+                return $value;
+            }
+            return in_array(strtolower(trim((string) $value)), array('1', 'true', 'yes', 'on'), true);
+        }
+
         private static function text($value): string {
             if (is_array($value) || is_object($value)) {
                 return '';

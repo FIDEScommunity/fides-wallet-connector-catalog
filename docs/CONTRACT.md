@@ -20,17 +20,20 @@ The Wallet Connector Catalog describes products that integrate relying-party and
 
 The crawler enforces these rules before writing `data/aggregated.json`.
 
+## Required fields
+
+The source schema only requires `id`, `name` and `description` per connector, so listings can be prepared with partial information. The WordPress submit/update forms (and the PHP normalizer) still require connector functions, deployment model, license, VC formats, backend integrations and the protocols that match the selected functions, so organizations complete them when they update their listing. Conditional rules remain: `licenseOther` only with license `other`, and the eIDAS role requirements.
+
 ## Taxonomies
 
-Shared wallet taxonomies retain their canonical field names and values: `vcFormat`, `issuanceProtocols`, `presentationProtocols`, `interoperabilityProfiles`, `credentialStatusMethods`, `deploymentModel`, `openSource`, `license`, and `status`.
+Shared wallet taxonomies retain their canonical field names and values: `vcFormat`, `issuanceProtocols`, `presentationProtocols`, `interoperabilityProfiles`, `credentialStatusMethods`, `deploymentModel`, `openSource`, and `license`. `status` is optional and no longer shown in the UI. `deploymentModel` keeps the wallet catalog values (`saas`, `on_premises`, `hybrid`); the forms present it as two checkboxes, where both checked means `hybrid`.
 
 Connector-specific fields are:
 
 - `connectorFunctions`: `issuer`, `verifier`
 - `backendIntegrations`: `oidc_oauth2`, `saml2`, `rest_api`, `webhooks`, `server_sdk`, `other`
 - `frontendIntegrations`: `hosted_ui_redirect`, `headless_api`, `frontend_sdk`, `web_component`, `other`
-- `serviceModels`: `software_only`, `managed_verification`, `managed_issuance`
-- `certificateManagement`: `provider_managed`, `customer_managed`, `both`
+- `managedService`: boolean, true when the provider runs issuance and/or verification on behalf of the customer (always false for `on_premises`). Replaces the former `serviceModels` array; `certificateManagement` was removed.
 - `eidasRoles`: `rp_intermediary`, `eaa_provider`, `qeaa_provider`
 
 ## Media (Pro)

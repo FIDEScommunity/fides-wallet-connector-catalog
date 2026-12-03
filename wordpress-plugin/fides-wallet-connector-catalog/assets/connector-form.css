@@ -189,6 +189,10 @@
   flex-shrink: 0;
 }
 
+.fides-form-choices--single {
+  grid-template-columns: 1fr;
+}
+
 .fides-form-choices-inline {
   display: flex;
   flex-wrap: wrap;

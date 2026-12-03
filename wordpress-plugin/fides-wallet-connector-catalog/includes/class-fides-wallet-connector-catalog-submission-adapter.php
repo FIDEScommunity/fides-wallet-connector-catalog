@@ -107,9 +107,8 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Adapter')) {
                         'walletCompatibility'       => 'Supported personal wallets',
                         'backendIntegrations'       => 'Backend integrations',
                         'frontendIntegrations'      => 'Frontend integrations',
-                        'serviceModels'             => 'Service models',
+                        'managedService'            => 'Managed service',
                         'eidasRoles'                => 'eIDAS roles',
-                        'certificateManagement'     => 'Certificate management',
                     ),
                 )
             );

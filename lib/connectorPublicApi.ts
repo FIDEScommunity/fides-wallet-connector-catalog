@@ -41,7 +41,7 @@ export interface PublicConnector {
   interoperabilityProfiles?: string[];
   backendIntegrations?: string[];
   frontendIntegrations?: string[];
-  serviceModels?: string[];
+  managedService?: boolean;
   eidasRoles?: string[];
   orgId?: string;
   organization?: PublicOrganization;
@@ -160,7 +160,7 @@ export function queryConnectors(
   const vcFormats = parseQueryArray(query.vcFormat);
   const backendIntegrations = parseQueryArray(query.backendIntegration);
   const frontendIntegrations = parseQueryArray(query.frontendIntegration);
-  const serviceModels = parseQueryArray(query.serviceModel);
+  const managedService = parseBool(query.managedService);
   const profiles = parseQueryArray(query.interoperabilityProfile);
   const openSource = parseBool(query.openSource);
   const eudi = parseBool(query.eudi);
@@ -201,9 +201,8 @@ export function queryConnectors(
     const selected = new Set(frontendIntegrations);
     list = list.filter((connector) => includesAny(connector.frontendIntegrations, selected));
   }
-  if (serviceModels.length > 0) {
-    const selected = new Set(serviceModels);
-    list = list.filter((connector) => includesAny(connector.serviceModels, selected));
+  if (managedService !== undefined) {
+    list = list.filter((connector) => (connector.managedService === true) === managedService);
   }
   if (profiles.length > 0) {
     const selected = new Set(profiles);

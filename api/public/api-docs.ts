@@ -90,16 +90,10 @@ const spec = {
             description: 'Frontend integration code (OR).',
           },
           {
-            name: 'serviceModel',
+            name: 'managedService',
             in: 'query',
-            schema: {
-              type: 'array',
-              items: {
-                type: 'string',
-                enum: ['software_only', 'managed_verification', 'managed_issuance'],
-              },
-            },
-            description: 'Service model (OR).',
+            schema: { type: 'boolean' },
+            description: 'true keeps connectors where the provider runs issuance or verification on behalf of the customer; false keeps the others.',
           },
           {
             name: 'interoperabilityProfile',
@@ -207,7 +201,7 @@ const spec = {
           license: { type: 'string' },
           status: { type: 'string' },
           vcFormat: stringArray,
-          serviceModels: stringArray,
+          managedService: { type: 'boolean' },
           eidasRoles: stringArray,
           orgId: { type: 'string' },
           isEudiWalletConnector: { type: 'boolean' },

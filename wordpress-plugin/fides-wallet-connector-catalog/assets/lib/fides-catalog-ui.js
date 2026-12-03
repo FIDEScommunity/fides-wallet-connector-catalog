@@ -65,11 +65,6 @@
       'PKI Cert Validity': 'pkiCertValidity'
     },
     connectorDeployment: { saas: 'SaaS', on_premises: 'On-premises', hybrid: 'Hybrid deployment' },
-    connectorServiceModel: {
-      software_only: 'Software only',
-      managed_verification: 'Managed verification',
-      managed_issuance: 'Managed issuance'
-    },
     connectorBackendIntegration: {
       oidc_oauth2: 'OIDC / OAuth 2.0',
       saml2: 'SAML 2.0',
@@ -87,11 +82,6 @@
       rp_intermediary: 'Intermediary',
       eaa_provider: 'EAA Provider',
       qeaa_provider: 'QEAA Provider'
-    },
-    connectorCertificateManagement: {
-      provider_managed: 'Provider-managed certificates',
-      customer_managed: 'Customer-managed certificates',
-      both: 'Provider- or customer-managed certificates'
     },
     eidasTrustService: {
       'Q_CERT_ESIG': 'QESig',
@@ -4424,9 +4414,6 @@
     saas: 'SaaS',
     on_premises: 'On-premises',
     hybrid: 'Hybrid',
-    software_only: 'Software only',
-    managed_verification: 'Managed verification',
-    managed_issuance: 'Managed issuance',
     oidc_oauth2: 'OIDC / OAuth 2.0',
     saml2: 'SAML 2.0',
     rest_api: 'REST API',
@@ -4440,9 +4427,6 @@
     rp_intermediary: 'RP intermediary',
     eaa_provider: 'EAA provider',
     qeaa_provider: 'QEAA provider',
-    provider_managed: 'Provider-managed',
-    customer_managed: 'Customer-managed',
-    both: 'Provider- or customer-managed',
     development: 'In Development',
     beta: 'Beta',
     production: 'Production',
@@ -4621,20 +4605,20 @@
       '<div class="fides-details-kv fides-details-kv--technical-grid">' +
       renderEudiWalletConnectorRow(connector, vocabulary) +
       renderTechnicalKvRow('eIDAS Roles', eidasRoleChecks) +
-      renderTechnicalKvRowText('Certificate management', connector.certificateManagement ? [connector.certificateManagement] : [], connectorValueLabel, vocabulary, 'connectorCertificateManagement') +
       '</div></div>';
 
     const model = String(connector.deploymentModel || '').toLowerCase();
     const deploymentChecks = model
       ? renderWalletCheckGroup([
-        renderConnectorCheckOption('SaaS', model === 'saas' || model === 'hybrid', vocabulary, 'SaaS'),
+        renderConnectorCheckOption('Hosted (SaaS)', model === 'saas' || model === 'hybrid', vocabulary, 'SaaS'),
         renderConnectorCheckOption('On-premises', model === 'on_premises' || model === 'hybrid', vocabulary, 'On-premises')
       ])
       : '';
     const operations = buildTechnicalKvSection('Product & deployment', 'operations', [
       deploymentChecks ? renderTechnicalKvRow('Deployment', deploymentChecks) : '',
-      renderTechnicalKvRowText('Service model', arrayValues(connector.serviceModels), connectorValueLabel, vocabulary, 'connectorServiceModel'),
-      renderTechnicalKvRow('Status', escapeHtml(walletStatusDisplay(connector))),
+      typeof connector.managedService === 'boolean'
+        ? renderTechnicalKvRow('Managed service', escapeHtml(connector.managedService ? 'Yes' : 'No'))
+        : '',
       renderTechnicalKvRow('License', escapeHtml(walletLicenseKvDisplay(connector)))
     ]);
 

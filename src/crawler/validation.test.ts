@@ -21,7 +21,7 @@ const baseConnector: SourceConnector = {
   issuanceProtocols: ['OpenID4VCI'],
   presentationProtocols: ['OpenID4VP'],
   backendIntegrations: ['rest_api'],
-  serviceModels: ['managed_issuance', 'managed_verification'],
+  managedService: true,
 };
 
 const wallets = new Map<string, WalletEntry>([

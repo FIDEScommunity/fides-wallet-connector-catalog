@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Wallet Connector Catalog
  * Description: Searchable catalog of issuer and verifier wallet connector products with shared SSR, SEO, and modal support, plus submit/update forms ([fides_wallet_connector_submit_form], [fides_wallet_connector_update_form]) backed by the shared submission core.
- * Version: 1.2.5
+ * Version: 1.3.0
  * Author: FIDES Community
  * License: Apache-2.0
  * Text Domain: fides-wallet-connector-catalog
@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_WALLET_CONNECTOR_CATALOG_VERSION', '1.2.5');
+define('FIDES_WALLET_CONNECTOR_CATALOG_VERSION', '1.3.0');
 define('FIDES_WALLET_CONNECTOR_CATALOG_DIR', plugin_dir_path(__FILE__));
 define('FIDES_WALLET_CONNECTOR_CATALOG_URL', plugin_dir_url(__FILE__));
 
@@ -126,6 +126,10 @@ function fides_wallet_connector_catalog_shortcode($atts): string {
     ), $atts, 'fides_wallet_connector_catalog');
     wp_enqueue_style('fides-wallet-connector-catalog');
     wp_enqueue_script('fides-wallet-connector-catalog-ui');
+    // Load the FIDES Assistant so the "Ask FIDES" button can open it (same as the wallet catalog).
+    if (has_action('fides_assistant_enqueue_headless') !== false) {
+        do_action('fides_assistant_enqueue_headless');
+    }
     wp_enqueue_script('fides-wallet-connector-catalog');
     // Tell the UI which page hosts the listing so closing a deeplinked modal restores the listing URL.
     $listing_url = get_permalink();

@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: Apache-2.0
 
 Searchable wallet connector catalog with shared modal, SSR, SEO, sitemap, query deeplinks, and pretty detail URLs.
@@ -18,6 +18,13 @@ Supported deeplinks:
 * `/connector/<id>/`
 
 == Changelog ==
+
+= 1.3.0 =
+* Data model simplification. Deployment is now two checkboxes (Hosted (SaaS) and On-premises; both means hybrid, stored in the same deploymentModel field as before).
+* Service models are replaced by one Managed service flag (managedService): the provider runs issuance and/or verification on behalf of the customer. It is only asked for SaaS and hybrid, and eIDAS roles (rp_intermediary, eaa_provider, qeaa_provider) now require it. Stored submissions with the old serviceModels list are converted automatically.
+* Status and certificate management are removed from forms, filters, sorting and the modal. Status stays optional in the schema.
+* The JSON schema now only requires id, name and description, so listings can be prepared with partial data. The submit/update forms still require the full set.
+* Fix: the Ask FIDES button works again (the headless assistant is now enqueued by the shortcode).
 
 = 1.2.5 =
 * Add the shared outbound attribution from tiles 1.13.76 to the connector modal (the rest of the connector UI is unchanged): outbound links in the modal now carry utm_source=fides.community, utm_medium=referral and utm_campaign=<type>_catalog so receiving sites can see FIDES as the source. Links that already have a utm_source, links to fides.community and mailto links are left alone. Set window.fidesCatalogOutboundUtm = false to switch it off.
@@ -34,7 +41,7 @@ Supported deeplinks:
 
 = 1.2.2 =
 * Listing filters: EUDI Wallet is a filter group at the top, with EUDI Wallet Connector (on by default) and eIDAS Intermediary. Removed the quick-filter row for those options, plus organization, status, credential status, VC format, interop profile, service model, the eIDAS role group, and the "Added last 30 days" quick filter.
-* Deployment is two checkboxes, Managed (SaaS) and On-premises. A hybrid connector matches both.
+* Deployment is two checkboxes, Hosted (SaaS) and On-premises. A hybrid connector matches both.
 * Filter groups are ordered EUDI Wallet, Capabilities, Deployment Model (those three open by default), Backend Integration, Frontend Integration, Country, License.
 * Connector modal: eIDAS and EUDI Wallet is the first block inside Specifications, ahead of Key capabilities, and includes the eIDAS roles and certificate management. A Business wallet field in Additional Product Information links to the suite this connector belongs to. Integration shows every backend and frontend option. The EUDI Wallet filter selection counts toward the active-filter indicator.
 

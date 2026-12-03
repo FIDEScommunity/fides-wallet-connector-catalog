@@ -213,8 +213,8 @@ async function crawl(): Promise<void> {
       totalOrganizations: new Set(connectors.map((connector) => connector.orgId)).size,
       eudiWalletConnectors: connectors.filter((connector) => connector.isEudiWalletConnector).length,
       byFunction: {
-        issuer: connectors.filter((connector) => connector.connectorFunctions.includes('issuer')).length,
-        verifier: connectors.filter((connector) => connector.connectorFunctions.includes('verifier')).length,
+        issuer: connectors.filter((connector) => (connector.connectorFunctions ?? []).includes('issuer')).length,
+        verifier: connectors.filter((connector) => (connector.connectorFunctions ?? []).includes('verifier')).length,
       },
       byDeploymentModel: {
         saas: connectors.filter((connector) => connector.deploymentModel === 'saas').length,

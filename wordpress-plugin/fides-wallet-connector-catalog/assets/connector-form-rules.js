@@ -35,6 +35,19 @@
     };
   }
 
+  /** Two deployment checkboxes map to one stored value; both checked means "hybrid". */
+  function deploymentFromChecks(saas, onPremises) {
+    if (saas && onPremises) return "hybrid";
+    if (saas) return "saas";
+    if (onPremises) return "on_premises";
+    return "";
+  }
+
+  /** The managed service question only applies when the connector can be vendor-hosted. */
+  function managedServiceApplies(deploymentModel) {
+    return deploymentModel === "saas" || deploymentModel === "hybrid";
+  }
+
   /** The "Other" license name field only applies to license "other". */
   function licenseOtherApplies(license) {
     return license === "other";
@@ -58,15 +71,15 @@
    */
   function eidasRoleAvailability(state, orgHasQeaa) {
     var functions = list(state.connectorFunctions);
-    var serviceModels = list(state.serviceModels);
+    var managed = !!state.managedService && managedServiceApplies(state.deploymentModel);
     var profiles = list(state.interoperabilityProfiles);
 
     var rp = [];
-    if (!has(serviceModels, "managed_verification")) rp.push("Managed verification service model");
+    if (!managed) rp.push("Managed service");
     if (!has(profiles, ARF_PROFILE)) rp.push(ARF_PROFILE + " interop profile");
 
     var eaa = [];
-    if (!has(serviceModels, "managed_issuance")) eaa.push("Managed issuance service model");
+    if (!managed) eaa.push("Managed service");
 
     var qeaa = eaa.slice();
     if (orgHasQeaa !== true) qeaa.push("QTSP with QEAA in the Organization Catalog");
@@ -121,12 +134,10 @@
 
     if (!functions.length) add("connectorFunctions", "Select at least one connector function (issuer and/or verifier).");
     if (!state.deploymentModel) add("deploymentModel", "Select a deployment model.");
-    if (!state.status) add("status", "Select a connector status.");
     if (!state.license) add("license", "Select a license.");
     if (state.license === "other" && !String(state.licenseOther || "").trim()) {
       add("licenseOther", 'Please specify the license when "Other" is selected.');
     }
-    if (!list(state.serviceModels).length) add("serviceModels", "Select at least one service model.");
     if (!list(state.vcFormat).length) add("vcFormat", "Select at least one VC format.");
     if (groups.issuance && !list(state.issuanceProtocols).length) {
       add("issuanceProtocols", "Select at least one issuance protocol for an issuer connector.");
@@ -164,6 +175,8 @@
   return {
     ARF_PROFILE: ARF_PROFILE,
     protocolGroups: protocolGroups,
+    deploymentFromChecks: deploymentFromChecks,
+    managedServiceApplies: managedServiceApplies,
     licenseOtherApplies: licenseOtherApplies,
     deriveOpenSource: deriveOpenSource,
     eidasRoleAvailability: eidasRoleAvailability,

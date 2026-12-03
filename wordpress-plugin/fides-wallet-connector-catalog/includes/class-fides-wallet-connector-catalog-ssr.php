@@ -188,11 +188,17 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_SSR')) {
             protected function detail_meta_rows(array $item): array {
                 $td   = 'fides-wallet-connector-catalog';
                 $rows = array();
-                if (! empty($item['status'])) {
-                    $rows[] = array('label' => __('Status', $td), 'html' => esc_html($this->value_label((string) $item['status'])));
-                }
                 if (! empty($item['deploymentModel'])) {
-                    $rows[] = array('label' => __('Deployment', $td), 'html' => esc_html($this->value_label((string) $item['deploymentModel'])));
+                    $deployment_labels = array(
+                        'saas'        => __('Hosted (SaaS)', $td),
+                        'on_premises' => __('On-premises', $td),
+                        'hybrid'      => __('Hosted (SaaS) and on-premises', $td),
+                    );
+                    $deployment = (string) $item['deploymentModel'];
+                    $rows[]     = array('label' => __('Deployment', $td), 'html' => esc_html($deployment_labels[ $deployment ] ?? $this->value_label($deployment)));
+                }
+                if (array_key_exists('managedService', $item)) {
+                    $rows[] = array('label' => __('Managed service', $td), 'html' => esc_html(! empty($item['managedService']) ? __('Yes', $td) : __('No', $td)));
                 }
                 if (! empty($item['license']) && is_string($item['license'])) {
                     $license = $this->value_label($item['license'], 'license');
@@ -200,9 +206,6 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_SSR')) {
                         $license = trim($item['licenseOther']);
                     }
                     $rows[] = array('label' => __('License', $td), 'html' => esc_html($license));
-                }
-                if (! empty($item['certificateManagement']) && is_string($item['certificateManagement'])) {
-                    $rows[] = array('label' => __('Certificate management', $td), 'html' => esc_html($this->value_label($item['certificateManagement'])));
                 }
                 if (! empty($item['organization']['country'])) {
                     $rows[] = array('label' => __('Provider country', $td), 'html' => esc_html((string) $item['organization']['country']));
@@ -219,8 +222,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_SSR')) {
                     . $this->render_chip_section($this->list_field($item, 'presentationProtocols'), __('Presentation protocols', $td))
                     . $this->render_chip_section($this->list_field($item, 'credentialStatusMethods'), __('Credential status methods', $td))
                     . $this->render_chip_section($this->labeled_list($item, 'backendIntegrations'), __('Backend integrations', $td))
-                    . $this->render_chip_section($this->labeled_list($item, 'frontendIntegrations'), __('Frontend integrations', $td))
-                    . $this->render_chip_section($this->labeled_list($item, 'serviceModels'), __('Service models', $td));
+                    . $this->render_chip_section($this->labeled_list($item, 'frontendIntegrations'), __('Frontend integrations', $td));
             }
         }
     }

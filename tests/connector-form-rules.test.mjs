@@ -8,7 +8,7 @@ const Rules = require('../wordpress-plugin/fides-wallet-connector-catalog/assets
 const baseState = () => ({
   orgId: 'acme',
   connectorFunctions: ['issuer'],
-  serviceModels: ['software_only'],
+  managedService: false,
   interoperabilityProfiles: [],
   eidasRoles: [],
   license: 'MIT',
@@ -18,7 +18,6 @@ const baseState = () => ({
   vcFormat: ['sd_jwt_vc'],
   backendIntegrations: ['rest_api'],
   deploymentModel: 'saas',
-  status: 'production',
   walletRef: '',
 });
 
@@ -53,14 +52,14 @@ test('license other requires a value', () => {
   assert.ok(errors.some((e) => e.field === 'licenseOther'));
 });
 
-test('eIDAS role availability follows functions, service models, profiles and QEAA', () => {
+test('eIDAS role availability follows functions, managed service, profiles and QEAA', () => {
   const none = Rules.eidasRoleAvailability(baseState(), false);
   assert.equal(none.rp_intermediary.visible, false);
   assert.equal(none.eaa_provider.visible, true);
   assert.equal(none.eaa_provider.enabled, false);
   assert.ok(none.eaa_provider.missing.length > 0);
 
-  const issuer = { ...baseState(), serviceModels: ['managed_issuance'] };
+  const issuer = { ...baseState(), managedService: true };
   assert.equal(Rules.eidasRoleAvailability(issuer, false).eaa_provider.enabled, true);
   assert.equal(Rules.eidasRoleAvailability(issuer, false).qeaa_provider.enabled, false);
   assert.equal(Rules.eidasRoleAvailability(issuer, true).qeaa_provider.enabled, true);
@@ -68,7 +67,7 @@ test('eIDAS role availability follows functions, service models, profiles and QE
   const verifier = {
     ...baseState(),
     connectorFunctions: ['verifier'],
-    serviceModels: ['managed_verification'],
+    managedService: true,
     interoperabilityProfiles: ['EUDI Wallet ARF'],
   };
   assert.equal(Rules.eidasRoleAvailability(verifier, false).rp_intermediary.enabled, true);
@@ -77,9 +76,9 @@ test('eIDAS role availability follows functions, service models, profiles and QE
 });
 
 test('pruneEidasRoles drops roles that are no longer allowed', () => {
-  const state = { ...baseState(), serviceModels: ['software_only'], eidasRoles: ['eaa_provider', 'rp_intermediary'] };
+  const state = { ...baseState(), managedService: false, eidasRoles: ['eaa_provider', 'rp_intermediary'] };
   assert.deepEqual(Rules.pruneEidasRoles(state, false), []);
-  const ok = { ...state, serviceModels: ['managed_issuance'] };
+  const ok = { ...state, managedService: true };
   assert.deepEqual(Rules.pruneEidasRoles(ok, false), ['eaa_provider']);
 });
 
@@ -105,4 +104,16 @@ test('walletRef must be a business wallet of the same org', () => {
   assert.equal(run('b').length, 1);
   assert.equal(run('c').length, 1);
   assert.equal(run('zzz').length, 1);
+});
+
+test('deployment checkboxes map to one stored value and gate the managed service question', () => {
+  assert.equal(Rules.deploymentFromChecks(true, false), 'saas');
+  assert.equal(Rules.deploymentFromChecks(false, true), 'on_premises');
+  assert.equal(Rules.deploymentFromChecks(true, true), 'hybrid');
+  assert.equal(Rules.deploymentFromChecks(false, false), '');
+  assert.equal(Rules.managedServiceApplies('saas'), true);
+  assert.equal(Rules.managedServiceApplies('hybrid'), true);
+  assert.equal(Rules.managedServiceApplies('on_premises'), false);
+  const onPrem = { ...baseState(), deploymentModel: 'on_premises', managedService: true };
+  assert.equal(Rules.eidasRoleAvailability(onPrem, false).eaa_provider.enabled, false);
 });

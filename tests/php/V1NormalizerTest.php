@@ -24,10 +24,9 @@ final class V1NormalizerTest extends TestCase {
             'id'                  => 'acme-connect',
             'name'                => 'Acme Connect',
             'description'         => 'Connector for issuing credentials.',
-            'status'              => 'production',
             'deploymentModel'     => 'saas',
             'connectorFunctions'  => array('issuer'),
-            'serviceModels'       => array('software_only'),
+            'managedService'      => false,
             'license'             => 'MIT',
             'vcFormat'            => array('sd_jwt_vc'),
             'issuanceProtocols'   => array('OpenID4VCI'),
@@ -51,9 +50,21 @@ final class V1NormalizerTest extends TestCase {
     public function test_required_fields_are_enforced(): void {
         $result = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate(array(), $this->context());
         $joined = implode(' | ', $result['errors']);
-        foreach (array('id is required', 'name is required', 'Description is required', 'connector function', 'deployment model', 'status', 'license', 'VC format', 'backend integration', 'service model') as $needle) {
+        foreach (array('id is required', 'name is required', 'Description is required', 'connector function', 'deployment model', 'license', 'VC format', 'backend integration') as $needle) {
             $this->assertStringContainsStringIgnoringCase($needle, $joined);
         }
+    }
+
+    public function test_deployment_checkboxes_map_to_one_value_and_managed_service_follows_deployment(): void {
+        $both = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($this->issuer(array('deploymentModel' => '', 'deploymentModels' => array('saas', 'on_premises'), 'managedService' => '1')), $this->context());
+        $this->assertSame(array(), $both['errors']);
+        $this->assertSame('hybrid', $both['connector']['deploymentModel']);
+        $this->assertTrue($both['connector']['managedService']);
+
+        $prem = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($this->issuer(array('deploymentModels' => array('on_premises'), 'managedService' => true)), $this->context());
+        $this->assertSame('on_premises', $prem['connector']['deploymentModel']);
+        $this->assertFalse($prem['connector']['managedService']);
+        $this->assertArrayNotHasKey('status', $prem['connector']);
     }
 
     public function test_issuer_requires_issuance_protocols(): void {
@@ -62,7 +73,7 @@ final class V1NormalizerTest extends TestCase {
     }
 
     public function test_verifier_requires_presentation_protocols_and_drops_issuance(): void {
-        $input  = $this->issuer(array('connectorFunctions' => array('verifier'), 'serviceModels' => array('software_only')));
+        $input  = $this->issuer(array('connectorFunctions' => array('verifier'), 'managedService' => false));
         $result = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($input, $this->context());
         $this->assertStringContainsString('presentation protocol', implode(' ', $result['errors']));
 
@@ -145,7 +156,7 @@ final class V1NormalizerTest extends TestCase {
         $good = $this->issuer(array(
             'connectorFunctions'    => array('verifier'),
             'presentationProtocols' => array('OpenID4VP'),
-            'serviceModels'         => array('managed_verification'),
+            'managedService'        => true,
             'interoperabilityProfiles' => array('EUDI Wallet ARF'),
             'eidasRoles'            => array('rp_intermediary'),
         ));
@@ -158,7 +169,7 @@ final class V1NormalizerTest extends TestCase {
     }
 
     public function test_qeaa_provider_requires_issuer_managed_issuance_and_qtsp(): void {
-        $input = $this->issuer(array('serviceModels' => array('managed_issuance'), 'eidasRoles' => array('qeaa_provider')));
+        $input = $this->issuer(array('managedService' => true, 'eidasRoles' => array('qeaa_provider')));
         $bad   = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($input, $this->context());
         $this->assertStringContainsString('QTSP', implode(' ', $bad['errors']));
 
@@ -167,11 +178,11 @@ final class V1NormalizerTest extends TestCase {
 
         $eaa = $this->issuer(array('eidasRoles' => array('eaa_provider')));
         $result = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($eaa, $this->context());
-        $this->assertStringContainsString('Managed issuance', implode(' ', $result['errors']));
+        $this->assertStringContainsString('managed service', implode(' ', $result['errors']));
     }
 
     public function test_qeaa_check_fails_closed_when_lookup_unknown(): void {
-        $input = $this->issuer(array('serviceModels' => array('managed_issuance'), 'eidasRoles' => array('qeaa_provider')));
+        $input = $this->issuer(array('managedService' => true, 'eidasRoles' => array('qeaa_provider')));
         $ctx   = $this->context(array('org_has_qeaa' => static fn(string $org) => null));
         $result = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($input, $ctx);
         $this->assertStringContainsString('could not be verified', implode(' ', $result['errors']));
@@ -209,9 +220,7 @@ final class V1NormalizerTest extends TestCase {
             'interoperabilityProfiles' => array('items', 'INTEROP_PROFILES'),
             'backendIntegrations'      => array('items', 'BACKEND_INTEGRATIONS'),
             'frontendIntegrations'     => array('items', 'FRONTEND_INTEGRATIONS'),
-            'serviceModels'            => array('items', 'SERVICE_MODELS'),
             'eidasRoles'               => array('items', 'EIDAS_ROLES'),
-            'certificateManagement'    => array(null, 'CERTIFICATE_MANAGEMENT'),
         );
         foreach ($map as $key => $info) {
             $schema_enum = $info[0] ? $props[ $key ]['items']['enum'] : $props[ $key ]['enum'];
