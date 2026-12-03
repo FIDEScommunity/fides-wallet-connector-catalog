@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-03T14:47:34+00:00",
+    "generatedAt": "2026-12-03T14:53:28+00:00",
     "entries": [
         {
             "itemId": "unicore",
@@ -16,6 +16,9 @@
                         "id": "unicore",
                         "name": "UniCore",
                         "description": "Open-source identity agent that connects existing systems with EUDI Wallets and exposes credential issuance, holding and verification through a REST API.",
+                        "walletRef": {
+                            "walletCatalogId": "impierce-unitrust"
+                        },
                         "website": "https://www.impierce.com/product/unicore",
                         "documentation": "https://docs.impierce.com/unicore/",
                         "connectorFunctions": [
@@ -27,7 +30,8 @@
                         "license": "Apache-2.0",
                         "status": "beta",
                         "vcFormat": [
-                            "sd_jwt_vc"
+                            "sd_jwt_vc",
+                            "vcdm_2_0"
                         ],
                         "issuanceProtocols": [
                             "OpenID4VCI"
@@ -38,9 +42,6 @@
                         "interoperabilityProfiles": [
                             "EUDI Wallet ARF"
                         ],
-                        "walletCompatibility": [
-                            "unime-wallet"
-                        ],
                         "backendIntegrations": [
                             "rest_api"
                         ],
@@ -50,10 +51,10 @@
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-12-03T14:47:34+00:00"
+                "lastUpdated": "2026-12-03T14:53:28+00:00"
             },
-            "publishedAt": "2026-12-03 14:47:34",
-            "updatedAt": "2026-12-03 14:47:34"
+            "publishedAt": "2026-12-03 14:53:28",
+            "updatedAt": "2026-12-03 14:53:28"
         }
     ]
 }
