@@ -11,7 +11,7 @@
         "issuer",
         "verifier"
       ],
-      "deploymentModel": "saas",
+      "deploymentModel": "hybrid",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
@@ -33,7 +33,8 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ]
+      ],
+      "documentation": "https://esatus.com/en/sowl-architecture/"
     }
   ]
 }

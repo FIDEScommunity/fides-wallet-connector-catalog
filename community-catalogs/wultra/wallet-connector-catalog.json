@@ -32,7 +32,8 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ]
+      ],
+      "documentation": "https://developers.wultra.com/products/diw-gateway/verifying-attestation"
     }
   ]
 }

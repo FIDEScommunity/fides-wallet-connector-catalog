@@ -16,7 +16,8 @@
       "license": "proprietary",
       "status": "beta",
       "vcFormat": [
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "mdoc"
       ],
       "backendIntegrations": [
         "other"
@@ -35,7 +36,8 @@
       ],
       "playgroundUrls": [
         "https://api.playground.france-identite.gouv.fr/docaposte/console-icp/templates"
-      ]
+      ],
+      "documentation": "https://playground.france-identite.gouv.fr/doc/marketplace/verifiers/docaposte/"
     }
   ]
 }

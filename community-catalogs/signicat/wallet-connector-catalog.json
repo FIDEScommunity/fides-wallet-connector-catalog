@@ -18,7 +18,9 @@
         "sd_jwt_vc"
       ],
       "backendIntegrations": [
-        "oidc_oauth2"
+        "oidc_oauth2",
+        "rest_api",
+        "saml2"
       ],
       "serviceModels": [
         "software_only"
@@ -28,7 +30,8 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ]
+      ],
+      "documentation": "https://developer.signicat.com/docs/eid-hub/identity-wallets/eudi-wallet/integration-guide/implement/"
     }
   ]
 }

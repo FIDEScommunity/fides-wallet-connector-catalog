@@ -13,7 +13,7 @@
       "deploymentModel": "saas",
       "openSource": false,
       "license": "proprietary",
-      "status": "production",
+      "status": "beta",
       "vcFormat": [
         "sd_jwt_vc"
       ],

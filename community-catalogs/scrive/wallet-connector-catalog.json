@@ -18,7 +18,8 @@
         "sd_jwt_vc"
       ],
       "backendIntegrations": [
-        "rest_api"
+        "rest_api",
+        "oidc_oauth2"
       ],
       "serviceModels": [
         "software_only"
@@ -31,7 +32,8 @@
       ],
       "playgroundUrls": [
         "https://testbed-eid.scrive.com/"
-      ]
+      ],
+      "documentation": "https://identity-docs.scrive.com/guides/providers/eudi-wallet/usage/"
     }
   ]
 }
