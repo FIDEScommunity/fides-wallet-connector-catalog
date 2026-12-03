@@ -5593,7 +5593,61 @@
 
   bindGuestLoginResume();
 
+  // --- Outbound attribution (utm_*) --------------------------------------
+  // Lets receiving websites see that a visitor came from the FIDES catalogs.
+  // No visitor data is collected; only a source label is appended to the URL.
+  var OUTBOUND_UTM_SOURCE = 'fides.community';
+
+  function outboundUtmEnabled() {
+    return window.fidesCatalogOutboundUtm !== false;
+  }
+
+  function appendOutboundUtm(rawUrl, campaign) {
+    if (!rawUrl || !outboundUtmEnabled()) return rawUrl;
+    var url;
+    try {
+      url = new URL(rawUrl, window.location.href);
+    } catch (e) {
+      return rawUrl;
+    }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return rawUrl;
+    var host = url.hostname.toLowerCase().replace(/^www\./, '');
+    var ownHost = window.location.hostname.toLowerCase().replace(/^www\./, '');
+    if (host === ownHost || host === 'fides.community' || /\.fides\.community$/.test(host)) return rawUrl;
+    // Never override attribution the target already carries.
+    if (url.searchParams.has('utm_source')) return rawUrl;
+    url.searchParams.set('utm_source', OUTBOUND_UTM_SOURCE);
+    url.searchParams.set('utm_medium', 'referral');
+    url.searchParams.set('utm_campaign', campaign ? String(campaign) + '_catalog' : 'catalog');
+    return url.toString();
+  }
+
+  function decorateOutboundLink(event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var anchor = target.closest('a[href]');
+    if (!anchor || anchor.hasAttribute('data-fides-no-utm')) return;
+    if (!anchor.closest('#fides-modal-overlay, .fides-modal-overlay, .fides-modal')) return;
+    var href = anchor.getAttribute('href');
+    if (!href || !/^https?:\/\//i.test(href)) return;
+    var type = selectedContext && selectedContext.type ? selectedContext.type : '';
+    var next = appendOutboundUtm(href, type);
+    if (next !== href) anchor.setAttribute('href', next);
+  }
+
+  function bindOutboundUtm() {
+    if (typeof document === 'undefined' || !document || typeof document.addEventListener !== 'function') return;
+    // Decorate just before navigation, copy-link and middle/right click so every
+    // render path (all modals, nested modals) is covered without touching each template.
+    ['pointerdown', 'mouseover', 'focusin', 'touchstart', 'click', 'auxclick', 'contextmenu'].forEach(function (name) {
+      document.addEventListener(name, decorateOutboundLink, true);
+    });
+  }
+
+  bindOutboundUtm();
+
   window.FidesCatalogUI = {
+    appendOutboundUtm,
     openWalletModal,
     openConnectorModal,
     connectorValueLabel,
