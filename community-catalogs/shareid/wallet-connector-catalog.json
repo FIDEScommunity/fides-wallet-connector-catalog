@@ -8,6 +8,7 @@
       "description": "Combine document checks, liveness verification and EUDI Wallet attestations in an identity verification and authentication platform.",
       "website": "https://www.shareid.ai/en",
       "connectorFunctions": [
+        "issuer",
         "verifier"
       ],
       "deploymentModel": "saas",
@@ -15,7 +16,7 @@
       "license": "proprietary",
       "status": "beta",
       "vcFormat": [
-        "sd_jwt_vc"
+        "mdoc"
       ],
       "backendIntegrations": [
         "other"
@@ -31,6 +32,9 @@
       ],
       "playgroundUrls": [
         "https://api.playground.france-identite.gouv.fr/shareid/en/bank"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
       ]
     }
   ]

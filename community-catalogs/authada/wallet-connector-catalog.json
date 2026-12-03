@@ -8,6 +8,7 @@
       "description": "Use EUDI Wallets to receive Personal Identification Data and electronic attestations directly from customers through an integration for relying parties.",
       "website": "https://authada.de/en/solutions/wallet-platform/",
       "connectorFunctions": [
+        "issuer",
         "verifier"
       ],
       "deploymentModel": "saas",
@@ -15,7 +16,7 @@
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "sd_jwt_vc"
+        "mdoc"
       ],
       "backendIntegrations": [
         "other"
@@ -28,6 +29,9 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
       ]
     }
   ]
