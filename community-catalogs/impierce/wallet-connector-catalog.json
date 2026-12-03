@@ -34,42 +34,6 @@
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]
-    },
-    {
-      "id": "unitrust",
-      "name": "UniTrust",
-      "description": "UniTrust gives your organisation one place to issue, verify and manage credentials, connect with trusted partners and lead your own trust ecosystem.",
-      "website": "https://www.impierce.com/product/unitrust",
-      "documentation": "https://www.impierce.com/legal/unitrust-terms-of-service",
-      "connectorFunctions": [
-        "issuer",
-        "verifier"
-      ],
-      "deploymentModel": "hybrid",
-      "openSource": false,
-      "license": "proprietary",
-      "status": "production",
-      "vcFormat": [
-        "sd_jwt_vc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "backendIntegrations": [
-        "rest_api"
-      ],
-      "serviceModels": [
-        "software_only"
-      ],
-      "walletRef": {
-        "walletCatalogId": "impierce-unitrust"
-      },
-      "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
-      ]
     }
   ]
 }
