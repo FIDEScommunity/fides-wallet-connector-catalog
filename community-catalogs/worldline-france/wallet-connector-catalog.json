@@ -1,0 +1,35 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:worldline-france",
+  "connectors": [
+    {
+      "id": "worldline-digital-identity-hub",
+      "name": "Digital Identity Hub",
+      "description": "Worldline's hosted hub gives banks a single integration to accept and verify credentials presented from European Digital Identity Wallets.",
+      "website": "https://worldline.com/en/home/main-navigation/solutions/financial-institutions/authentication-and-security/digital-identity",
+      "documentation": "https://worldline.com/en/home/main-navigation/resources/publications/digital-identity-hub-simplify-digital-identity-adoption",
+      "connectorFunctions": [
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "status": "production",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "backendIntegrations": [
+        "other"
+      ],
+      "serviceModels": [
+        "managed_verification"
+      ]
+    }
+  ]
+}
