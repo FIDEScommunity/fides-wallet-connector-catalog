@@ -33,7 +33,9 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ]
+      ],
+      "catalogTier": "Community"
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-03T14:44:34+00:00"
 }
