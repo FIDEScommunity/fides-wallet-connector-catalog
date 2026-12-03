@@ -29,9 +29,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "managed_verification"
-      ]
+      "managedService": true
     },
     {
       "id": "hopae-auth",
@@ -55,9 +53,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]

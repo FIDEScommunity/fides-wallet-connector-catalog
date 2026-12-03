@@ -59,10 +59,7 @@
         "rest_api",
         "webhooks"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
-      "certificateManagement": "both"
+      "managedService": false
     }
   ]
 }

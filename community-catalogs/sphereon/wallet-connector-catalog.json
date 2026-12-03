@@ -46,11 +46,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only",
-        "managed_issuance",
-        "managed_verification"
-      ]
+      "managedService": true
     },
     {
       "id": "sphereon-vdx-platform-connector",
@@ -98,11 +94,7 @@
         "oidc_oauth2",
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only",
-        "managed_issuance",
-        "managed_verification"
-      ]
+      "managedService": true
     }
   ]
 }

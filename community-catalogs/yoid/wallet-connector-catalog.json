@@ -22,9 +22,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "presentationProtocols": [
         "OpenID4VP"
       ],
@@ -41,8 +39,7 @@
         "authbound-wallet",
         "procivis-one-wallet",
         "eudi-reference-personal-wallet"
-      ],
-      "certificateManagement": "customer_managed"
+      ]
     }
   ]
 }

@@ -31,10 +31,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "managed_issuance",
-        "managed_verification"
-      ]
+      "managedService": true
     }
   ]
 }

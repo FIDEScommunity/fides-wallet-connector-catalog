@@ -27,11 +27,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only",
-        "managed_issuance",
-        "managed_verification"
-      ]
+      "managedService": true
     },
     {
       "id": "omniverifier",
@@ -57,9 +53,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]

@@ -24,9 +24,7 @@
         "rest_api",
         "saml2"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "presentationProtocols": [
         "OpenID4VP"
       ],

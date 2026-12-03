@@ -42,11 +42,7 @@
       "backendIntegrations": [
         "oidc_oauth2"
       ],
-      "serviceModels": [
-        "software_only",
-        "managed_issuance",
-        "managed_verification"
-      ]
+      "managedService": true
     }
   ]
 }

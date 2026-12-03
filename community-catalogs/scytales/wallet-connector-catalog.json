@@ -28,9 +28,7 @@
       "backendIntegrations": [
         "oidc_oauth2"
       ],
-      "serviceModels": [
-        "managed_verification"
-      ]
+      "managedService": true
     }
   ]
 }

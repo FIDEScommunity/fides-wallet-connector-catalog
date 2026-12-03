@@ -45,10 +45,7 @@
         "headless_api",
         "web_component"
       ],
-      "serviceModels": [
-        "software_only",
-        "managed_verification"
-      ]
+      "managedService": true
     }
   ]
 }

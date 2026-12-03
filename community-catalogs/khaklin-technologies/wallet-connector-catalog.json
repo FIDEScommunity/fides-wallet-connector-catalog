@@ -31,9 +31,7 @@
       "backendIntegrations": [
         "server_sdk"
       ],
-      "serviceModels": [
-        "software_only"
-      ]
+      "managedService": false
     }
   ]
 }

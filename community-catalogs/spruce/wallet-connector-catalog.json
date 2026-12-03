@@ -26,9 +26,7 @@
       "backendIntegrations": [
         "other"
       ],
-      "serviceModels": [
-        "software_only"
-      ]
+      "managedService": false
     }
   ]
 }

@@ -46,9 +46,7 @@
         "hosted_ui_redirect",
         "headless_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ]
+      "managedService": false
     },
     {
       "id": "waltid-enterprise-stack",
@@ -86,9 +84,7 @@
         "rest_api",
         "webhooks"
       ],
-      "serviceModels": [
-        "software_only"
-      ]
+      "managedService": false
     },
     {
       "id": "walt-id-issuer2",
@@ -116,9 +112,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]
@@ -149,9 +143,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]

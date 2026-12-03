@@ -24,9 +24,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]

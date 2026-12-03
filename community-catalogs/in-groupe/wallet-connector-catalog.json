@@ -30,9 +30,7 @@
       "backendIntegrations": [
         "other"
       ],
-      "serviceModels": [
-        "software_only"
-      ]
+      "managedService": false
     },
     {
       "id": "in-groupe-identity-verification",
@@ -63,9 +61,7 @@
       "backendIntegrations": [
         "other"
       ],
-      "serviceModels": [
-        "software_only"
-      ]
+      "managedService": false
     }
   ]
 }

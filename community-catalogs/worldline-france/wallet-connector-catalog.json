@@ -27,9 +27,7 @@
       "backendIntegrations": [
         "other"
       ],
-      "serviceModels": [
-        "managed_verification"
-      ]
+      "managedService": true
     }
   ]
 }

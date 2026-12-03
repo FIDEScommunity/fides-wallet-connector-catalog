@@ -45,10 +45,7 @@
         "rest_api",
         "webhooks"
       ],
-      "serviceModels": [
-        "managed_issuance",
-        "managed_verification"
-      ]
+      "managedService": true
     }
   ]
 }

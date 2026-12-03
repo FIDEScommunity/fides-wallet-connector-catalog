@@ -50,9 +50,7 @@
       "frontendIntegrations": [
         "hosted_ui_redirect"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]
@@ -78,9 +76,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "playgroundUrls": [
         "https://playground.credenco.com/"
       ],
@@ -109,9 +105,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "playgroundUrls": [
         "https://playground.credenco.com/"
       ],

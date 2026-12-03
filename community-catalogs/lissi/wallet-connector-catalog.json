@@ -42,10 +42,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
-      "certificateManagement": "customer_managed"
+      "managedService": false
     }
   ]
 }

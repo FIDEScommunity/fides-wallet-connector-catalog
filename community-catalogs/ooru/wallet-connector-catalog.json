@@ -28,9 +28,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "managed_issuance"
-      ]
+      "managedService": true
     },
     {
       "id": "snapkyc-connector",
@@ -58,9 +56,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "managed_verification"
-      ]
+      "managedService": true
     }
   ]
 }

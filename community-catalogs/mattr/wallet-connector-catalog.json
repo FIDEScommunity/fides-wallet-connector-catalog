@@ -35,9 +35,7 @@
       "frontendIntegrations": [
         "frontend_sdk"
       ],
-      "serviceModels": [
-        "software_only"
-      ]
+      "managedService": false
     }
   ]
 }

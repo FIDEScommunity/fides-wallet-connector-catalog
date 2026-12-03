@@ -42,9 +42,7 @@
         "hosted_ui_redirect",
         "frontend_sdk"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]

@@ -21,9 +21,7 @@
         "rest_api",
         "oidc_oauth2"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "presentationProtocols": [
         "OpenID4VP"
       ],

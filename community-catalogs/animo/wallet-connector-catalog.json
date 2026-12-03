@@ -36,10 +36,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "managed_issuance",
-        "managed_verification"
-      ]
+      "managedService": true
     },
     {
       "id": "paradym-issuer",
@@ -67,9 +64,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]
@@ -100,9 +95,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]
@@ -134,9 +127,7 @@
       "backendIntegrations": [
         "rest_api"
       ],
-      "serviceModels": [
-        "software_only"
-      ],
+      "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ]

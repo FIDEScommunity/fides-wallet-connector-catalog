@@ -29,9 +29,7 @@
         "oidc_oauth2",
         "saml2"
       ],
-      "serviceModels": [
-        "managed_verification"
-      ],
+      "managedService": true,
       "eidasRoles": [
         "rp_intermediary"
       ]
