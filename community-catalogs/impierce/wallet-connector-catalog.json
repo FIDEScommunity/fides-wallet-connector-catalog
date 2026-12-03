@@ -17,7 +17,8 @@
       "license": "Apache-2.0",
       "status": "beta",
       "vcFormat": [
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "vcdm_2_0"
       ],
       "issuanceProtocols": [
         "OpenID4VCI"
@@ -37,8 +38,11 @@
       "catalogTier": "Community",
       "walletCompatibility": [
         "unime-wallet"
-      ]
+      ],
+      "walletRef": {
+        "walletCatalogId": "impierce-unitrust"
+      }
     }
   ],
-  "lastUpdated": "2026-12-03T14:47:34+00:00"
+  "lastUpdated": "2026-12-03T14:53:28+00:00"
 }
