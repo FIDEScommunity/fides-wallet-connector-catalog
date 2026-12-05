@@ -284,3 +284,8 @@
 .fides-cx-closing__title { margin: 0; color: var(--fides-ds-ink); font-size: 20px; line-height: 28px; }
 .fides-cx-closing__date { margin: var(--fides-ds-space-1) 0 0; color: var(--fides-ds-muted); }
 .fides-cx-closing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fides-ds-space-4); margin: 0; }
+
+/* The site theme styles bare inputs; keep the pilot search field and sort label intact. */
+.fides-cx .fides-cx-search input.fides-cx-search__input { height: var(--fides-ds-touch-target); padding: 0 var(--fides-ds-space-4) 0 42px !important; border: 1px solid var(--fides-ds-field) !important; border-radius: 999px !important; background: var(--fides-ds-ground) !important; box-shadow: none; }
+.fides-cx .fides-cx-sort { white-space: nowrap; }
+.fides-cx .fides-cx-sort select { width: auto; }
