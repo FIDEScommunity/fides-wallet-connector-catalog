@@ -21,6 +21,7 @@ Supported deeplinks:
 
 = Unreleased (design pilot) =
 * Design pilot: `[fides_wallet_connector_catalog design="pilot"]` renders the server-side v3 overview (sidebar filters, phone filter panel with draft choices, sort sheet) and `[fides_connector_detail]` the record page at `/connector/{id}/`; without these the classic listing and modal stay unchanged.
+* Design pilot: overview and record page restyled to the Paper connector artboards (Inter scale in rem, rectangular controls, blue primary action, full intro with the Community/Official explanation, sidebar Clear, mobile chips and count in the filter block, record header with share, read-only like count). The view toggle keeps the current page. Unknown records get noindex and no canonical. The connector registry entry opts in to `localized_pretty_path` (needs fides-community-tools-tiles 1.13.74) so /nl/connector/{id}/ gets the core title, canonical and JSON-LD.
 
 = Unreleased =
 * Listing: "Learn more" link above the catalog that opens the Learn article "How do wallet connectors work?". The URL is environment-dependent: default `home_url('/learn/topics/for-businesses/how-do-wallet-connectors-work/')`, override with the option `fides_wallet_connector_learn_url` (full URL or site path) or the filter `fides_wallet_connector_catalog_learn_url`.

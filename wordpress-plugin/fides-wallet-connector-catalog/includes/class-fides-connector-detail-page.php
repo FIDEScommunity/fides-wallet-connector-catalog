@@ -23,6 +23,8 @@ if (! defined('ABSPATH')) {
 final class Fides_Connector_Detail_Page {
 
     private const NOT_PROVIDED = 'Not provided';
+    private const ICON_SHARE   = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+    private const ICON_EDIT    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
     public static function bootstrap(): void {
         add_shortcode('fides_connector_detail', array(__CLASS__, 'shortcode'));
@@ -90,51 +92,55 @@ final class Fides_Connector_Detail_Page {
     <?php
     echo Fides_DS_Detail_Top::render(array( // phpcs:ignore WordPress.Security.EscapeOutput
         'back_url'   => $listing_url,
-        'back_label' => 'All wallet connectors',
+        'back_label' => 'Back',
         'back_attrs' => array('data-fides-ds-back' => 'connector', 'data-fides-ds-back-id' => $id),
         'crumbs'     => array(array('Ecosystem Explorer', $explorer), array('Wallet Connectors', $listing_url)),
-        'share_url'  => $page_url,
     ));
     ?>
 
     <header class="fides-cx-hero">
-      <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
       <div class="fides-cx-hero__identity">
+        <h1 class="fides-cx-hero__title fides-ssr-detail__name"><?php echo esc_html($name); ?></h1>
         <?php if ($kicker !== '') : ?>
-          <p class="fides-ds-kicker"><?php echo esc_html($kicker); ?></p>
+          <p class="fides-cx-hero__provider"><?php echo esc_html($kicker); ?></p>
         <?php endif; ?>
-        <h1 class="fides-ds-heading-1 fides-ds-heading-1--detail fides-ssr-detail__name"><?php echo esc_html($name); ?></h1>
-        <div class="fides-cx-hero__meta">
-          <?php if ($status !== '') : ?>
-            <span class="fides-ds-status"><?php echo esc_html(Fides_Connector_Design::value_label($status)); ?></span>
-          <?php endif; ?>
-          <?php if (Fides_Connector_Design::is_eudi($item)) : ?>
-            <span class="fides-cx-tag">EUDI Wallet Connector</span>
-          <?php endif; ?>
-          <?php if ($likes > 0) : ?>
-            <span class="fides-cx-hero__likes"><span aria-hidden="true">★</span> <span data-no-translation><?php echo esc_html((string) $likes); ?></span> <span><?php echo $likes === 1 ? 'like' : 'likes'; ?></span></span>
-          <?php endif; ?>
-        </div>
-        <?php echo self::tier_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+        <?php if ($status !== '' || Fides_Connector_Design::is_eudi($item)) : ?>
+          <p class="fides-cx-hero__meta">
+            <?php if ($status !== '') : ?><span class="fides-cx-tag fides-cx-tag--status"><?php echo esc_html(Fides_Connector_Design::value_label($status)); ?></span><?php endif; ?>
+            <?php if (Fides_Connector_Design::is_eudi($item)) : ?><span class="fides-cx-tag">EUDI Wallet Connector</span><?php endif; ?>
+          </p>
+        <?php endif; ?>
+      </div>
+      <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+      <div class="fides-cx-hero__tools">
+        <?php echo self::tier_html($item, 'fides-cx-wide-only'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+        <?php if ($update_url !== '') : ?>
+          <a class="fides-cx-icon-link fides-cx-wide-only" href="<?php echo esc_url($update_url); ?>"><?php echo self::ICON_EDIT; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Edit listing</span></a>
+        <?php endif; ?>
+        <a class="fides-cx-icon-link" href="<?php echo esc_url('https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($page_url)); ?>" rel="noopener" target="_blank"><?php echo self::ICON_SHARE; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Share on LinkedIn (opens in a new tab)</span></a>
       </div>
     </header>
-    <?php echo self::actions_html($item, $update_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+    <div class="fides-cx-statusrow fides-cx-narrow-only">
+      <?php echo self::tier_html($item, ''); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      <?php echo self::likes_html($likes); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+    </div>
+    <div class="fides-cx-actionsrow">
+      <?php echo self::actions_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      <?php echo self::likes_html($likes, 'fides-cx-wide-only'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+    </div>
     <?php echo self::summary_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
-    <details class="fides-ds-section-nav fides-cx-sections" data-fides-ds-section-nav>
-      <summary>On this page <svg class="fides-ds-section-nav__chevron" aria-hidden="true" focusable="false" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
-      <nav aria-label="On this page">
-        <ul>
-          <?php foreach ($sections as $anchor => $entry) : ?>
-            <li><a href="#<?php echo esc_attr($anchor); ?>"<?php echo $entry[1] ? ' data-no-translation' : ''; ?>><?php echo esc_html($entry[0]); ?></a></li>
-          <?php endforeach; ?>
-        </ul>
-      </nav>
-    </details>
+    <nav class="fides-cx-tabs" aria-label="On this page" data-cx-tabs>
+      <ul>
+        <?php $first = true; foreach ($sections as $anchor => $entry) : ?>
+          <li><a href="#<?php echo esc_attr($anchor); ?>"<?php echo $first ? ' aria-current="true"' : ''; ?><?php echo $entry[1] ? ' data-no-translation' : ''; ?>><?php echo esc_html($entry[0]); ?></a></li>
+        <?php $first = false; endforeach; ?>
+      </ul>
+    </nav>
 
     <div class="fides-cx-detail__body">
       <section class="fides-cx-section" id="overview" aria-labelledby="overview-title">
-        <h2 class="fides-ds-heading-2" id="overview-title">About the connector</h2>
+        <h2 class="fides-cx-h2" id="overview-title">About the connector</h2>
         <div class="fides-cx-about">
         <div class="fides-cx-about__text">
         <?php if ($paragraphs) : ?>
@@ -144,22 +150,21 @@ final class Fides_Connector_Detail_Page {
         <?php else : ?>
           <p class="fides-cx-muted">No description provided yet.</p>
         <?php endif; ?>
+          <div class="fides-cx-integrations">
+            <?php echo self::integration_block('Backend integration', 'backendIntegrations', $item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            <?php echo self::integration_block('Frontend integration', 'frontendIntegrations', $item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+          </div>
         </div>
 
         <?php $media_title = Fides_DS_Gallery::title(count($images), count($videos)); ?>
         <div class="fides-cx-media">
-          <h3 class="fides-ds-heading-3"><?php echo esc_html($images || $videos ? $media_title : 'Videos and images'); ?></h3>
+          <h3 class="fides-cx-h3"><?php echo esc_html($images || $videos ? $media_title : 'Videos and images'); ?></h3>
           <?php if ($images || $videos) : ?>
             <?php echo Fides_DS_Gallery::render(Fides_DS_Gallery::items($images, $videos), $media_title); // phpcs:ignore WordPress.Security.EscapeOutput ?>
           <?php else : ?>
             <p class="fides-cx-muted">No videos or images provided yet.</p>
           <?php endif; ?>
         </div>
-        </div>
-
-        <div class="fides-cx-integrations">
-          <?php echo self::integration_block('Backend integration', 'backendIntegrations', $item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-          <?php echo self::integration_block('Frontend integration', 'frontendIntegrations', $item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         </div>
 
         <?php if ($learn !== '') : ?>
@@ -171,7 +176,7 @@ final class Fides_Connector_Detail_Page {
       </section>
 
       <section class="fides-cx-section" id="wallets" aria-labelledby="wallets-title">
-        <h2 class="fides-ds-heading-2" id="wallets-title">Compatible wallets<?php if ($wallets) : ?> <span class="fides-cx-count-inline" data-no-translation><?php echo esc_html((string) count($wallets)); ?></span><?php endif; ?></h2>
+        <h2 class="fides-cx-h2 fides-cx-h2--sub" id="wallets-title"><span>Compatible wallets</span><?php if ($wallets) : ?> <span aria-hidden="true">·</span> <span data-no-translation><?php echo esc_html((string) count($wallets)); ?></span><?php endif; ?></h2>
         <?php if ($wallets) : ?>
           <p class="fides-cx-muted">Wallets the provider lists as working with this connector.</p>
           <ul class="fides-cx-wallets">
@@ -185,7 +190,7 @@ final class Fides_Connector_Detail_Page {
       </section>
 
       <section class="fides-cx-section" id="specifications" aria-labelledby="specifications-title">
-        <h2 class="fides-ds-heading-2" id="specifications-title">Specifications</h2>
+        <h2 class="fides-cx-h2" id="specifications-title">Specifications</h2>
         <div class="fides-cx-specs">
           <?php echo self::specs_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         </div>
@@ -216,25 +221,32 @@ final class Fides_Connector_Detail_Page {
     }
 
     /** Listing tier with its explanation; records without an explicit Pro tier are Community listings. */
-    private static function tier_html(array $item): string {
+    private static function tier_html(array $item, string $class): string {
         if (! Fides_Connector_Design::tier_ui_enabled()) {
             return '';
         }
         $official = Fides_Connector_Design::is_official($item);
-        $label    = $official ? 'Official listing' : 'Community listing';
+        $label    = $official ? 'Official Listing' : 'Community Listing';
         $text     = $official
             ? 'The provider manages this listing and keeps it up to date.'
             : 'The FIDES community contributed this listing from public sources. The provider has not claimed it yet, so some details may be missing or out of date.';
-        return '<details class="fides-cx-tier fides-cx-tier--' . ($official ? 'official' : 'community') . '">'
-            . '<summary><span class="fides-cx-tier__badge">' . esc_html($label) . '</span> <span class="fides-cx-tier__hint">What does this mean?</span></summary>'
+        return '<details class="fides-cx-tier fides-cx-tier--' . ($official ? 'official' : 'community') . ($class !== '' ? ' ' . $class : '') . '">'
+            . '<summary><span class="fides-cx-tier__badge">' . esc_html($label) . '</span><span class="fides-cx-tier__info" aria-hidden="true">ⓘ</span><span class="fides-ds-visually-hidden"> (what does this mean?)</span></summary>'
             . '<p>' . esc_html($text) . '</p></details>';
+    }
+
+    /** Read-only like count: the pilot shows the stored count, liking itself happens in the live catalog. */
+    private static function likes_html(int $likes, string $class = ''): string {
+        return '<p class="fides-cx-likes' . ($class !== '' ? ' ' . $class : '') . '">'
+            . '<span class="fides-cx-likes__count"><span aria-hidden="true">☆</span> <span data-no-translation>' . esc_html((string) $likes) . '</span> <span>' . ($likes === 1 ? 'like' : 'likes') . '</span></span>'
+            . '<span class="fides-cx-likes__note">Liking is not available in this preview</span></p>';
     }
 
     /**
      * Primary action: the first real destination of playground, product page and documentation. The others follow as
      * secondary links. No button is shown for a destination the record does not have.
      */
-    private static function actions_html(array $item, string $update_url): string {
+    private static function actions_html(array $item): string {
         $targets = array();
         foreach ((array) ($item['playgroundUrls'] ?? array()) as $url) {
             $url = Fides_Connector_Design::http_url($url);
@@ -253,11 +265,8 @@ final class Fides_Connector_Detail_Page {
         }
         $html = '';
         foreach ($targets as $i => $target) {
-            $html .= '<a class="fides-ds-button' . ($i === 0 ? '' : ' fides-ds-button--secondary') . '" href="' . esc_url($target[1]) . '" rel="noopener" target="_blank">'
+            $html .= '<a class="fides-cx-btn ' . ($i === 0 ? 'fides-cx-btn--primary' : 'fides-cx-btn--outline') . '" href="' . esc_url($target[1]) . '" rel="noopener" target="_blank">'
                 . '<span>' . esc_html($target[0]) . '</span> <span aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
-        }
-        if ($update_url !== '') {
-            $html .= '<a class="fides-cx-edit fides-cx-wide-only" href="' . esc_url($update_url) . '">Edit listing</a>';
         }
         return $html !== '' ? '<p class="fides-cx-hero__actions">' . $html . '</p>' : '';
     }
@@ -281,8 +290,8 @@ final class Fides_Connector_Detail_Page {
     private static function integration_block(string $title, string $field, array $item): string {
         $values = Fides_Connector_Design::labels($item, $field);
         $body   = $values
-            ? '<ul class="fides-cx-pills">' . implode('', array_map(static function ($label) {
-                return '<li>' . esc_html($label) . '</li>';
+            ? '<ul class="fides-cx-checks">' . implode('', array_map(static function ($label) {
+                return '<li><span class="fides-cx-checks__box" aria-hidden="true">✓</span>' . esc_html($label) . '</li>';
             }, $values)) . '</ul>'
             : '<p class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</p>';
         return '<div class="fides-cx-integration"><h3 class="fides-cx-integration__title">' . self::term($title, $field) . '</h3>' . $body . '</div>';
@@ -292,10 +301,6 @@ final class Fides_Connector_Detail_Page {
     private static function specs_html(array $item): string {
         $list = static function (array $labels): string {
             return $labels ? esc_html(implode(', ', $labels)) : '';
-        };
-        $caps    = Fides_Connector_Design::strings($item, 'connectorFunctions');
-        $cap_row = static function (string $value) use ($caps): string {
-            return in_array($value, $caps, true) ? self::yes('Supported') : '';
         };
         $wallet_ref = is_array($item['walletReference'] ?? null) ? $item['walletReference'] : array();
         $wallet_id  = (string) ($wallet_ref['id'] ?? ($item['walletRef']['walletCatalogId'] ?? ''));
@@ -311,10 +316,6 @@ final class Fides_Connector_Detail_Page {
         $pricing  = trim((string) ($item['pricing'] ?? ''));
 
         $groups = array(
-            array('Capabilities', 'connectorFunctions', array(
-                'Issuer'   => $cap_row('issuer'),
-                'Verifier' => $cap_row('verifier'),
-            )),
             array('Formats and protocols', 'vcFormat', array(
                 'Credential formats'         => $list(Fides_Connector_Design::labels($item, 'vcFormat')),
                 'Issuance protocols'         => $list(Fides_Connector_Design::strings($item, 'issuanceProtocols')),
@@ -344,7 +345,7 @@ final class Fides_Connector_Detail_Page {
         $html = '';
         foreach ($groups as $group) {
             list($title, $key, $rows) = $group;
-            $html .= '<section class="fides-ds-panel fides-cx-spec"><h3 class="fides-ds-panel__title">' . ($key !== '' ? self::term($title, $key) : esc_html($title)) . '</h3><dl class="fides-cx-spec__rows">';
+            $html .= '<section class="fides-cx-spec"><h3 class="fides-cx-spec__title">' . ($key !== '' ? self::term($title, $key) : esc_html($title)) . '</h3><dl class="fides-cx-spec__rows">';
             foreach ($rows as $label => $value) {
                 $value = $value !== '' ? $value : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>';
                 // Labels built by term() are already HTML; plain labels are escaped here.

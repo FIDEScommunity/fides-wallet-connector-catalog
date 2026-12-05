@@ -151,11 +151,15 @@
       return form.getAttribute("action").split("?")[0] + (query ? "?" + query : "");
     }
 
-    function go(focusKey) {
+    /* keepPage: the view toggle does not change the results, so it stays on the current page. */
+    function go(focusKey, keepPage) {
       try {
         sessionStorage.setItem(STORE, JSON.stringify({ focus: focusKey || "", path: location.pathname }));
       } catch (e) { /* storage blocked: no focus restore */ }
-      window.location.assign(targetUrl());
+      var url = targetUrl();
+      var page = keepPage ? new URLSearchParams(location.search).get("catalog_page") : null;
+      if (page && /^\d+$/.test(page) && page !== "1") url += (url.indexOf("?") === -1 ? "?" : "&") + "catalog_page=" + page;
+      window.location.assign(url);
     }
 
     form.addEventListener("submit", function (event) {
@@ -182,7 +186,7 @@
         var input = form.querySelector("[data-cx-view-input]");
         input.disabled = button.getAttribute("data-cx-view") !== "list";
         input.value = button.getAttribute("data-cx-view");
-        go("view:" + button.getAttribute("data-cx-view"));
+        go("view:" + button.getAttribute("data-cx-view"), true);
       });
     });
 
@@ -310,10 +314,35 @@
     }
   }
 
+  /* ---------- Record page: the section link of the section in view is marked current ---------- */
+
+  function initTabs(root) {
+    var nav = root.querySelector("[data-cx-tabs]");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    function mark(id) {
+      links.forEach(function (link) {
+        if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) mark(entry.target.id);
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    links.forEach(function (link) {
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      if (target) observer.observe(target);
+      link.addEventListener("click", function () { mark(link.getAttribute("href").slice(1)); });
+    });
+  }
+
   onReady(function () {
     Array.prototype.forEach.call(document.querySelectorAll(".fides-cx"), function (root) {
       logoFallbacks(root);
       if (root.hasAttribute("data-cx-overview")) initOverview(root);
+      else initTabs(root);
     });
   });
 })();

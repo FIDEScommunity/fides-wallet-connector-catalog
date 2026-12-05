@@ -62,6 +62,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_SSR')) {
                     'logo_field'        => 'logo',
                     'detail_param'      => 'connector',
                     'pretty_path'       => self::DETAIL_PATH,
+                    'localized_pretty_path' => true,
                     'pages'             => array('default' => self::LISTING_PATH),
                     'jsonld_type'       => 'SoftwareApplication',
                 ));

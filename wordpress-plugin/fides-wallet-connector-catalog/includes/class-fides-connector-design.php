@@ -139,30 +139,47 @@ final class Fides_Connector_Design {
         add_action('template_redirect', array(__CLASS__, 'redirect_to_detail_route'), 5);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical'), 20, 2);
         add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
+        add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
     }
 
-    /** Record served through the detail page (e.g. /nl/connector/{id}/, where the core detail SEO does not detect the path). */
+    /** True on the page that hosts [fides_connector_detail] when it is reached through /connector/{id}/. */
+    private static function on_detail_route(): bool {
+        return self::is_detail_route() && is_page() && (int) get_queried_object_id() === self::detail_page_id();
+    }
+
     private static function routed_record(): ?array {
-        if (! self::is_detail_route() || ! is_page() || (int) get_queried_object_id() !== self::detail_page_id()) {
+        if (! self::on_detail_route()) {
             return null;
         }
         $id = self::requested_id();
         return $id !== '' ? self::find($id) : null;
     }
 
-    /** The record URL is the canonical, never the page that hosts the shortcode. */
+    /** The record URL is the canonical, never the page that hosts the shortcode; unknown records get none. */
     public static function filter_canonical($url, $post = null) {
+        if (! self::on_detail_route()) {
+            return $url;
+        }
         $item = self::routed_record();
-        return $item !== null ? self::detail_url((string) $item['id']) : $url;
+        return $item !== null ? self::detail_url((string) $item['id']) : '';
     }
 
     /** @param array<string, string> $parts */
     public static function filter_title_parts($parts) {
-        $item = self::routed_record();
-        if ($item !== null && is_array($parts)) {
-            $parts['title'] = (string) $item['name'] . ' - Wallet connectors';
+        if (! self::on_detail_route() || ! is_array($parts)) {
+            return $parts;
         }
+        $item           = self::routed_record();
+        $parts['title'] = $item !== null ? (string) $item['name'] . ' - Wallet connectors' : 'Wallet connector not found';
         return $parts;
+    }
+
+    /** @param array<string, bool|string> $robots */
+    public static function filter_robots($robots) {
+        if (self::on_detail_route() && self::routed_record() === null && is_array($robots)) {
+            $robots['noindex'] = true;
+        }
+        return $robots;
     }
 
     public static function flush_cache(): void {
