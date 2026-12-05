@@ -1,0 +1,824 @@
+<?php
+/**
+ * Design-system data layer for wallet connectors (design pilot, styleguide v3).
+ *
+ * Data, labels, filters, facets, sorting and URLs for the pilot overview
+ * ([fides_wallet_connector_catalog design="pilot"]) and the record page
+ * ([fides_connector_detail], served at /connector/{id}/). The filter groups,
+ * matching rules, option counts and sort keys mirror
+ * assets/wallet-connector-catalog.js so both views list the same records for
+ * the same choices. Every value comes from the record; nothing is inferred.
+ *
+ * Supported / not supported / unknown: only the booleans openSource and
+ * managedService can say "no". List fields (formats, protocols, integrations,
+ * connectorFunctions) only say what is supported; an absent value is unknown.
+ *
+ * Shareable later (v3 standard for the other catalogs): the URL state model
+ * (requested_state / url_for), facet counting with "all groups but its own",
+ * the sidebar + draft panel markup in Fides_Connector_Overview and
+ * assets/connector-design.js are catalog-agnostic apart from the group table.
+ *
+ * @package fides-wallet-connector-catalog
+ */
+
+if (! defined('ABSPATH')) {
+    exit;
+}
+
+final class Fides_Connector_Design {
+
+    public const STYLE_HANDLE  = 'fides-connector-design';
+    public const SCRIPT_HANDLE = 'fides-connector-design';
+    public const PAGE_SIZE     = 18;
+    public const PAGE_PARAM    = 'catalog_page';
+    public const DETAIL_PATH   = '/connector/';
+    public const LEARN_PATH    = '/learn/topics/for-businesses/how-do-wallet-connectors-work/';
+
+    private const ARF_PROFILE = 'EUDI Wallet ARF';
+
+    /** Sort keys and labels of the listing script, in its order. */
+    public const SORTS = array(
+        'explore'     => 'Explore',
+        'lastUpdated' => 'Last updated',
+        'rating'      => 'Likes',
+        'az'          => 'A-Z',
+    );
+
+    /**
+     * Filter groups (URL parameter => definition), in the sidebar order of the listing script.
+     * kind: "flags" = independent on/off options; "list" = OR within the group, AND between groups.
+     */
+    public const GROUPS = array(
+        'eudi'       => array('label' => 'EUDI Wallet', 'kind' => 'flags', 'vocab' => 'EUDI Wallet'),
+        'capability' => array('label' => 'Capabilities', 'kind' => 'list', 'vocab' => 'connectorFunctions'),
+        'deployment' => array('label' => 'Deployment Model', 'kind' => 'list', 'vocab' => 'deploymentModel'),
+        'service'    => array('label' => 'Service', 'kind' => 'list', 'vocab' => 'managedService'),
+        'backend'    => array('label' => 'Backend Integration', 'kind' => 'list', 'vocab' => 'backendIntegrations'),
+        'frontend'   => array('label' => 'Frontend Integration', 'kind' => 'list', 'vocab' => 'frontendIntegrations'),
+        'country'    => array('label' => 'Country', 'kind' => 'list', 'vocab' => 'country'),
+        'license'    => array('label' => 'License', 'kind' => 'list', 'vocab' => 'license'),
+    );
+
+    /** Labels mirrored from VALUE_LABELS / CONNECTOR_VALUE_LABELS. */
+    private const VALUE_LABELS = array(
+        'issuer'               => 'Issuer',
+        'verifier'             => 'Verifier',
+        'saas'                 => 'SaaS',
+        'on_premises'          => 'On-premises',
+        'hybrid'               => 'Hybrid',
+        'oidc_oauth2'          => 'OIDC / OAuth 2.0',
+        'saml2'                => 'SAML 2.0',
+        'rest_api'             => 'REST API',
+        'webhooks'             => 'Webhooks',
+        'server_sdk'           => 'Server SDK',
+        'hosted_ui_redirect'   => 'Hosted UI (redirect)',
+        'headless_api'         => 'Headless API',
+        'frontend_sdk'         => 'Frontend SDK',
+        'web_component'        => 'Web component',
+        'other'                => 'Other',
+        'rp_intermediary'      => 'RP intermediary',
+        'eaa_provider'         => 'EAA provider',
+        'qeaa_provider'        => 'QEAA provider',
+        'development'          => 'In Development',
+        'beta'                 => 'Beta',
+        'production'           => 'Production',
+        'deprecated'           => 'Deprecated',
+        'sd_jwt_vc'            => 'SD-JWT VC',
+        'mdoc'                 => 'ISO mDoc',
+        'jwt_vc'               => 'JWT VC',
+        'vcdm_1_1'             => 'VCDM 1.1',
+        'vcdm_2_0'             => 'VCDM 2.0',
+        'anoncreds'            => 'AnonCreds',
+        'idemix'               => 'Idemix',
+        'apple_wallet_pass'    => 'Apple Wallet Pass',
+        'google_wallet_pass'   => 'Google Wallet Pass',
+        'acdc'                 => 'ACDC',
+    );
+
+    /** Option labels that differ from the plain value label inside one filter group. */
+    private const OPTION_LABELS = array(
+        'eudi'       => array('eudi' => 'EUDI Wallet Connector', 'intermediary' => 'eIDAS Intermediary'),
+        'deployment' => array('saas' => 'Hosted (SaaS)', 'on_premises' => 'On-premises'),
+        'service'    => array('managed' => 'Managed service'),
+        'license'    => array('open' => 'Open Source', 'proprietary' => 'Proprietary'),
+    );
+
+    private const LICENSE_LABELS = array(
+        'GPL-3.0-or-later'  => 'GPL-3.0 or later',
+        'AGPL-3.0-or-later' => 'AGPL-3.0 or later',
+        'LGPL-3.0-or-later' => 'LGPL-3.0 or later',
+        'proprietary'       => 'Proprietary (closed source)',
+        'other'             => 'Other',
+    );
+
+    private const COUNTRY_NAMES = array(
+        'AD' => 'Andorra', 'AL' => 'Albania', 'AT' => 'Austria', 'AU' => 'Australia', 'BE' => 'Belgium', 'BG' => 'Bulgaria',
+        'BA' => 'Bosnia and Herzegovina', 'CA' => 'Canada', 'CH' => 'Switzerland', 'CY' => 'Cyprus', 'CZ' => 'Czech Republic',
+        'DE' => 'Germany', 'DK' => 'Denmark', 'EE' => 'Estonia', 'ES' => 'Spain', 'EU' => 'European Union', 'FI' => 'Finland',
+        'FR' => 'France', 'GB' => 'United Kingdom', 'GR' => 'Greece', 'HR' => 'Croatia', 'HU' => 'Hungary', 'IE' => 'Ireland',
+        'IL' => 'Israel', 'IN' => 'India', 'IS' => 'Iceland', 'IT' => 'Italy', 'JP' => 'Japan', 'KR' => 'South Korea',
+        'XK' => 'Kosovo', 'LI' => 'Liechtenstein', 'LT' => 'Lithuania', 'LU' => 'Luxembourg', 'LV' => 'Latvia', 'MC' => 'Monaco',
+        'MD' => 'Moldova', 'ME' => 'Montenegro', 'MK' => 'North Macedonia', 'MT' => 'Malta', 'NL' => 'Netherlands',
+        'NO' => 'Norway', 'NZ' => 'New Zealand', 'PL' => 'Poland', 'PT' => 'Portugal', 'RO' => 'Romania', 'RS' => 'Serbia',
+        'SE' => 'Sweden', 'SG' => 'Singapore', 'SI' => 'Slovenia', 'SK' => 'Slovakia', 'SM' => 'San Marino', 'TR' => 'Turkey',
+        'UA' => 'Ukraine', 'US' => 'United States', 'VA' => 'Vatican City',
+    );
+
+    /** @var list<array<string, mixed>>|null */
+    private static ?array $items = null;
+    /** @var array<string, int>|null */
+    private static ?array $likes = null;
+    private static ?int $detail_page_id = null;
+    private static ?string $overview_url = null;
+    /** @var array<string, mixed>|null */
+    private static ?array $vocabulary = null;
+
+    public static function bootstrap(): void {
+        add_action('wp_enqueue_scripts', array(__CLASS__, 'register_assets'), 24);
+        add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_for_current_post'), 25);
+        add_action('template_redirect', array(__CLASS__, 'redirect_to_detail_route'), 5);
+        add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical'), 20, 2);
+        add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
+    }
+
+    /** Record served through the detail page (e.g. /nl/connector/{id}/, where the core detail SEO does not detect the path). */
+    private static function routed_record(): ?array {
+        if (! self::is_detail_route() || ! is_page() || (int) get_queried_object_id() !== self::detail_page_id()) {
+            return null;
+        }
+        $id = self::requested_id();
+        return $id !== '' ? self::find($id) : null;
+    }
+
+    /** The record URL is the canonical, never the page that hosts the shortcode. */
+    public static function filter_canonical($url, $post = null) {
+        $item = self::routed_record();
+        return $item !== null ? self::detail_url((string) $item['id']) : $url;
+    }
+
+    /** @param array<string, string> $parts */
+    public static function filter_title_parts($parts) {
+        $item = self::routed_record();
+        if ($item !== null && is_array($parts)) {
+            $parts['title'] = (string) $item['name'] . ' - Wallet connectors';
+        }
+        return $parts;
+    }
+
+    public static function flush_cache(): void {
+        self::$items          = null;
+        self::$likes          = null;
+        self::$detail_page_id = null;
+        self::$overview_url   = null;
+    }
+
+    /** True when the shared design system is loaded (tiles with the DS classes). */
+    public static function available(): bool {
+        return class_exists('Fides_DS_Detail_Top') && class_exists('Fides_DS_Gallery');
+    }
+
+    public static function register_assets(): void {
+        $css = FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'assets/connector-design.css';
+        $js  = FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'assets/connector-design.js';
+        wp_register_style(
+            self::STYLE_HANDLE,
+            FIDES_WALLET_CONNECTOR_CATALOG_URL . 'assets/connector-design.css',
+            wp_style_is('fides-design-system', 'registered') ? array('fides-design-system') : array(),
+            file_exists($css) ? (string) filemtime($css) : FIDES_WALLET_CONNECTOR_CATALOG_VERSION
+        );
+        wp_register_script(
+            self::SCRIPT_HANDLE,
+            FIDES_WALLET_CONNECTOR_CATALOG_URL . 'assets/connector-design.js',
+            wp_script_is('fides-design-system', 'registered') ? array('fides-design-system') : array(),
+            file_exists($js) ? (string) filemtime($js) : FIDES_WALLET_CONNECTOR_CATALOG_VERSION,
+            true
+        );
+    }
+
+    /** Styles in <head> on pilot pages (and on /connector/{id}/, which renders the detail page). */
+    public static function enqueue_for_current_post(): void {
+        if (! is_singular()) {
+            return;
+        }
+        $post = get_post();
+        if ($post instanceof WP_Post && self::is_pilot_content((string) $post->post_content)) {
+            self::enqueue();
+        }
+    }
+
+    public static function is_pilot_content(string $content): bool {
+        return has_shortcode($content, 'fides_connector_detail')
+            || (has_shortcode($content, 'fides_wallet_connector_catalog') && strpos($content, 'design="pilot"') !== false);
+    }
+
+    public static function enqueue(): void {
+        if (! wp_style_is(self::STYLE_HANDLE, 'registered')) {
+            self::register_assets();
+        }
+        wp_enqueue_style('fides-design-system');
+        wp_enqueue_style(self::STYLE_HANDLE);
+        wp_enqueue_script('fides-design-system');
+        wp_enqueue_script(self::SCRIPT_HANDLE);
+    }
+
+    // ---------- Routing ----------
+
+    /** Published page with [fides_connector_detail]; 0 when the site has none (classic modal routing stays). */
+    public static function detail_page_id(): int {
+        if (self::$detail_page_id !== null) {
+            return self::$detail_page_id;
+        }
+        self::$detail_page_id = 0;
+        $filtered = apply_filters('fides_connector_detail_page_id', null);
+        if (is_int($filtered)) {
+            self::$detail_page_id = $filtered;
+            return self::$detail_page_id;
+        }
+        $pages = get_posts(array(
+            'post_type'        => 'page',
+            'post_status'      => 'publish',
+            's'                => '[fides_connector_detail',
+            'posts_per_page'   => 1,
+            'orderby'          => 'ID',
+            'order'            => 'ASC',
+            'suppress_filters' => true,
+        ));
+        if ($pages && $pages[0] instanceof WP_Post && has_shortcode((string) $pages[0]->post_content, 'fides_connector_detail')) {
+            self::$detail_page_id = (int) $pages[0]->ID;
+        }
+        return self::$detail_page_id;
+    }
+
+    /** Pilot overview permalink (page with [fides_wallet_connector_catalog design="pilot"]); '' when absent. */
+    public static function overview_url(): string {
+        if (self::$overview_url !== null) {
+            return self::$overview_url;
+        }
+        self::$overview_url = '';
+        $pages = get_posts(array(
+            'post_type'        => 'page',
+            'post_status'      => 'publish',
+            's'                => 'design="pilot"',
+            'posts_per_page'   => 50,
+            'suppress_filters' => true,
+        ));
+        foreach ($pages as $page) {
+            $content = $page instanceof WP_Post ? (string) $page->post_content : '';
+            if (has_shortcode($content, 'fides_wallet_connector_catalog') && strpos($content, 'design="pilot"') !== false) {
+                self::$overview_url = (string) get_permalink($page);
+                break;
+            }
+        }
+        return self::$overview_url;
+    }
+
+    /** Canonical record URL: /connector/{id}/ (home_url keeps /nl/ on the Dutch site). */
+    public static function detail_url(string $id): string {
+        return home_url(self::DETAIL_PATH . rawurlencode($id) . '/');
+    }
+
+    /** Requested record id: /connector/{id}/ (query var) or ?connector=. */
+    public static function requested_id(): string {
+        $id = (string) get_query_var('connector', '');
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ($id === '' && isset($_GET['connector']) && is_string($_GET['connector'])) {
+            $id = (string) wp_unslash($_GET['connector']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        }
+        $id = trim(rawurldecode($id));
+        return preg_match('/^[a-z0-9][a-z0-9._-]*$/i', $id) ? $id : '';
+    }
+
+    /** True when the request path is /connector/{id}/ (with or without a language prefix). */
+    public static function is_detail_route(): bool {
+        $path = (string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '', PHP_URL_PATH);
+        return (bool) preg_match('#(^|/)connector/[^/]+/?$#', $path);
+    }
+
+    /**
+     * ?connector= on the pilot overview, and the detail page under its own page path, move to /connector/{id}/
+     * (301), so every record has one address. An unknown id on /connector/{id}/ answers 404.
+     */
+    public static function redirect_to_detail_route(): void {
+        if (! is_singular() || self::detail_page_id() === 0) {
+            return;
+        }
+        $post = get_post();
+        if (! $post instanceof WP_Post) {
+            return;
+        }
+        $content   = (string) $post->post_content;
+        $is_detail = has_shortcode($content, 'fides_connector_detail');
+        $is_list   = has_shortcode($content, 'fides_wallet_connector_catalog') && strpos($content, 'design="pilot"') !== false;
+        if (! $is_detail && ! $is_list) {
+            return;
+        }
+        $id = self::requested_id();
+        if ($is_detail && self::is_detail_route()) {
+            if ($id === '' || self::find($id) === null) {
+                status_header(404);
+                nocache_headers();
+            }
+            return;
+        }
+        if ($is_detail && $id === '' && preg_match('/\[fides_connector_detail[^\]]*\bid="([^"]+)"/', $content, $m)) {
+            $id = $m[1];
+        }
+        if ($id === '' || self::find($id) === null) {
+            return;
+        }
+        wp_safe_redirect(self::detail_url($id), 301);
+        exit;
+    }
+
+    // ---------- Data ----------
+
+    /** @return list<array<string, mixed>> */
+    public static function items(): array {
+        if (self::$items !== null) {
+            return self::$items;
+        }
+        $items = array();
+        if (class_exists('Fides_Catalog_Source')) {
+            $source = Fides_Catalog_Source::for('connector');
+            if ($source) {
+                $items = $source->all();
+            }
+        }
+        if (empty($items)) {
+            $path  = FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'data/aggregated.json';
+            $data  = file_exists($path) ? json_decode((string) file_get_contents($path), true) : null;
+            $items = is_array($data) && isset($data['connectors']) && is_array($data['connectors']) ? $data['connectors'] : array();
+        }
+        /** Filters the connectors used by the design views (tests inject fixtures). */
+        $items       = apply_filters('fides_connector_design_items', $items);
+        self::$items = array_values(array_filter(is_array($items) ? $items : array(), static function ($item) {
+            return is_array($item) && ! empty($item['id']) && ! empty($item['name']);
+        }));
+        return self::$items;
+    }
+
+    /** @return array<string, mixed>|null */
+    public static function find(string $id): ?array {
+        foreach (self::items() as $item) {
+            if ((string) $item['id'] === $id) {
+                return $item;
+            }
+        }
+        return null;
+    }
+
+    /** Like counts of all connectors (one query); 0 when the ratings table is unavailable. */
+    public static function likes(string $id): int {
+        if (self::$likes === null) {
+            self::$likes = array();
+            if (class_exists('Fides_Catalog_Ratings') && method_exists('Fides_Catalog_Ratings', 'like_counts_for_ids')) {
+                $counts      = Fides_Catalog_Ratings::like_counts_for_ids('connector', array_map(static function ($item) {
+                    return (string) $item['id'];
+                }, self::items()));
+                self::$likes = is_array($counts) ? array_map('intval', $counts) : array();
+            }
+        }
+        return (int) (self::$likes[ $id ] ?? 0);
+    }
+
+    /** Vocabulary entry for a glossary key (bundled copy of the interop-profiles vocabulary). */
+    public static function vocabulary(string $key): array {
+        if (self::$vocabulary === null) {
+            $path             = FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'assets/vocabulary.json';
+            $data             = file_exists($path) ? json_decode((string) file_get_contents($path), true) : null;
+            self::$vocabulary = is_array($data) && isset($data['terms']) && is_array($data['terms']) ? $data['terms'] : array();
+        }
+        $entry = self::$vocabulary[ $key ] ?? null;
+        return is_array($entry) ? $entry : array();
+    }
+
+    // ---------- Field helpers ----------
+
+    /** @return list<string> */
+    public static function strings(array $item, string $field): array {
+        $raw = $item[ $field ] ?? array();
+        $raw = is_array($raw) ? $raw : array($raw);
+        return array_values(array_unique(array_filter(array_map(static function ($value) {
+            return is_scalar($value) ? trim((string) $value) : '';
+        }, $raw), 'strlen')));
+    }
+
+    public static function value_label(string $value): string {
+        if (isset(self::VALUE_LABELS[ $value ])) {
+            return self::VALUE_LABELS[ $value ];
+        }
+        return strpos($value, '_') === false ? $value : ucfirst(str_replace('_', ' ', $value));
+    }
+
+    /** @return list<string> */
+    public static function labels(array $item, string $field): array {
+        return array_values(array_unique(array_map(array(__CLASS__, 'value_label'), self::strings($item, $field))));
+    }
+
+    public static function provider(array $item): string {
+        return trim((string) ($item['organization']['name'] ?? ''));
+    }
+
+    public static function country_code(array $item): string {
+        return strtoupper(trim((string) ($item['organization']['country'] ?? '')));
+    }
+
+    public static function country_label(string $code): string {
+        return self::COUNTRY_NAMES[ $code ] ?? $code;
+    }
+
+    public static function http_url($url): string {
+        $url = is_string($url) ? trim($url) : '';
+        return preg_match('#^https?://[^\s/]+#i', $url) ? $url : '';
+    }
+
+    public static function logo(array $item): string {
+        $logo = self::http_url($item['logo'] ?? '');
+        return $logo !== '' ? $logo : self::http_url($item['organization']['logoUri'] ?? '');
+    }
+
+    public static function is_eudi(array $item): bool {
+        return in_array(self::ARF_PROFILE, self::strings($item, 'interoperabilityProfiles'), true) || ($item['isEudiWalletConnector'] ?? false) === true;
+    }
+
+    /** Official listing: explicit Pro tier (catalogListingIsOfficial in fides-catalog-ui.js); everything else is Community. */
+    public static function is_official(array $item): bool {
+        $tier = strtolower(trim((string) ($item['catalogTier'] ?? '')));
+        return $tier !== '' && $tier !== 'gratis' && $tier !== 'community';
+    }
+
+    public static function tier_ui_enabled(): bool {
+        return function_exists('fides_catalog_tier_ui_enabled') && fides_catalog_tier_ui_enabled();
+    }
+
+    public static function license_label(array $item): string {
+        $license = trim((string) ($item['license'] ?? ''));
+        if ($license === 'other' && trim((string) ($item['licenseOther'] ?? '')) !== '') {
+            return trim((string) $item['licenseOther']);
+        }
+        return self::LICENSE_LABELS[ $license ] ?? $license;
+    }
+
+    public static function updated_ts(array $item): int {
+        foreach (array('updatedAt', 'fetchedAt') as $field) {
+            $ts = ! empty($item[ $field ]) ? strtotime((string) $item[ $field ]) : false;
+            if ($ts) {
+                return (int) $ts;
+            }
+        }
+        return 0;
+    }
+
+    public static function added_ts(array $item): int {
+        foreach (array('firstSeenAt', 'createdAt', 'addedAt') as $field) {
+            $ts = ! empty($item[ $field ]) ? strtotime((string) $item[ $field ]) : false;
+            if ($ts) {
+                return (int) $ts;
+            }
+        }
+        return 0;
+    }
+
+    /** Date in the page language (WordPress locale), e.g. "3 Dec 2026". */
+    public static function date_label(int $ts): string {
+        return $ts > 0 ? (string) wp_date('j M Y', $ts) : '';
+    }
+
+    public static function update_url(array $item): string {
+        if (! is_user_logged_in() || ! function_exists('fides_wallet_connector_catalog_update_form_url')) {
+            return '';
+        }
+        return add_query_arg('connector', rawurlencode((string) $item['id']), fides_wallet_connector_catalog_update_form_url());
+    }
+
+    public static function submit_url(): string {
+        return home_url('/wallet-connectors-submit/');
+    }
+
+    /** Learn article "How do wallet connectors work?" for the current environment. */
+    public static function learn_url(): string {
+        return function_exists('fides_wallet_connector_catalog_learn_url') ? fides_wallet_connector_catalog_learn_url() : home_url(self::LEARN_PATH);
+    }
+
+    /** Wallet record URL: the pilot wallet page when installed, else the canonical /wallet/{id}/. */
+    public static function wallet_url(string $id): string {
+        if ($id === '') {
+            return '';
+        }
+        if (class_exists('Fides_Wallet_Design') && method_exists('Fides_Wallet_Design', 'detail_url')) {
+            $base = method_exists('Fides_Wallet_Design', 'pilot_detail_base') ? Fides_Wallet_Design::pilot_detail_base() : '';
+            return Fides_Wallet_Design::detail_url($id, $base);
+        }
+        return home_url('/wallet/' . rawurlencode($id) . '/');
+    }
+
+    // ---------- Filters ----------
+
+    /**
+     * Values of one filter group for a record (deployment "hybrid" matches both options; service only knows "managed").
+     *
+     * @return list<string>
+     */
+    public static function group_values(array $item, string $group): array {
+        switch ($group) {
+            case 'eudi':
+                return array_values(array_filter(array(
+                    self::is_eudi($item) ? 'eudi' : '',
+                    in_array('rp_intermediary', self::strings($item, 'eidasRoles'), true) ? 'intermediary' : '',
+                )));
+            case 'capability':
+                return self::strings($item, 'connectorFunctions');
+            case 'deployment':
+                $model = strtolower(trim((string) ($item['deploymentModel'] ?? '')));
+                return $model === 'hybrid' ? array('saas', 'on_premises') : (in_array($model, array('saas', 'on_premises'), true) ? array($model) : array());
+            case 'service':
+                return ($item['managedService'] ?? null) === true ? array('managed') : array();
+            case 'backend':
+                return self::strings($item, 'backendIntegrations');
+            case 'frontend':
+                return self::strings($item, 'frontendIntegrations');
+            case 'country':
+                $code = self::country_code($item);
+                return $code !== '' ? array($code) : array();
+            case 'license':
+                return array(! empty($item['openSource']) ? 'open' : 'proprietary');
+        }
+        return array();
+    }
+
+    public static function option_label(string $group, string $value): string {
+        if (isset(self::OPTION_LABELS[ $group ][ $value ])) {
+            return self::OPTION_LABELS[ $group ][ $value ];
+        }
+        return $group === 'country' ? self::country_label($value) : self::value_label($value);
+    }
+
+    /**
+     * Default state: the EUDI Wallet Connector option is on (the listing starts that way and Clear restores it).
+     *
+     * @return array{q:string, sort:string, view:string, page:int, ids:list<string>, filters:array<string, list<string>>}
+     */
+    public static function default_state(): array {
+        $filters = array_fill_keys(array_keys(self::GROUPS), array());
+        $filters['eudi'] = array('eudi');
+        return array('q' => '', 'sort' => 'explore', 'view' => 'grid', 'page' => 1, 'ids' => array(), 'filters' => $filters);
+    }
+
+    /**
+     * State from the URL. eudi uses explicit values so the default can be switched off: no parameter = default,
+     * eudi=none = nothing in that group.
+     */
+    public static function requested_state(): array {
+        $state = self::default_state();
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
+        $get = wp_unslash($_GET);
+        // phpcs:enable
+        $state['q'] = isset($get['q']) && is_string($get['q']) ? trim($get['q']) : '';
+        $sort       = isset($get['sort']) && is_string($get['sort']) ? $get['sort'] : '';
+        $state['sort'] = isset(self::SORTS[ $sort ]) ? $sort : 'explore';
+        $state['view'] = (isset($get['view']) && $get['view'] === 'list') ? 'list' : 'grid';
+        $page          = isset($get[ self::PAGE_PARAM ]) && is_string($get[ self::PAGE_PARAM ]) ? (int) $get[ self::PAGE_PARAM ] : 1;
+        $state['page'] = $page > 0 ? $page : 1;
+        $ids           = isset($get['connectors']) && is_string($get['connectors']) ? $get['connectors'] : '';
+        $state['ids']  = array_values(array_unique(array_filter(array_map('trim', explode(',', $ids)), 'strlen')));
+        foreach (array_keys(self::GROUPS) as $group) {
+            if (! isset($get[ $group ])) {
+                continue;
+            }
+            $raw = is_array($get[ $group ]) ? $get[ $group ] : explode(',', (string) $get[ $group ]);
+            $state['filters'][ $group ] = array_values(array_unique(array_filter(array_map(static function ($value) {
+                return is_string($value) ? trim($value) : '';
+            }, $raw), static function ($value) {
+                return $value !== '' && $value !== 'none';
+            })));
+        }
+        return $state;
+    }
+
+    /** Query arguments that represent a state (defaults left out, so the plain overview URL is the default state). */
+    public static function query_args(array $state): array {
+        $args = array();
+        if ($state['q'] !== '') {
+            $args['q'] = $state['q'];
+        }
+        foreach ($state['filters'] as $group => $values) {
+            $default = self::default_state()['filters'][ $group ];
+            $sorted  = $values;
+            sort($sorted);
+            if ($sorted === $default) {
+                continue;
+            }
+            $args[ $group ] = $values ? implode(',', $values) : 'none';
+        }
+        if ($state['ids']) {
+            $args['connectors'] = implode(',', $state['ids']);
+        }
+        if ($state['sort'] !== 'explore') {
+            $args['sort'] = $state['sort'];
+        }
+        if ($state['view'] === 'list') {
+            $args['view'] = 'list';
+        }
+        if ($state['page'] > 1) {
+            $args[ self::PAGE_PARAM ] = $state['page'];
+        }
+        return $args;
+    }
+
+    /** Overview URL for a state. */
+    public static function url_for(string $base, array $state): string {
+        $args = self::query_args($state);
+        return $args ? $base . '?' . http_build_query($args) : $base;
+    }
+
+    public static function active_count(array $state): int {
+        $count = $state['ids'] ? 1 : 0;
+        foreach ($state['filters'] as $values) {
+            $count += count($values);
+        }
+        return $count;
+    }
+
+    private static function matches_search(array $item, string $q): bool {
+        if ($q === '') {
+            return true;
+        }
+        $haystack = implode(' ', array_merge(
+            array((string) $item['name'], (string) ($item['description'] ?? ''), self::provider($item), (string) ($item['orgId'] ?? '')),
+            self::strings($item, 'connectorFunctions'),
+            self::strings($item, 'interoperabilityProfiles'),
+            self::strings($item, 'vcFormat'),
+            self::strings($item, 'issuanceProtocols'),
+            self::strings($item, 'presentationProtocols')
+        ));
+        return mb_stripos($haystack, $q) !== false;
+    }
+
+    /** Record matches every group except $skip (option counts of a group ignore its own selection). */
+    public static function matches(array $item, array $state, string $skip = ''): bool {
+        if ($state['ids'] && ! in_array((string) $item['id'], $state['ids'], true)) {
+            return false;
+        }
+        if (! self::matches_search($item, $state['q'])) {
+            return false;
+        }
+        foreach ($state['filters'] as $group => $selected) {
+            if (! $selected || $group === $skip) {
+                continue;
+            }
+            $own = self::group_values($item, $group);
+            if ((self::GROUPS[ $group ]['kind'] ?? 'list') === 'flags') {
+                // Flags are independent requirements (EUDI Wallet Connector AND eIDAS Intermediary when both are on).
+                if (array_diff($selected, $own)) {
+                    return false;
+                }
+            } elseif (! array_intersect($selected, $own)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** @return list<array<string, mixed>> */
+    public static function filter_items(array $items, array $state): array {
+        return array_values(array_filter($items, static function ($item) use ($state) {
+            return self::matches($item, $state);
+        }));
+    }
+
+    /**
+     * Options per group with counts that follow the other groups. Options with no result stay listed while selected.
+     *
+     * @return array<string, list<array{value:string, label:string, count:int}>>
+     */
+    public static function facets(array $items, array $state): array {
+        $out = array();
+        foreach (array_keys(self::GROUPS) as $group) {
+            $all    = array();
+            $counts = array();
+            foreach ($items as $item) {
+                $values = self::group_values($item, $group);
+                foreach ($values as $value) {
+                    $all[ $value ] = true;
+                }
+                if (! self::matches($item, $state, $group)) {
+                    continue;
+                }
+                foreach ($values as $value) {
+                    $counts[ $value ] = ($counts[ $value ] ?? 0) + 1;
+                }
+            }
+            if ($group === 'eudi') {
+                $all = array('eudi' => true, 'intermediary' => true);
+            }
+            if (isset(self::OPTION_LABELS[ $group ]) && $group !== 'license') {
+                $all = array_fill_keys(array_keys(self::OPTION_LABELS[ $group ]), true);
+            }
+            $options = array();
+            foreach (array_keys($all) as $value) {
+                $count    = (int) ($counts[ $value ] ?? 0);
+                $selected = in_array((string) $value, $state['filters'][ $group ], true);
+                if ($count === 0 && ! $selected && $group !== 'eudi') {
+                    continue;
+                }
+                $options[] = array('value' => (string) $value, 'label' => self::option_label($group, (string) $value), 'count' => $count);
+            }
+            if (! isset(self::OPTION_LABELS[ $group ]) || $group === 'license') {
+                usort($options, static function ($a, $b) {
+                    return strcasecmp($a['label'], $b['label']);
+                });
+            }
+            if ($options) {
+                $out[ $group ] = $options;
+            }
+        }
+        return $out;
+    }
+
+    /** Daily deterministic shuffle score (dailyExploreScore in the listing script, FNV-1a over "YYYY-MM-DD|id"). */
+    private static function explore_score(array $item): int {
+        $seed = gmdate('Y-m-d') . '|' . (string) $item['id'];
+        $hash = 2166136261;
+        $len  = strlen($seed);
+        for ($i = 0; $i < $len; $i++) {
+            $hash ^= ord($seed[ $i ]);
+            $hash  = ($hash * 16777619) & 0xFFFFFFFF;
+        }
+        return $hash;
+    }
+
+    /** @return list<array<string, mixed>> */
+    public static function sort_items(array $items, array $state): array {
+        $sort  = $state['sort'];
+        $defer = $state['q'] === '' && self::active_count($state) === 0;
+        usort($items, static function ($a, $b) use ($sort, $defer) {
+            $name = strcasecmp((string) $a['name'], (string) $b['name']);
+            if ($sort === 'lastUpdated') {
+                $diff = self::updated_ts($b) - self::updated_ts($a);
+                return $diff !== 0 ? $diff : $name;
+            }
+            if ($sort === 'rating') {
+                $diff = self::likes((string) $b['id']) - self::likes((string) $a['id']);
+                return $diff !== 0 ? $diff : $name;
+            }
+            if ($sort === 'az') {
+                return $name;
+            }
+            if ($defer) {
+                $logo = (self::logo($a) !== '' ? 0 : 1) - (self::logo($b) !== '' ? 0 : 1);
+                if ($logo !== 0) {
+                    return $logo;
+                }
+            }
+            $band = (self::is_official($a) ? 0 : 1) - (self::is_official($b) ? 0 : 1);
+            if ($band !== 0) {
+                return $band;
+            }
+            $score = self::explore_score($a) <=> self::explore_score($b);
+            return $score !== 0 ? $score : $name;
+        });
+        return $items;
+    }
+
+    /** KPI figures of the filtered list (getCatalogMetrics in the listing script). */
+    public static function metrics(array $items): array {
+        $since     = time() - 30 * DAY_IN_SECONDS;
+        $countries = array();
+        $new       = 0;
+        $updated   = 0;
+        foreach ($items as $item) {
+            $new     += self::added_ts($item) >= $since ? 1 : 0;
+            $updated += self::updated_ts($item) >= $since ? 1 : 0;
+            if (self::country_code($item) !== '') {
+                $countries[ self::country_code($item) ] = true;
+            }
+        }
+        return array('total' => count($items), 'new' => $new, 'updated' => $updated, 'countries' => count($countries));
+    }
+
+    /**
+     * Compact filter index for the phone filter panel, so "Show N results" and the option counts can be computed
+     * from the draft selection in the browser with the same rules. Search and linked ids do not change inside the
+     * panel, so only the records that pass them are included.
+     *
+     * @return array{kinds:array<string, string>, items:list<array<string, list<string>>>}
+     */
+    public static function client_index(array $items, array $state): array {
+        $base            = $state;
+        $base['filters'] = array_fill_keys(array_keys(self::GROUPS), array());
+        $rows            = array();
+        foreach ($items as $item) {
+            if (! self::matches($item, $base)) {
+                continue;
+            }
+            $values = array();
+            foreach (array_keys(self::GROUPS) as $group) {
+                $values[ $group ] = self::group_values($item, $group);
+            }
+            $rows[] = $values;
+        }
+        return array('kinds' => array_map(static function ($def) {
+            return $def['kind'];
+        }, self::GROUPS), 'items' => $rows);
+    }
+}

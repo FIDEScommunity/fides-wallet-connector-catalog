@@ -19,6 +19,9 @@ Supported deeplinks:
 
 == Changelog ==
 
+= Unreleased (design pilot) =
+* Design pilot: `[fides_wallet_connector_catalog design="pilot"]` renders the server-side v3 overview (sidebar filters, phone filter panel with draft choices, sort sheet) and `[fides_connector_detail]` the record page at `/connector/{id}/`; without these the classic listing and modal stay unchanged.
+
 = Unreleased =
 * Listing: "Learn more" link above the catalog that opens the Learn article "How do wallet connectors work?". The URL is environment-dependent: default `home_url('/learn/topics/for-businesses/how-do-wallet-connectors-work/')`, override with the option `fides_wallet_connector_learn_url` (full URL or site path) or the filter `fides_wallet_connector_catalog_learn_url`.
 

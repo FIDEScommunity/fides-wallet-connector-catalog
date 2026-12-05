@@ -28,7 +28,12 @@ require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-c
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-tier.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-submission-adapter.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-submission-forms.php';
+require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-connector-design.php';
+require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-connector-overview.php';
+require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-connector-detail-page.php';
 Fides_Wallet_Connector_Catalog_SSR::bootstrap();
+Fides_Connector_Design::bootstrap();
+Fides_Connector_Detail_Page::bootstrap();
 Fides_Wallet_Connector_Catalog_Submission_Adapter::bootstrap();
 Fides_Wallet_Connector_Catalog_Submission_Forms::bootstrap();
 
@@ -160,7 +165,19 @@ function fides_wallet_connector_catalog_shortcode($atts): string {
         'show_filters' => 'true',
         'show_search' => 'true',
         'columns' => '3',
+        'design' => '',
+        'title' => '',
+        'intro' => '',
+        'add_url' => '',
+        'update_url' => '',
     ), $atts, 'fides_wallet_connector_catalog');
+    if ($atts['design'] === 'pilot' && Fides_Connector_Design::available()) {
+        Fides_Connector_Design::enqueue();
+        if (has_action('fides_assistant_enqueue_headless') !== false) {
+            do_action('fides_assistant_enqueue_headless');
+        }
+        return Fides_Connector_Overview::render($atts);
+    }
     wp_enqueue_style('fides-wallet-connector-catalog');
     wp_enqueue_script('fides-wallet-connector-catalog-ui');
     // Load the FIDES Assistant so the "Ask FIDES" button can open it (same as the wallet catalog).
@@ -207,6 +224,13 @@ add_action('init', 'fides_wallet_connector_catalog_rewrites', 6);
 
 function fides_wallet_connector_catalog_map_share_request(array $query_vars): array {
     if (empty($query_vars['fides_connector_share']) || empty($query_vars['connector'])) {
+        return $query_vars;
+    }
+    // A site with a record page ([fides_connector_detail]) serves /connector/{id}/ as a real page.
+    $detail_page = Fides_Connector_Design::detail_page_id();
+    if ($detail_page > 0) {
+        $query_vars['page_id'] = $detail_page;
+        unset($query_vars['pagename'], $query_vars['name'], $query_vars['fides_connector_share']);
         return $query_vars;
     }
     $page = get_page_by_path(trim(Fides_Wallet_Connector_Catalog_SSR::LISTING_PATH, '/'));

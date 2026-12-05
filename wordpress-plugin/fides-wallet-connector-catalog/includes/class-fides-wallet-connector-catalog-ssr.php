@@ -72,7 +72,8 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_SSR')) {
             }
 
             protected function listing_page_url(string $page_slug): string {
-                return home_url(self::LISTING_PATH);
+                $pilot = class_exists('Fides_Connector_Design') ? Fides_Connector_Design::overview_url() : '';
+                return $pilot !== '' ? $pilot : home_url(self::LISTING_PATH);
             }
 
             public function filter_detail_url_base($base, $type, $item) {
