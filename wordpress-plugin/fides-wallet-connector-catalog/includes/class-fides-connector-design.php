@@ -565,6 +565,16 @@ final class Fides_Connector_Design {
         return function_exists('fides_wallet_connector_catalog_learn_url') ? fides_wallet_connector_catalog_learn_url() : home_url(self::LEARN_PATH);
     }
 
+    /** Organization profile URL when orgId exists in the loaded organization catalog, else '' (shown as plain text). */
+    public static function organization_url(array $item): string {
+        $org_id = trim((string) ($item['orgId'] ?? ''));
+        if ($org_id === '' || ! class_exists('Fides_Organization_Design') || ! method_exists('Fides_Organization_Design', 'find') || Fides_Organization_Design::find($org_id) === null) {
+            return '';
+        }
+        $base = method_exists('Fides_Organization_Design', 'pilot_detail_base') ? Fides_Organization_Design::pilot_detail_base() : '';
+        return Fides_Organization_Design::detail_url($org_id, $base);
+    }
+
     /** Wallet record URL: the pilot wallet page when installed, else the canonical /wallet/{id}/. */
     public static function wallet_url(string $id): string {
         if ($id === '') {
@@ -847,24 +857,15 @@ final class Fides_Connector_Design {
 
     /** KPI figures of the filtered list (getCatalogMetrics in the listing script). */
     public static function metrics(array $items): array {
-        $since     = time() - 30 * DAY_IN_SECONDS;
         $countries = array();
-        $new       = 0;
         foreach ($items as $item) {
-            $new     += self::added_ts($item) >= $since ? 1 : 0;
             if (self::country_code($item) !== '') {
                 $countries[ self::country_code($item) ] = true;
             }
         }
-        // firstSeenAt is the crawler's first sighting, so "new" only means something once the crawl history is older than
-        // the window. updatedAt is the catalog file's lastUpdated or git date, which bulk migrations also change; it does
-        // not mark a substantive update, so that figure is not shown (null).
-        $oldest = PHP_INT_MAX;
-        foreach (self::items() as $any) {
-            $added  = self::added_ts($any);
-            $oldest = $added > 0 ? min($oldest, $added) : $oldest;
-        }
-        return array('total' => count($items), 'new' => $oldest < $since ? $new : null, 'updated' => null, 'countries' => count($countries));
+        // Only reliable figures. firstSeenAt is the crawler's first sighting (the launch import for most records) and
+        // updatedAt follows bulk file changes, so "new" and "updated" stay hidden (null) until the data supports them.
+        return array('total' => count($items), 'new' => null, 'updated' => null, 'countries' => count($countries));
     }
 
     /**

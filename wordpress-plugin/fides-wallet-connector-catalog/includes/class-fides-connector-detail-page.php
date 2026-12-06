@@ -103,7 +103,12 @@ final class Fides_Connector_Detail_Page {
       <div class="fides-cx-hero__identity">
         <h1 class="fides-cx-hero__title fides-ssr-detail__name"><?php echo esc_html($name); ?></h1>
         <?php if ($kicker !== '') : ?>
-          <p class="fides-cx-hero__provider"><?php echo esc_html($kicker); ?></p>
+          <p class="fides-cx-hero__provider"><?php
+            $org_url = $provider !== '' ? Fides_Connector_Design::organization_url($item) : '';
+            echo $org_url !== ''
+                ? '<a class="fides-cx-hero__org" href="' . esc_url($org_url) . '">' . esc_html($provider) . '</a>' . ($country !== '' ? esc_html(' · ' . $country) : '')
+                : esc_html($kicker);
+          ?></p>
         <?php endif; ?>
         <?php if (Fides_Connector_Design::is_eudi($item)) : ?>
           <p class="fides-cx-hero__meta">

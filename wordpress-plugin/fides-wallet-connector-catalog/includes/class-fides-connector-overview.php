@@ -204,6 +204,9 @@ final class Fides_Connector_Overview {
         <div class="fides-cx-list" data-cx-swap="list" data-no-dynamic-translation>
         <?php if ($visible) : ?>
           <ul class="fides-cx-cards<?php echo $state['view'] === 'list' ? ' fides-cx-cards--list' : ''; ?>" data-cx-results>
+            <?php if ($state['view'] === 'list') : ?>
+              <li class="fides-cx-cards__head" aria-hidden="true"><span></span><span>Name</span><span>Provider</span><span>Capabilities</span></li>
+            <?php endif; ?>
             <?php foreach ($visible as $index_pos => $item) : ?>
               <li><?php echo self::card($item, $index_pos < 6); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
             <?php endforeach; ?>
@@ -295,7 +298,6 @@ final class Fides_Connector_Overview {
         if (Fides_Connector_Design::is_eudi($item)) {
             $caps[] = 'EUDI';
         }
-        $updated  = Fides_Connector_Design::updated_ts($item);
         $likes    = Fides_Connector_Design::likes($id);
         return '<article class="fides-cx-card" data-connector-id="' . esc_attr($id) . '">'
             . '<div class="fides-cx-card__logo">' . self::logo_html($item, $eager) . '</div>'
@@ -305,7 +307,6 @@ final class Fides_Connector_Overview {
             . ($caps ? '<p class="fides-cx-card__meta">' . esc_html(implode(' · ', $caps)) . '</p>' : '')
             . '</div>'
             . '<p class="fides-cx-card__likes"' . ($likes > 0 ? '' : ' hidden') . '><span aria-hidden="true">★</span> <span data-no-translation>' . esc_html((string) $likes) . '</span><span class="fides-ds-visually-hidden"> likes</span></p>'
-            . ($updated > 0 ? '<p class="fides-cx-card__updated"><span class="fides-ds-visually-hidden">Updated </span><time datetime="' . esc_attr(gmdate('Y-m-d', $updated)) . '" data-no-translation>' . esc_html(Fides_Connector_Design::date_label($updated)) . '</time></p>' : '')
             . '</article>';
     }
 
