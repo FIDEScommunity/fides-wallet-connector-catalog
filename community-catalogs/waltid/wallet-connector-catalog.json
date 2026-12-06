@@ -120,7 +120,7 @@
     },
     {
       "id": "walt-id-verifier2",
-      "name": "walt.id Verifier2",
+      "name": "walt.id Verifier",
       "description": "Request and check credentials presented by identity wallets through a verifier API that supports OpenID4VP 1.0 and EUDI credential formats.",
       "website": "https://walt.id/eidas2/verifier",
       "documentation": "https://docs.walt.id/community-stack/verifier2/getting-started",
@@ -147,8 +147,9 @@
       "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ]
+      ],
+      "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2026-12-06T19:07:13+00:00"
+  "lastUpdated": "2026-12-06T19:27:59+00:00"
 }

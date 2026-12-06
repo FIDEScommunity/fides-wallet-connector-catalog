@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-06T19:07:31.696Z",
+  "lastImportAt": "2026-12-06T19:28:13.172Z",
   "managedConnectors": [
     {
       "slug": "impierce",
@@ -10,6 +10,10 @@
     {
       "slug": "waltid",
       "connectorId": "walt-id-issuer2"
+    },
+    {
+      "slug": "waltid",
+      "connectorId": "walt-id-verifier2"
     }
   ]
 }

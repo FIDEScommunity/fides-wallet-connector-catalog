@@ -5,7 +5,11 @@
     "walt-id-issuer2": {
       "itemId": "walt-id-issuer2",
       "publishedAt": "2026-12-06 19:07:13"
+    },
+    "walt-id-verifier2": {
+      "itemId": "walt-id-verifier2",
+      "publishedAt": "2026-12-06 19:27:59"
     }
   },
-  "importedAt": "2026-12-06T19:07:31.684Z"
+  "importedAt": "2026-12-06T19:28:13.156Z"
 }
