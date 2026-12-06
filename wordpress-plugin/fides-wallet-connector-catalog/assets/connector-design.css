@@ -183,7 +183,7 @@
 }
 
 /* KPIs */
-.fides-cx .fides-cx-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; padding: 0; list-style: none; }
+.fides-cx .fides-cx-kpis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin: 0 0 18px; padding: 0; list-style: none; }
 .fides-cx-kpis li { display: flex; flex-direction: column; padding: 12px; border: 1px solid var(--cx-line); border-radius: 8px; background: #fff; }
 .fides-cx-kpis__value { color: var(--cx-ink); font-size: 1.4375rem; line-height: 1.875rem; font-weight: 750; }
 .fides-cx-kpis__label { color: var(--cx-text); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; }
@@ -504,14 +504,13 @@
 .fides-ds.fides-cx .fides-ds-term:focus-visible { outline: 2px solid var(--fides-ds-link, #0B4F9C); outline-offset: 2px; border-bottom-style: solid; }
 
 /* Media tiles: squarer than Paper's 118 x 55px (96 x 72px) with 10px gaps, always visible below the main area; placeholders stay neutral. */
-.fides-cx .fides-cx-tiles { display: flex; flex-wrap: nowrap; gap: 10px; margin: 10px -4px 0; padding: 4px; overflow-x: auto; list-style: none; }
+.fides-cx .fides-cx-tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px -4px 0; padding: 4px; overflow: visible; list-style: none; }
 .fides-cx .fides-cx-tiles > li { flex: 0 0 96px; }
 .fides-cx .fides-cx-tile { display: flex; align-items: center; justify-content: center; width: 100%; height: 72px; padding: 0; border: 1px solid var(--cx-line); border-radius: 6px; overflow: hidden; }
 .fides-cx a.fides-cx-tile { position: relative; background: #17365E; }
 .fides-cx a.fides-cx-tile .fides-ds-gallery__thumb-media { width: 100%; height: 100%; background: transparent; }
 .fides-cx a.fides-cx-tile .fides-ds-gallery__thumb-media img { object-fit: cover; }
-.fides-cx a.fides-cx-tile[aria-current="true"] { border: 2px solid var(--fides-ds-link, #0A6EF3); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--fides-ds-link, #0A6EF3); }
-.fides-cx a.fides-cx-tile:not([aria-current="true"]) .fides-ds-gallery__thumb-media { opacity: .72; }
+.fides-cx a.fides-cx-tile[aria-current="true"] { border: 2px solid var(--fides-ds-link, #0A6EF3); }
 .fides-cx a.fides-cx-tile:hover { border-color: var(--fides-ds-link, #0A6EF3); }
 .fides-cx a.fides-cx-tile:focus-visible { outline: 2px solid var(--fides-ds-link, #0B4F9C); outline-offset: 2px; }
 .fides-cx .fides-cx-tile--empty { background: var(--cx-soft, #EBF2FC); color: #6885AD; }
@@ -524,9 +523,12 @@
 .fides-cx .fides-cx-summary dd { margin-top: 1px; line-height: 1.25rem; }
 @media (max-width: 1023.98px) { .fides-cx .fides-cx-summary { padding: 12px 0; } }
 
-/* Specification blocks follow the finer eIDAS option style: 13px text, regular values, terms keep their underline. */
-.fides-cx .fides-cx-spec__row { padding: 6px 0; font-size: 0.8125rem; line-height: 1.25rem; }
-.fides-cx .fides-cx-spec__row dd, .fides-cx .fides-cx-spec__row dd .fides-ds-term, .fides-cx .fides-cx-spec__row .fides-cx-mark { font-weight: 500; }
+/* Specification blocks share the eIDAS option style: 14px regular values and options, muted labels, dashed terms. */
+.fides-cx .fides-cx-spec__row { padding: 7px 0; font-size: 0.875rem; line-height: 1.375rem; }
+.fides-cx .fides-cx-spec__row dt { color: var(--cx-text); }
+.fides-cx .fides-cx-spec__row dd { color: var(--cx-ink); }
+.fides-cx .fides-cx-spec__row dd, .fides-cx .fides-cx-spec__row dd .fides-ds-term, .fides-cx .fides-cx-spec__row .fides-cx-mark { font-weight: 400; }
+.fides-cx .fides-cx-spec .fides-cx-checks li { font-size: 0.875rem; line-height: 1.375rem; font-weight: 400; }
 .fides-cx .fides-cx-spec > .fides-cx-checks { padding-top: 6px; }
 
 /* Learn more (Learn's Continue learning pattern): heading first, then a normal text link that is not heavier. */
@@ -537,3 +539,9 @@
 
 /* Overview: the same space between the site header and the breadcrumb as Learn (shared page-header token). */
 .fides-cx-overview .fides-cx__page { padding-top: var(--fides-ph-gap-start, 32px); }
+
+/* Compatible wallets: a modest gap between the supporting sentence and the cards. */
+.fides-cx .fides-cx-lede + .fides-cx-wallets { margin-top: 14px; }
+
+/* Detail: same distance from the main menu to "Back to results" and the breadcrumb as on the overview. */
+.fides-cx.fides-cx-detail .fides-ds-detail-top { margin-top: 0; }

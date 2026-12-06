@@ -192,8 +192,12 @@ final class Fides_Connector_Overview {
 
         <ul class="fides-cx-kpis fides-cx-wide-only" aria-label="Catalog statistics" data-cx-swap="kpis" data-no-dynamic-translation>
           <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['total']); ?></span><span class="fides-cx-kpis__label">Wallet Connectors</span></li>
-          <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['new']); ?></span><span class="fides-cx-kpis__label">New in the last 30 days</span></li>
-          <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['updated']); ?></span><span class="fides-cx-kpis__label">Updated in the last 30 days</span></li>
+          <?php if ($metrics['new'] !== null) : ?>
+            <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['new']); ?></span><span class="fides-cx-kpis__label">New in the last 30 days</span></li>
+          <?php endif; ?>
+          <?php if ($metrics['updated'] !== null) : ?>
+            <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['updated']); ?></span><span class="fides-cx-kpis__label">Updated in the last 30 days</span></li>
+          <?php endif; ?>
           <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label">Countries</span></li>
         </ul>
 

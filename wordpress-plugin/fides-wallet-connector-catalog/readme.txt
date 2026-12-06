@@ -20,6 +20,7 @@ Supported deeplinks:
 == Changelog ==
 
 = Unreleased (design pilot) =
+* Overview KPIs: "New/Updated in the last 30 days" hidden; updatedAt follows bulk file changes and firstSeenAt history is younger than 30 days. Detail: 14px regular spec values, wallet gap, wrapping media tiles with a subtler selection, breadcrumb spacing equal to the overview.
 * Detail page: compact summary row, one 96x72 tile per media item (three placeholders only without media), plain supporting text, spec rows in the eIDAS option style, calmer Learn more block, product status no longer shown. Overview: breadcrumb spacing as in Learn.
 * Detail page: media area with an always-visible row of tiles (Paper), neutral placeholders; only the wallet name underlines on hover/focus; smaller supporting text; dashed glossary underline; `fides_connector_detail_item` filter.
 * Overview cards: column count follows the width of the results area (3 while cards are at least 250px, then 2, phones 1); long connector and organization names wrap.

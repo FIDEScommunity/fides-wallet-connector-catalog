@@ -840,15 +840,21 @@ final class Fides_Connector_Design {
         $since     = time() - 30 * DAY_IN_SECONDS;
         $countries = array();
         $new       = 0;
-        $updated   = 0;
         foreach ($items as $item) {
             $new     += self::added_ts($item) >= $since ? 1 : 0;
-            $updated += self::updated_ts($item) >= $since ? 1 : 0;
             if (self::country_code($item) !== '') {
                 $countries[ self::country_code($item) ] = true;
             }
         }
-        return array('total' => count($items), 'new' => $new, 'updated' => $updated, 'countries' => count($countries));
+        // firstSeenAt is the crawler's first sighting, so "new" only means something once the crawl history is older than
+        // the window. updatedAt is the catalog file's lastUpdated or git date, which bulk migrations also change; it does
+        // not mark a substantive update, so that figure is not shown (null).
+        $oldest = PHP_INT_MAX;
+        foreach (self::items() as $any) {
+            $added  = self::added_ts($any);
+            $oldest = $added > 0 ? min($oldest, $added) : $oldest;
+        }
+        return array('total' => count($items), 'new' => $oldest < $since ? $new : null, 'updated' => null, 'countries' => count($countries));
     }
 
     /**
