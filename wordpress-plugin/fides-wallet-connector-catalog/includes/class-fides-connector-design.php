@@ -524,6 +524,16 @@ final class Fides_Connector_Design {
         return 0;
     }
 
+    /** Deployment as the main catalog's filter labels; hybrid lists both models it matches. '' when not stated. */
+    public static function deployment_label(string $model): string {
+        $labels = self::OPTION_LABELS['deployment'];
+        $model  = strtolower(trim($model));
+        if ($model === 'hybrid') {
+            return implode(' · ', $labels);
+        }
+        return $labels[ $model ] ?? ($model !== '' ? self::value_label($model) : '');
+    }
+
     public static function added_ts(array $item): int {
         foreach (array('firstSeenAt', 'createdAt', 'addedAt') as $field) {
             $ts = ! empty($item[ $field ]) ? strtotime((string) $item[ $field ]) : false;

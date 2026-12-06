@@ -72,9 +72,6 @@ final class Fides_Connector_Detail_Page {
         $images      = self::images($item);
         $videos      = self::videos($item);
         $wallets     = self::compatible_wallets($item);
-        $updated_ts  = Fides_Connector_Design::updated_ts($item);
-        $updated     = Fides_Connector_Design::date_label($updated_ts);
-        $updated_iso = $updated_ts > 0 ? gmdate('Y-m-d', $updated_ts) : '';
         $page_url    = Fides_Connector_Design::detail_url($id);
         $update_url  = Fides_Connector_Design::update_url($item);
         $explorer    = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/ecosystem-explorer/') : home_url('/ecosystem-explorer/');
@@ -195,9 +192,6 @@ final class Fides_Connector_Detail_Page {
       <section class="fides-cx-closing" id="listing" aria-labelledby="listing-title">
         <div>
           <h2 class="fides-cx-closing__title" id="listing-title">Help keep this listing current.</h2>
-          <?php if ($updated !== '') : ?>
-            <p class="fides-cx-closing__date"><span>Updated</span> <time datetime="<?php echo esc_attr($updated_iso); ?>" data-no-translation><?php echo esc_html($updated); ?></time></p>
-          <?php endif; ?>
         </div>
         <p class="fides-cx-closing__actions">
           <?php if ($update_url !== '') : ?>
@@ -273,7 +267,7 @@ final class Fides_Connector_Detail_Page {
         $deploy   = trim((string) ($item['deploymentModel'] ?? ''));
         $rows     = array(
             array('Capabilities', 'connectorFunctions', self::values_html($item, 'connectorFunctions', ' · ')),
-            array('Deployment', 'deploymentModel', $deploy !== '' ? Fides_Connector_Design::value_label($deploy) : ''),
+            array('Deployment', 'deploymentModel', Fides_Connector_Design::deployment_label($deploy)),
             array('Interoperability', 'interopProfile', implode(' · ', $profiles)),
         );
         $html = '';
@@ -335,7 +329,7 @@ final class Fides_Connector_Detail_Page {
                 self::term('Interoperability profiles', 'interopProfile')   => self::values_html($item, 'interoperabilityProfiles'),
             )),
             array('Product information', '', array(
-                self::term('Deployment model', 'deploymentModel') => $deploy !== '' ? esc_html(Fides_Connector_Design::value_label($deploy)) : '',
+                self::term('Deployment model', 'deploymentModel') => esc_html(Fides_Connector_Design::deployment_label($deploy)),
                 self::term('Managed service', 'managedService')   => self::boolean($item['managedService'] ?? null),
                 self::term('Open source', 'openSource') => self::boolean($item['openSource'] ?? null),
                 self::term('License', 'license') => esc_html(Fides_Connector_Design::license_label($item)),
