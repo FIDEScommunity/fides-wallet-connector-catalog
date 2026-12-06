@@ -95,7 +95,9 @@ final class Fides_Connector_Detail_Page {
         'back_url'   => $listing_url,
         'back_label' => 'Back',
         'back_attrs' => array('data-fides-ds-back' => 'connector', 'data-fides-ds-back-id' => $id),
-        'crumbs'     => array(array('Ecosystem Explorer', $explorer), array('Wallet Connectors', $listing_url)),
+        'crumbs'     => array(array('Ecosystem Explorer', $explorer), array('Wallet Connectors', $listing_url), array($name, '')),
+        'page_header' => true,
+        'return_label' => 'Back to results',
     ));
     ?>
 
@@ -292,14 +294,30 @@ final class Fides_Connector_Detail_Page {
         return '<dl class="fides-cx-summary">' . $html . '</dl>';
     }
 
+    /** Full option lists per integration field (Paper), keyed by the schema values. */
+    private const INTEGRATION_OPTIONS = array(
+        'backendIntegrations'  => array('oidc_oauth2' => 'OIDC / OAuth 2.0', 'rest_api' => 'REST API', 'saml2' => 'SAML 2.0', 'server_sdk' => 'Server SDK', 'webhooks' => 'Webhooks', 'other' => 'Other'),
+        'frontendIntegrations' => array('hosted_ui_redirect' => 'Hosted UI (redirect)', 'headless_api' => 'Headless API', 'frontend_sdk' => 'Frontend SDK', 'web_component' => 'Web component', 'other' => 'Other'),
+        'eidasRoles'           => array('rp_intermediary' => 'RP intermediary', 'eaa_provider' => 'EAA provider', 'qeaa_provider' => 'QEAA provider'),
+    );
+
+    /**
+     * Read-only option list: a ticked box where the record states the option, an empty neutral box otherwise (never a
+     * cross: not stated is not "not supported").
+     */
+    private static function option_list(string $field, array $item): string {
+        $stated = array_map('strval', Fides_Connector_Design::strings($item, $field));
+        $html   = '<ul class="fides-cx-checks fides-cx-checks--full">';
+        foreach (self::INTEGRATION_OPTIONS[ $field ] as $value => $label) {
+            $on    = in_array($value, $stated, true);
+            $html .= '<li class="' . ($on ? 'is-provided' : 'is-empty') . '"><span class="fides-cx-checks__box" aria-hidden="true">' . ($on ? '✓' : '') . '</span>'
+                . '<span>' . esc_html($label) . '</span><span class="fides-ds-visually-hidden">' . ($on ? ' (provided)' : ' (not provided)') . '</span></li>';
+        }
+        return $html . '</ul>';
+    }
+
     private static function integration_block(string $title, string $field, array $item): string {
-        $values = Fides_Connector_Design::labels($item, $field);
-        $body   = $values
-            ? '<ul class="fides-cx-checks">' . implode('', array_map(static function ($label) {
-                return '<li><span class="fides-cx-checks__box" aria-hidden="true">✓</span>' . esc_html($label) . '</li>';
-            }, $values)) . '</ul>'
-            : '<p class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</p>';
-        return '<div class="fides-cx-integration"><h3 class="fides-cx-integration__title">' . self::term($title, $field) . '</h3>' . $body . '</div>';
+        return '<div class="fides-cx-integration"><h3 class="fides-cx-integration__title">' . self::term($title, $field) . '</h3>' . self::option_list($field, $item) . '</div>';
     }
 
     /** Specification groups; every row is shown, with "Not provided" for a value the record does not give. */
@@ -339,9 +357,7 @@ final class Fides_Connector_Detail_Page {
                 'Country'          => esc_html($country),
                 'Wallet product'   => $wallet,
             )),
-            array('eIDAS roles', 'eidasRoles', array(
-                'Roles' => $list(Fides_Connector_Design::labels($item, 'eidasRoles')),
-            )),
+            array('eIDAS roles', 'eidasRoles', null),
             array('Pricing', '', array(
                 'Pricing' => $pricing !== '' ? esc_html($pricing) : '',
             )),
@@ -350,7 +366,12 @@ final class Fides_Connector_Detail_Page {
         $html = '';
         foreach ($groups as $group) {
             list($title, $key, $rows) = $group;
-            $html .= '<section class="fides-cx-spec"><h3 class="fides-cx-spec__title">' . ($key !== '' ? self::term($title, $key) : esc_html($title)) . '</h3><dl class="fides-cx-spec__rows">';
+            $heading = '<h3 class="fides-cx-spec__title">' . ($key !== '' ? self::term($title, $key) : esc_html($title)) . '</h3>';
+            if ($rows === null) {
+                $html .= '<section class="fides-cx-spec">' . $heading . self::option_list($key, $item) . '</section>';
+                continue;
+            }
+            $html .= '<section class="fides-cx-spec">' . $heading . '<dl class="fides-cx-spec__rows">';
             foreach ($rows as $label => $value) {
                 $value = $value !== '' ? $value : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>';
                 // Labels built by term() are already HTML; plain labels are escaped here.
@@ -362,13 +383,13 @@ final class Fides_Connector_Detail_Page {
         return $html;
     }
 
-    /** ✓ for true, ✕ for an explicit false, '' (shown as "Not provided") otherwise. */
+    /** ✓ Yes for true, the text "No" for an explicit false, '' (shown as "Not provided") otherwise. */
     private static function boolean($value): string {
         if ($value === true) {
             return self::yes('Yes');
         }
         if ($value === false) {
-            return '<span class="fides-cx-mark fides-cx-mark--no"><span aria-hidden="true">✕</span> <span>No</span></span>';
+            return '<span class="fides-cx-mark fides-cx-mark--no">No</span>';
         }
         return '';
     }
@@ -377,10 +398,18 @@ final class Fides_Connector_Detail_Page {
         return '<span class="fides-cx-mark fides-cx-mark--yes"><span aria-hidden="true">✓</span> <span>' . esc_html($label) . '</span></span>';
     }
 
-    /** Heading text with a definition button when the vocabulary has the term. */
+    /**
+     * Plain heading text plus a separate small (i) button that opens the shared glossary definition. No button when
+     * the vocabulary has no description for the term.
+     */
     private static function term(string $label, string $key): string {
         $entry = Fides_Connector_Design::vocabulary($key);
-        return $entry ? Fides_DS_Glossary::term($label, $key, $entry) : esc_html($label);
+        if (! $entry || strpos(Fides_DS_Glossary::term($label, $key, $entry), '<button') !== 0) {
+            return esc_html($label);
+        }
+        return '<span class="fides-cx-termhead"><span>' . esc_html($label) . '</span>'
+            . '<button type="button" class="fides-cx-info" data-fides-ds-term="' . esc_attr(Fides_DS_Glossary::template_id($key)) . '" aria-haspopup="dialog" aria-label="' . esc_attr('Definition of ' . strtolower($label)) . '">'
+            . '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></span>';
     }
 
     /** @return list<array{id:string, name:string, provider:string, logo:string}> */
@@ -408,11 +437,11 @@ final class Fides_Connector_Detail_Page {
         $logo = $wallet['logo'] !== ''
             ? '<img src="' . esc_url($wallet['logo']) . '" alt="" loading="lazy" decoding="async" data-cx-logo><span class="fides-cx-logo-fallback" aria-hidden="true" hidden>' . esc_html(mb_substr($wallet['name'], 0, 1)) . '</span>'
             : '<span class="fides-cx-logo-fallback" aria-hidden="true">' . esc_html(mb_strtoupper(mb_substr($wallet['name'], 0, 1))) . '</span>';
-        return '<a class="fides-cx-wallet" href="' . esc_url(Fides_Connector_Design::wallet_url($wallet['id'])) . '">'
+        return '<a class="fides-cx-wallet fides-relation-card" href="' . esc_url(Fides_Connector_Design::wallet_url($wallet['id'])) . '">'
             . '<span class="fides-cx-wallet__logo">' . $logo . '</span>'
-            . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name">' . esc_html($wallet['name']) . '</span>'
+            . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name fides-relation-card__title">' . esc_html($wallet['name']) . '</span>'
             . ($wallet['provider'] !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($wallet['provider']) . '</span>' : '')
-            . '</span><span class="fides-cx-wallet__arrow" aria-hidden="true">→</span></a>';
+            . '</span><span class="fides-cx-wallet__arrow fides-relation-card__arrow" aria-hidden="true">→</span></a>';
     }
 
     /** @return list<string> */

@@ -55,12 +55,6 @@
 .fides-cx-btn--primary:hover { border-color: var(--cx-blue-dark); background: var(--cx-blue-dark); }
 
 /* Breadcrumb */
-.fides-cx-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 0.8125rem; font-weight: 500; line-height: 1.125rem; }
-.fides-cx-crumbs li + li::before { content: "›"; margin-right: 6px; color: var(--cx-text); }
-.fides-cx-crumbs a { display: inline-flex; align-items: center; min-height: 24px; color: var(--cx-text); text-decoration: none; }
-.fides-cx-crumbs a:hover { text-decoration: underline; }
-.fides-cx-crumbs [aria-current] { color: var(--cx-ink); }
-@media (max-width: 1023.98px) { .fides-cx-crumbs ol { margin-top: 16px; font-size: 0.9375rem; } }
 
 /* Intro */
 .fides-cx-intro { margin: 20px 0; padding: 24px 26px; border-left: 5px solid var(--cx-field); border-radius: 8px; background: var(--cx-intro); }
@@ -121,7 +115,7 @@
 .fides-cx-group__title svg { margin-left: auto; flex: 0 0 auto; transition: transform .15s; }
 .fides-cx-group[open] > .fides-cx-group__title svg { transform: rotate(180deg); }
 .fides-cx-group__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cx-blue); }
-.fides-cx-group__options { margin: -4px 0 10px; padding: 0; border: 0; min-width: 0; }
+.fides-cx .fides-cx-group__options { margin: -4px 0 0; padding: 0 0 14px; border: 0; min-width: 0; }
 .fides-cx-group__options--scroll { max-height: 260px; overflow: auto; }
 .fides-cx-option { display: flex; align-items: center; gap: 8px; min-height: 26px; padding: 1px 0; color: var(--cx-ink); font-size: 0.8125rem; font-weight: 500; line-height: 1.125rem; cursor: pointer; }
 .fides-cx-option input { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; border-radius: 3px; accent-color: var(--cx-blue); }
@@ -266,12 +260,9 @@
 /* ---------- Record page ---------- */
 .fides-cx .fides-ds-detail-top { flex-wrap: wrap; justify-content: flex-start; gap: 6px 22px; margin: 22px 0 0; color: var(--cx-text); }
 .fides-cx .fides-ds-detail-top__back { flex: 0 0 auto; }
-.fides-cx .fides-ds-detail-top__back .fides-ds-action-link, .fides-cx .fides-ds-detail-top__crumbs a { color: var(--cx-text); font-size: 0.875rem; line-height: 1.125rem; }
-.fides-cx .fides-ds-detail-top__crumbs:where(:not(.fides-ph__crumbs)) li + li::before { content: "›"; }
-.fides-cx .fides-ds-detail-top__crumbs [aria-current] { color: var(--cx-ink); }
+.fides-cx .fides-ds-detail-top__back .fides-ds-action-link { color: var(--cx-text); font-size: 0.875rem; line-height: 1.125rem; }
 @media (max-width: 1023.98px) {
   .fides-cx .fides-ds-detail-top { margin-top: 16px; }
-  .fides-cx .fides-ds-detail-top__crumbs { display: none; }
   .fides-cx .fides-ds-detail-top__back .fides-ds-action-link { min-height: 44px; color: var(--cx-blue); font-size: 1rem; font-weight: 650; line-height: 1.375rem; }
 }
 
@@ -365,10 +356,17 @@
 .fides-cx-integrations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; padding: 16px; border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-soft); }
 @media (max-width: 479.98px) { .fides-cx-integrations { grid-template-columns: minmax(0, 1fr); } }
 .fides-cx-integration { min-width: 0; }
+.fides-cx-termhead { display: inline-flex; align-items: center; gap: 2px; }
+/* Small icon, larger hit area (32px) through padding; the negative margin keeps the heading line height. */
+.fides-cx .fides-cx-info { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -8px -6px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--cx-text); cursor: pointer; }
+.fides-cx .fides-cx-info:hover { color: var(--cx-blue); }
+.fides-cx .fides-cx-info:focus-visible { outline: 2px solid var(--cx-blue); outline-offset: -4px; }
 .fides-cx-integration__title { margin: 0 0 4px; color: var(--cx-ink); font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; }
 .fides-cx-integration p { margin: 0; font-size: 0.8125rem; line-height: 1.25rem; }
 .fides-cx-checks { margin: 0; padding: 0; list-style: none; }
 .fides-cx-checks li { display: flex; align-items: center; gap: 7px; min-height: 20px; color: var(--cx-ink); font-size: 0.8125rem; line-height: 1.25rem; overflow-wrap: anywhere; }
+.fides-cx-checks li.is-empty { color: var(--cx-text); }
+.fides-cx-checks li.is-empty .fides-cx-checks__box { border-color: var(--cx-field); background: #fff; }
 .fides-cx-checks__box { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 14px; height: 14px; border: 1px solid var(--cx-ok-line); border-radius: 3px; background: var(--cx-ok-bg); color: var(--cx-ok); font-size: 0.625rem; font-weight: 700; line-height: 1; }
 @media (min-width: 1024px) {
   .fides-cx-about { display: grid; grid-template-columns: minmax(0, 590fr) minmax(0, 584fr); gap: 26px; align-items: stretch; }
@@ -384,23 +382,38 @@
 @media (min-width: 600px) { .fides-cx-wallets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .fides-cx-wallets { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .fides-cx-wallet { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px; border: 1px solid var(--cx-line); border-radius: 8px; background: #fff; color: var(--cx-ink) !important; text-decoration: none; }
-.fides-cx-wallet:hover { border-color: var(--cx-blue); }
 .fides-cx-wallet__logo { width: 36px; height: 36px; border-radius: 6px; }
 .fides-cx-wallet__logo .fides-cx-logo-fallback { font-size: 0.9375rem; }
 .fides-cx-wallet__text { display: flex; flex-direction: column; min-width: 0; }
 .fides-cx-wallet__name { font-size: 0.875rem; font-weight: 650; line-height: 1.125rem; overflow-wrap: anywhere; }
 .fides-cx-wallet__provider { color: var(--cx-text); font-size: 0.8125rem; line-height: 1.125rem; }
-.fides-cx-wallet__arrow { margin-left: auto; color: var(--cx-link); }
+.fides-cx-wallet__arrow { margin-left: auto; }
+
+/*
+ * Relation card: one link per related record, same hover as the Learn rows (soft fill, underlined title, arrow box
+ * turns dark blue). Reusable for other relations; used by the connector pilot only for now.
+ */
+.fides-relation-card { position: relative; transition: background-color .12s; }
+.fides-relation-card__arrow { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 36px; height: 36px; background: var(--fides-ds-soft, #EEF4FB); color: var(--fides-ds-link, #0B4F9C); font-size: 1.125rem; line-height: 1; }
+@media (hover: hover) {
+  .fides-relation-card:hover { background: var(--fides-ds-soft, #EEF4FB) !important; }
+  .fides-relation-card:hover .fides-relation-card__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .fides-relation-card:hover .fides-relation-card__arrow { background: var(--fides-ds-link, #0B4F9C); color: #fff; }
+}
+.fides-relation-card:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--fides-ds-link, #0B4F9C); background: var(--fides-ds-soft, #EEF4FB) !important; }
+.fides-relation-card:focus-visible .fides-relation-card__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.fides-relation-card:focus-visible .fides-relation-card__arrow { background: var(--fides-ds-link, #0B4F9C); color: #fff; }
+.fides-relation-card:active .fides-relation-card__arrow { background: var(--fides-ds-link, #0B4F9C); color: #fff; }
 
 .fides-cx-specs { display: grid; gap: 14px; }
 @media (min-width: 1024px) { .fides-cx-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 .fides-cx-specs > * { min-width: 0; }
-.fides-cx-spec { overflow-wrap: anywhere; padding: 15px; border: 1px solid #DBE5F0; border-radius: 8px; background: var(--cx-soft); }
-.fides-cx-spec__title { margin: 0 0 7px; color: var(--cx-ink); font-size: 1rem; line-height: 1.25rem; font-weight: 750; }
+.fides-cx-spec { overflow-wrap: anywhere; padding: 12px 14px; border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-soft); }
+.fides-cx .fides-cx-spec__title { margin: 0 0 6px; color: var(--cx-ink); font-size: 0.875rem; line-height: 1.25rem; font-weight: 650; }
 .fides-cx-spec__rows { margin: 0; }
-.fides-cx-spec__row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #DBE5F0; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cx-spec__row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--cx-line); font-size: 0.8125rem; line-height: 1.25rem; }
 .fides-cx-spec__row dt { color: var(--cx-text); }
-.fides-cx-spec__row dd { margin: 0; color: var(--cx-ink); font-weight: 650; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.fides-cx-spec__row dd { margin: 0; color: var(--cx-ink); font-weight: 600; text-align: right; overflow-wrap: anywhere; min-width: 0; }
 .fides-cx-spec__row dd .fides-cx-muted { font-weight: 500; }
 @media (max-width: 389.98px) { .fides-cx-spec__row { flex-direction: column; gap: 2px; } .fides-cx-spec__row dd { text-align: left; } }
 .fides-cx-mark { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; }
@@ -415,3 +428,6 @@
 /* Immediate feedback while new results load (no layout change, so nothing jumps). */
 .fides-cx[aria-busy="true"] [data-cx-swap="list"], .fides-cx[aria-busy="true"] [data-cx-swap="kpis"] { opacity: .55; transition: opacity .12s ease-out .06s; }
 @media (prefers-reduced-motion: reduce) { .fides-cx[aria-busy="true"] [data-cx-swap="list"], .fides-cx[aria-busy="true"] [data-cx-swap="kpis"] { transition: none; } }
+
+.fides-cx-spec > .fides-cx-checks { padding-top: 6px; border-top: 1px solid var(--cx-line); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+@media (max-width: 1023.98px) { .fides-cx .fides-cx-group__options { padding-bottom: 16px; } }

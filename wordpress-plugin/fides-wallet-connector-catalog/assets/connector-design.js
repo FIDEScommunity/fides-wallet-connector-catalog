@@ -6,7 +6,7 @@
  *    at once without a page load (fetch + region swap + history), keeping scroll position and focus; the result count
  *    is announced in a live region. Without fetch it falls back to a normal GET.
  *  - Below 1024px: the sidebar is a modal filter panel with draft choices. "Show N results" applies them, Close and
- *    Escape restore the choices from before opening, "Clear all" goes back to the default EUDI filter. N and the
+ *    Escape restore the choices from before opening, "Clear all" clears every draft choice (the default EUDI filter too). N and the
  *    option counts are computed from the embedded index with the same rules as the server; only "Show N results"
  *    loads the new results.
  *  - The "Sort by" sheet (phone) and the logo fallback.
@@ -292,7 +292,7 @@
 
     function resetFilters(clearSearch) {
       checkboxes().forEach(function (box) {
-        box.checked = box.getAttribute("data-cx-filter") === "eudi" && box.value === "eudi";
+        box.checked = false;
       });
       var ids = form.querySelector("[data-cx-ids]");
       if (ids) ids.remove();
@@ -363,7 +363,7 @@
         });
       } else if (el.hasAttribute("data-cx-clear") || el.hasAttribute("data-cx-reset")) {
         resetFilters(el.hasAttribute("data-cx-reset"));
-        update({ focus: function () { return form.querySelector("input[data-cx-filter]:checked") || form.querySelector("input[data-cx-filter]"); } });
+        update({ page: "1", focus: function () { return form.querySelector("input[data-cx-filter]"); } });
       } else if (el.hasAttribute("data-cx-sort-option")) {
         form.querySelector("[data-cx-sort]").value = el.getAttribute("data-cx-sort-option");
         closeSheet();
@@ -411,7 +411,7 @@
       if (clearDraft) {
         clearDraft.addEventListener("click", function () {
           checkboxes().forEach(function (box) {
-            box.checked = box.getAttribute("data-cx-filter") === "eudi" && box.value === "eudi";
+            box.checked = false;
           });
           updateDraft();
         });

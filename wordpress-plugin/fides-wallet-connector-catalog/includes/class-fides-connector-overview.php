@@ -53,6 +53,8 @@ final class Fides_Connector_Overview {
         $metrics     = Fides_Connector_Design::metrics($filtered);
         $clear_state = Fides_Connector_Design::default_state();
         $clear_state['q']    = $state['q'];
+        // Clear removes every filter, the default EUDI choice too; eudi=none keeps that after a reload.
+        $clear_state['filters']['eudi'] = array();
         $clear_state['sort'] = $state['sort'];
         $clear_state['view'] = $state['view'];
         $clear_url   = Fides_Connector_Design::url_for($base, $clear_state);
@@ -65,13 +67,13 @@ final class Fides_Connector_Overview {
         ?>
 <div class="fides-ds fides-cx fides-cx-overview" data-cx-overview>
   <div class="fides-ds-page fides-cx__page">
-    <nav class="fides-cx-crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li class="fides-cx-crumbs__home"><a href="<?php echo esc_url($home); ?>"><?php echo self::ICON_HOME; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Home</span></a></li>
-        <li><a href="<?php echo esc_url($explorer); ?>">Ecosystem Explorer</a></li>
-        <li><span aria-current="page"><?php echo esc_html($title); ?></span></li>
-      </ol>
-    </nav>
+    <?php
+    // Same breadcrumb as Learn (shared page-header styleguide).
+    echo class_exists('Fides_DS_Page_Header') ? Fides_DS_Page_Header::crumbs(array( // phpcs:ignore WordPress.Security.EscapeOutput
+        array('label' => 'Ecosystem Explorer', 'url' => $explorer),
+        array('label' => $title, 'url' => ''),
+    ), 'fides-cx-crumbs') : '';
+    ?>
 
     <header class="fides-cx-intro">
       <h1 class="fides-cx-title"><?php echo esc_html($title); ?></h1>
@@ -214,6 +216,7 @@ final class Fides_Connector_Overview {
               <?php
               $reset      = Fides_Connector_Design::default_state();
               $reset['sort'] = $state['sort'];
+              $reset['filters']['eudi'] = array();
               $reset['view'] = $state['view'];
               ?>
               <p><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url(Fides_Connector_Design::url_for($base, $reset)); ?>" data-cx-reset>Clear search and filters</a></p>
