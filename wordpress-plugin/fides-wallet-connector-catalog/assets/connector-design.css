@@ -50,7 +50,7 @@
    at the compact catalog size. */
 .fides-cx .fides-cx-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 8px 16px;
+  max-width: 100%; min-height: 44px; padding: 8px 16px; overflow-wrap: anywhere;
   border: 1px solid var(--fides-ds-ink, #0e0e0e); border-radius: 0; background: var(--fides-ds-ground, #fff);
   color: var(--fides-ds-ink, #0e0e0e) !important; font-size: 0.875rem; font-weight: 500; line-height: 1.25rem; font-family: inherit; text-decoration: none; cursor: pointer; box-shadow: none;
 }
@@ -154,7 +154,7 @@
 .fides-cx-view { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--cx-field); border-radius: 5px; background: #fff; color: var(--cx-link); cursor: pointer; }
 .fides-cx-view[aria-pressed="true"] { border-color: var(--cx-blue-dark); background: var(--cx-blue-dark); color: #fff; }
 
-.fides-cx-mobilebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fides-cx-mobilebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .fides-cx-mobilebar button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--cx-ink); font-size: 0.875rem; font-weight: 650; line-height: 1.25rem; font-family: inherit; cursor: pointer; }
 .fides-cx-mobilebar__sort { color: var(--cx-text) !important; font-weight: 600 !important; }
 
@@ -286,7 +286,7 @@
 .fides-cx-icon-link:hover { background: #fff; color: var(--cx-link) !important; }
 
 .fides-cx-tier { position: relative; }
-.fides-cx-tier summary { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; color: var(--cx-text); font-size: 0.75rem; font-weight: 650; cursor: pointer; list-style: none; }
+.fides-cx-tier summary { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; overflow-wrap: anywhere; min-height: 40px; color: var(--cx-text); font-size: 0.75rem; font-weight: 650; cursor: pointer; list-style: none; }
 .fides-cx-tier summary::-webkit-details-marker { display: none; }
 .fides-cx-tier--official summary { color: var(--cx-blue-dark); }
 .fides-cx-tier__info { font-size: 0.8125rem; font-weight: 500; }

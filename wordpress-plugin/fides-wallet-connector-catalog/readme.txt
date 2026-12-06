@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.4.0-pilot.1
 License: Apache-2.0
 
 Searchable wallet connector catalog with shared modal, SSR, SEO, sitemap, query deeplinks, and pretty detail URLs.
@@ -20,6 +20,7 @@ Supported deeplinks:
 == Changelog ==
 
 = Unreleased (design pilot) =
+* 1.4.0-pilot.1 (staging review build): Add, Update and "Sign in to suggest an update" only show when this site has a published page with the matching form shortcode (`[fides_wallet_connector_submit_form]`, `[fides_wallet_connector_update_form]`); a URL on another host is kept as configured (filter `fides_connector_form_url`). Record pages print `og:locale` (en_US / nl_NL from the page language) when Yoast does not own the Open Graph tags. Buttons, the listing-type label and the phone sort bar wrap at a 200% browser text size. Needs fides-community-tools-tiles 1.13.77.
 * Final check: Clear moves focus to the results heading when the focused control disappears; glossary term headings wrap at 200% text; text in the brand blue uses #075DCC (AA), #0871F4 stays for borders and fills; provider country sits in its own element so NL shows translated country names.
 * Product information links the provider to the organization profile (same mapping as the header); "Last updated" sort removed (old ?sort=lastUpdated links fall back to Explore and drop the stale parameter); detail breadcrumb row lays out like the overview, the Back hit area overflows a 24px layout box instead of shifting the row.
 * Provider name links to the organization profile when orgId exists in the organization catalog; list view per Paper (header row, logo | name | provider | capabilities); no migration date on cards; only Wallet Connectors and Countries KPIs; detail breadcrumb text level with the overview.

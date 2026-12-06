@@ -38,8 +38,8 @@ final class Fides_Connector_Overview {
         $base  = self::base_url();
         $title = trim((string) ($atts['title'] ?? '')) ?: 'Wallet Connectors';
         $intro = trim((string) ($atts['intro'] ?? ''));
-        $add   = self::local((string) ($atts['add_url'] ?? ''));
-        $upd   = self::local((string) ($atts['update_url'] ?? ''));
+        $add   = Fides_Connector_Design::form_url(self::local((string) ($atts['add_url'] ?? '')), 'fides_wallet_connector_submit_form');
+        $upd   = Fides_Connector_Design::form_url(self::local((string) ($atts['update_url'] ?? '')), 'fides_wallet_connector_update_form');
         $learn = Fides_Connector_Design::learn_url();
 
         $filtered    = Fides_Connector_Design::sort_items(Fides_Connector_Design::filter_items($items, $state), $state);

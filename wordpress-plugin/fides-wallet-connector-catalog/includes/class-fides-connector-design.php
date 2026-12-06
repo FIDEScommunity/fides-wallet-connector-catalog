@@ -140,6 +140,18 @@ final class Fides_Connector_Design {
         add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
         add_filter('pre_get_document_title', array(__CLASS__, 'filter_document_title'), 30);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
+        add_action('wp_head', array(__CLASS__, 'render_og_locale'), 100);
+    }
+
+    /** og:locale of the page language on a record page; Yoast prints its own when it owns the Open Graph tags. */
+    public static function render_og_locale(): void {
+        if (defined('WPSEO_VERSION') || self::routed_record() === null) {
+            return;
+        }
+        $locale = (string) get_locale();
+        if (preg_match('/^[a-z]{2,3}_[A-Z]{2}$/', $locale)) {
+            echo '<meta property="og:locale" content="' . esc_attr($locale) . "\" />\n";
+        }
     }
 
     /** True on the page that hosts [fides_connector_detail] when it is reached through /connector/{id}/. */
@@ -566,14 +578,50 @@ final class Fides_Connector_Design {
     }
 
     public static function update_url(array $item): string {
-        if (! is_user_logged_in() || ! function_exists('fides_wallet_connector_catalog_update_form_url')) {
+        if (! is_user_logged_in()) {
             return '';
         }
-        return add_query_arg('connector', rawurlencode((string) $item['id']), fides_wallet_connector_catalog_update_form_url());
+        $form = self::update_form_url();
+        return $form !== '' ? add_query_arg('connector', rawurlencode((string) $item['id']), $form) : '';
+    }
+
+    /** Update form page, '' when this site has no published page with [fides_wallet_connector_update_form]. */
+    public static function update_form_url(): string {
+        if (! function_exists('fides_wallet_connector_catalog_update_form_url')) {
+            return '';
+        }
+        return self::form_url(fides_wallet_connector_catalog_update_form_url(), 'fides_wallet_connector_update_form');
     }
 
     public static function submit_url(): string {
-        return home_url('/wallet-connectors-submit/');
+        return self::form_url(home_url('/wallet-connectors-submit/'), 'fides_wallet_connector_submit_form');
+    }
+
+    /**
+     * A form link only when it leads to a form: a URL on this site must be a published page that contains $shortcode
+     * (otherwise the button would open a 404 or an unrelated page). URLs on another host are kept as configured.
+     */
+    public static function form_url(string $url, string $shortcode): string {
+        $url = trim($url);
+        if ($url === '') {
+            return '';
+        }
+        $host = (string) wp_parse_url($url, PHP_URL_HOST);
+        $home = (string) wp_parse_url((string) get_option('home'), PHP_URL_HOST);
+        if ($host !== '' && $home !== '' && strcasecmp($host, $home) !== 0) {
+            return (string) apply_filters('fides_connector_form_url', $url, $shortcode);
+        }
+        $path      = trim((string) wp_parse_url($url, PHP_URL_PATH), '/');
+        $home_path = trim((string) wp_parse_url((string) get_option('home'), PHP_URL_PATH), '/');
+        if ($home_path !== '' && strpos($path . '/', $home_path . '/') === 0) {
+            $path = trim(substr($path, strlen($home_path)), '/');
+        }
+        $page = $path !== '' ? get_page_by_path($path) : null;
+        if (! $page instanceof WP_Post && preg_match('#^[a-z]{2}(?:_[A-Z]{2})?/(.+)$#', $path, $m)) {
+            $page = get_page_by_path($m[1]);
+        }
+        $ok = $page instanceof WP_Post && $page->post_status === 'publish' && has_shortcode((string) $page->post_content, $shortcode);
+        return (string) apply_filters('fides_connector_form_url', $ok ? $url : '', $shortcode);
     }
 
     /** Learn article "How do wallet connectors work?" for the current environment. */

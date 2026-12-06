@@ -199,7 +199,7 @@ final class Fides_Connector_Detail_Page {
         <p class="fides-cx-closing__actions">
           <?php if ($update_url !== '') : ?>
             <a class="fides-ds-button fides-ds-button--secondary" href="<?php echo esc_url($update_url); ?>"><span>Suggest an update</span> <span aria-hidden="true">→</span></a>
-          <?php else : ?>
+          <?php elseif (! is_user_logged_in() && Fides_Connector_Design::update_form_url() !== '') : ?>
             <a class="fides-ds-action-link" href="<?php echo esc_url(wp_login_url($page_url)); ?>"><span>Sign in to suggest an update</span> <span aria-hidden="true">→</span></a>
           <?php endif; ?>
           <?php echo self::external_link('https://github.com/FIDEScommunity/fides-wallet-connector-catalog', 'Catalog data on GitHub', 'fides-ds-action-link'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
