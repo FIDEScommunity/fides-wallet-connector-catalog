@@ -278,7 +278,7 @@
           syncControls(doc);
           root.removeAttribute("aria-busy");
           pending = null;
-          if ((!active || active === document.body || !root.contains(active)) && opts.focus) {
+          if ((!active || active === document.body || !root.contains(active) || !visible(active)) && opts.focus) {
             var target = typeof opts.focus === "function" ? opts.focus() : opts.focus;
             if (target && visible(target)) target.focus({ preventScroll: true });
             else root.querySelector("[data-cx-count]").focus({ preventScroll: true });

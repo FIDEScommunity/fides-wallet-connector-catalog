@@ -20,6 +20,7 @@ Supported deeplinks:
 == Changelog ==
 
 = Unreleased (design pilot) =
+* Final check: Clear moves focus to the results heading when the focused control disappears; glossary term headings wrap at 200% text; text in the brand blue uses #075DCC (AA), #0871F4 stays for borders and fills; provider country sits in its own element so NL shows translated country names.
 * Product information links the provider to the organization profile (same mapping as the header); "Last updated" sort removed (old ?sort=lastUpdated links fall back to Explore and drop the stale parameter); detail breadcrumb row lays out like the overview, the Back hit area overflows a 24px layout box instead of shifting the row.
 * Provider name links to the organization profile when orgId exists in the organization catalog; list view per Paper (header row, logo | name | provider | capabilities); no migration date on cards; only Wallet Connectors and Countries KPIs; detail breadcrumb text level with the overview.
 * Detail: hybrid deployment reads "Hosted (SaaS) · On-premises" (main filter labels); wallet card link never underlines, only the name; glossary terms stay dashed on hover; compact listing block without the updated date (updatedAt follows bulk migrations).

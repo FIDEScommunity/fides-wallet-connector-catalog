@@ -303,7 +303,7 @@ final class Fides_Connector_Overview {
             . '<div class="fides-cx-card__logo">' . self::logo_html($item, $eager) . '</div>'
             . '<div class="fides-cx-card__body">'
             . '<h3 class="fides-cx-card__title"><a class="fides-cx-card__link" href="' . esc_url(Fides_Connector_Design::detail_url($id)) . '">' . esc_html($name) . '</a></h3>'
-            . ($provider !== '' || $country !== '' ? '<p class="fides-cx-card__provider">' . esc_html(implode(' · ', array_filter(array($provider, $country)))) . '</p>' : '')
+            . ($provider !== '' || $country !== '' ? '<p class="fides-cx-card__provider">' . Fides_Connector_Design::provider_line_html($provider, $country) . '</p>' : '')
             . ($caps ? '<p class="fides-cx-card__meta">' . esc_html(implode(' · ', $caps)) . '</p>' : '')
             . '</div>'
             . '<p class="fides-cx-card__likes"' . ($likes > 0 ? '' : ' hidden') . '><span aria-hidden="true">★</span> <span data-no-translation>' . esc_html((string) $likes) . '</span><span class="fides-ds-visually-hidden"> likes</span></p>'

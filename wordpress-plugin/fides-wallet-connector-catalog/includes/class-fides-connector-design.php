@@ -477,6 +477,23 @@ final class Fides_Connector_Design {
         return strtoupper(trim((string) ($item['organization']['country'] ?? '')));
     }
 
+    /**
+     * "Provider · Country" with each part in its own element, so the translation layer translates the country name
+     * as a standalone string while the provider name is never translated.
+     */
+    public static function provider_line_html(string $provider, string $country, string $org_url = '', string $link_class = ''): string {
+        $parts = array();
+        if ($provider !== '') {
+            $parts[] = $org_url !== ''
+                ? '<a' . ($link_class !== '' ? ' class="' . esc_attr($link_class) . '"' : '') . ' href="' . esc_url($org_url) . '" data-no-translation>' . esc_html($provider) . '</a>'
+                : '<span data-no-translation>' . esc_html($provider) . '</span>';
+        }
+        if ($country !== '') {
+            $parts[] = '<span>' . esc_html($country) . '</span>';
+        }
+        return implode(' · ', $parts);
+    }
+
     public static function country_label(string $code): string {
         return self::COUNTRY_NAMES[ $code ] ?? $code;
     }
