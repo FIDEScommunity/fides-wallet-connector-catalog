@@ -110,7 +110,7 @@ final class Fides_Connector_Detail_Page {
         <?php if ($status !== '' || Fides_Connector_Design::is_eudi($item)) : ?>
           <p class="fides-cx-hero__meta">
             <?php if ($status !== '') : ?><span class="fides-cx-tag fides-cx-tag--status"><?php echo esc_html(Fides_Connector_Design::value_label($status)); ?></span><?php endif; ?>
-            <?php if (Fides_Connector_Design::is_eudi($item)) : ?><span class="fides-cx-tag">EUDI Wallet Connector</span><?php endif; ?>
+            <?php if (Fides_Connector_Design::is_eudi($item)) : ?><span class="fides-cx-tag">EUDI Wallet Connector</span><?php echo self::info_button('EUDI Wallet Connector', 'EUDI Wallet Connector'); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php endif; ?>
           </p>
         <?php endif; ?>
       </div>
@@ -147,8 +147,9 @@ final class Fides_Connector_Detail_Page {
         <div class="fides-cx-about">
         <div class="fides-cx-about__text">
         <?php if ($paragraphs) : ?>
-          <div data-fides-ds-readmore="8" data-fides-ds-readmore-label="Read full overview">
-            <div class="fides-ds-readmore__body fides-ds-prose"><?php echo self::paragraphs_html($paragraphs); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+          <div class="fides-cx-desc" data-cx-desc>
+            <div class="fides-cx-desc__body fides-ds-prose" id="fides-cx-desc-body"><?php echo self::paragraphs_html($paragraphs); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+            <button type="button" class="fides-cx-desc__toggle" aria-controls="fides-cx-desc-body" aria-expanded="false" data-cx-desc-toggle hidden><span data-cx-desc-more>Show more</span><span data-cx-desc-less hidden>Show less</span><span class="fides-ds-visually-hidden"> of the description</span></button>
           </div>
         <?php else : ?>
           <p class="fides-cx-muted">No description provided yet.</p>
@@ -165,11 +166,12 @@ final class Fides_Connector_Detail_Page {
             <h3 class="fides-cx-h3"><?php echo esc_html($media_title); ?></h3>
             <?php echo Fides_DS_Gallery::render(Fides_DS_Gallery::items($images, $videos), $media_title); // phpcs:ignore WordPress.Security.EscapeOutput ?>
           <?php else : ?>
+            <h3 class="fides-cx-h3">Media</h3>
             <div class="fides-cx-media__empty">
               <?php echo self::ICON_IMAGE; // phpcs:ignore WordPress.Security.EscapeOutput ?>
-              <h3 class="fides-cx-media__empty-title">Media</h3>
               <p>No videos or images provided yet.</p>
             </div>
+            <div class="fides-cx-media__reserve" aria-hidden="true"></div>
           <?php endif; ?>
         </div>
         </div>
@@ -283,13 +285,14 @@ final class Fides_Connector_Detail_Page {
         $profiles = Fides_Connector_Design::strings($item, 'interoperabilityProfiles');
         $deploy   = trim((string) ($item['deploymentModel'] ?? ''));
         $rows     = array(
-            'Capabilities'     => implode(' · ', Fides_Connector_Design::labels($item, 'connectorFunctions')),
-            'Deployment'       => $deploy !== '' ? Fides_Connector_Design::value_label($deploy) : '',
-            'Interoperability' => implode(' · ', $profiles),
+            array('Capabilities', 'connectorFunctions', implode(' · ', Fides_Connector_Design::labels($item, 'connectorFunctions'))),
+            array('Deployment', 'deploymentModel', $deploy !== '' ? Fides_Connector_Design::value_label($deploy) : ''),
+            array('Interoperability', 'interopProfile', implode(' · ', $profiles)),
         );
         $html = '';
-        foreach ($rows as $label => $value) {
-            $html .= '<div><dt>' . esc_html($label) . '</dt><dd>' . ($value !== '' ? esc_html($value) : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>') . '</dd></div>';
+        foreach ($rows as $row) {
+            list($label, $key, $value) = $row;
+            $html .= '<div><dt>' . self::term($label, $key) . '</dt><dd>' . ($value !== '' ? esc_html($value) : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>') . '</dd></div>';
         }
         return '<dl class="fides-cx-summary">' . $html . '</dl>';
     }
@@ -322,9 +325,6 @@ final class Fides_Connector_Detail_Page {
 
     /** Specification groups; every row is shown, with "Not provided" for a value the record does not give. */
     private static function specs_html(array $item): string {
-        $list = static function (array $labels): string {
-            return $labels ? esc_html(implode(', ', $labels)) : '';
-        };
         $wallet_ref = is_array($item['walletReference'] ?? null) ? $item['walletReference'] : array();
         $wallet_id  = (string) ($wallet_ref['id'] ?? ($item['walletRef']['walletCatalogId'] ?? ''));
         $wallet     = '';
@@ -339,18 +339,18 @@ final class Fides_Connector_Detail_Page {
         $pricing  = trim((string) ($item['pricing'] ?? ''));
 
         $groups = array(
-            array('Formats and protocols', 'vcFormat', array(
-                'Credential formats'         => $list(Fides_Connector_Design::labels($item, 'vcFormat')),
-                'Issuance protocols'         => $list(Fides_Connector_Design::strings($item, 'issuanceProtocols')),
-                'Presentation protocols'     => $list(Fides_Connector_Design::strings($item, 'presentationProtocols')),
-                'Credential status methods'  => $list(Fides_Connector_Design::strings($item, 'credentialStatusMethods')),
-                'Interoperability profiles'  => $list(Fides_Connector_Design::strings($item, 'interoperabilityProfiles')),
+            array('Formats and protocols', '', array(
+                self::term('Credential formats', 'vcFormat')                => self::values_html($item, 'vcFormat'),
+                self::term('Issuance protocols', 'issuanceProtocol')        => self::values_html($item, 'issuanceProtocols'),
+                self::term('Presentation protocols', 'presentationProtocol') => self::values_html($item, 'presentationProtocols'),
+                self::term('Credential status methods', 'credentialStatus') => self::values_html($item, 'credentialStatusMethods'),
+                self::term('Interoperability profiles', 'interopProfile')   => self::values_html($item, 'interoperabilityProfiles'),
             )),
             array('Product information', '', array(
                 'Status'           => $status !== '' ? esc_html(Fides_Connector_Design::value_label($status)) : '',
                 self::term('Deployment model', 'deploymentModel') => $deploy !== '' ? esc_html(Fides_Connector_Design::value_label($deploy)) : '',
                 self::term('Managed service', 'managedService')   => self::boolean($item['managedService'] ?? null),
-                'Open source'      => self::boolean($item['openSource'] ?? null),
+                self::term('Open source', 'openSource') => self::boolean($item['openSource'] ?? null),
                 self::term('License', 'license') => esc_html(Fides_Connector_Design::license_label($item)),
                 'Repository'       => $repo !== '' ? self::external_link($repo, (string) preg_replace('~^https?://(www\.)?~i', '', $repo)) : '',
                 'Provider'         => esc_html(Fides_Connector_Design::provider($item)),
@@ -398,6 +398,25 @@ final class Fides_Connector_Detail_Page {
         return '<span class="fides-cx-mark fides-cx-mark--yes"><span aria-hidden="true">✓</span> <span>' . esc_html($label) . '</span></span>';
     }
 
+    /** Comma-separated values; a value with a vocabulary definition becomes a glossary button (as in the old modal). */
+    private static function values_html(array $item, string $field): string {
+        $out = array();
+        foreach (Fides_Connector_Design::strings($item, $field) as $raw) {
+            $label = Fides_Connector_Design::value_label($raw);
+            $entry = Fides_Connector_Design::vocabulary($raw) ?: Fides_Connector_Design::vocabulary($label);
+            $key   = Fides_Connector_Design::vocabulary($raw) ? $raw : $label;
+            $out[ $label ] = $entry ? Fides_DS_Glossary::term($label, $key, $entry) : esc_html($label);
+        }
+        return implode(', ', $out);
+    }
+
+    /** Only the (i) button, for a term that is shown as a tag or value. '' when the vocabulary has no definition. */
+    private static function info_button(string $label, string $key): string {
+        $html = self::term($label, $key);
+        $pos  = strpos($html, '<button');
+        return $pos === false ? '' : substr($html, $pos, strrpos($html, '</span>') - $pos);
+    }
+
     /**
      * Plain heading text plus a separate small (i) button that opens the shared glossary definition. No button when
      * the vocabulary has no description for the term.
@@ -408,7 +427,7 @@ final class Fides_Connector_Detail_Page {
             return esc_html($label);
         }
         return '<span class="fides-cx-termhead"><span>' . esc_html($label) . '</span>'
-            . '<button type="button" class="fides-cx-info" data-fides-ds-term="' . esc_attr(Fides_DS_Glossary::template_id($key)) . '" aria-haspopup="dialog" aria-label="' . esc_attr('Definition of ' . strtolower($label)) . '">'
+            . '<button type="button" class="fides-cx-info" data-fides-ds-term="' . esc_attr(Fides_DS_Glossary::template_id($key)) . '" aria-haspopup="dialog" aria-label="' . esc_attr(Fides_Connector_Design::translated('Definition of ' . (strlen($label) > 1 && ctype_upper($label[1]) ? $label : lcfirst($label)))) . '">'
             . '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></span>';
     }
 

@@ -331,7 +331,7 @@ final class Fides_Connector_Overview {
             $html    .= '<details class="fides-cx-group"' . ($open ? ' open' : '') . ' data-cx-group="' . esc_attr($group) . '">'
                 . '<summary class="fides-cx-group__title"><span>' . esc_html($def['label']) . '</span>'
                 . '<span class="fides-cx-group__dot"' . ($selected ? '' : ' hidden') . ' aria-hidden="true"></span>' . self::ICON_CHEVRON . '</summary>'
-                . '<fieldset class="fides-cx-group__options' . ($group === 'country' ? ' fides-cx-group__options--scroll' : '') . '"><legend class="fides-ds-visually-hidden">' . esc_html($def['label']) . '</legend>';
+                . '<fieldset class="fides-cx-group__options"><legend class="fides-ds-visually-hidden">' . esc_html($def['label']) . '</legend>';
             if ($group === 'eudi') {
                 // Unchecking the default must reach the server: "none" stands for an empty EUDI group.
                 $html .= '<input type="hidden" name="eudi[]" value="none">';

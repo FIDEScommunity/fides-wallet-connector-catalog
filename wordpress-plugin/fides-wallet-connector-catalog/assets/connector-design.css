@@ -88,7 +88,7 @@
 
 .fides-cx-filters { background: #fff; }
 @media (min-width: 1024px) {
-  .fides-cx-filters { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--cx-line); border-radius: 8px; }
+  .fides-cx-filters { border: 1px solid var(--cx-line); border-radius: 8px; }
   .fides-cx-filters__head { padding: 14px 15px; }
   .fides-cx-group { padding: 0 15px; }
 }
@@ -116,7 +116,6 @@
 .fides-cx-group[open] > .fides-cx-group__title svg { transform: rotate(180deg); }
 .fides-cx-group__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cx-blue); }
 .fides-cx .fides-cx-group__options { margin: -4px 0 0; padding: 0 0 14px; border: 0; min-width: 0; }
-.fides-cx-group__options--scroll { max-height: 260px; overflow: auto; }
 .fides-cx-option { display: flex; align-items: center; gap: 8px; min-height: 26px; padding: 1px 0; color: var(--cx-ink); font-size: 0.8125rem; font-weight: 500; line-height: 1.125rem; cursor: pointer; }
 .fides-cx-option input { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; border-radius: 3px; accent-color: var(--cx-blue); }
 .fides-cx-option input:focus-visible { outline: 3px solid var(--cx-blue); outline-offset: 2px; }
@@ -320,16 +319,19 @@
   .fides-cx-hero__tools .fides-cx-icon-link { width: 44px; height: 44px; }
 }
 
-.fides-cx-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 22px 0; border-bottom: 1px solid #DBE5F0; }
-.fides-cx-summary dt { color: var(--cx-label); font-size: 0.8125rem; line-height: 1rem; }
-.fides-cx-summary dd { margin: 5px 0 0; color: var(--cx-ink); font-size: 1rem; line-height: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
+/* Summary bar: label over value in each column, the same top line in every column, room above the divider. */
+.fides-cx .fides-cx-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px 22px; margin: 0 0 4px; padding: 26px 0; border-bottom: 1px solid #DBE5F0; }
+.fides-cx-summary > div { min-width: 0; }
+.fides-cx-summary dt { display: flex; align-items: center; min-height: 20px; color: var(--cx-label); font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.fides-cx-summary dd { margin: 4px 0 0; color: var(--cx-ink); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 650; overflow-wrap: anywhere; }
 .fides-cx-summary dd .fides-cx-muted { font-weight: 500; }
 @media (max-width: 1023.98px) {
-  .fides-cx-summary { gap: 8px; padding: 0 0 8px; border-bottom: 0; }
-  .fides-cx-summary dt { font-size: 0.875rem; line-height: 1.25rem; }
-  .fides-cx-summary dd { margin-top: 2px; font-size: 0.875rem; line-height: 1.25rem; font-weight: 650; }
+  .fides-cx .fides-cx-summary { padding: 18px 0; }
 }
-@media (max-width: 359.98px) { .fides-cx-summary { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599.98px) {
+  .fides-cx .fides-cx-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 389.98px) { .fides-cx .fides-cx-summary { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 
 .fides-cx-tabs { position: sticky; top: 0; z-index: 4; background: #fff; border-bottom: 1px solid #DBE5F0; }
 .fides-cx-tabs ul { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
@@ -348,8 +350,8 @@
 @media (max-width: 1023.98px) { .fides-cx-h2 { font-size: 1.3125rem; line-height: 1.75rem; } .fides-cx-h2--sub { font-size: 1.1875rem; } }
 .fides-cx-about__text .fides-ds-prose, .fides-cx-about__text .fides-ds-prose p { color: var(--cx-text); font-size: 1rem; line-height: 1.5625rem; }
 .fides-cx-media { margin-top: 24px; }
-/* Same proportions as a filled gallery stage, so sparse and rich records keep the same layout. */
-.fides-cx-media__empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; aspect-ratio: 16 / 9; padding: 16px; border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-soft); color: var(--cx-text); text-align: center; }
+/* Same heading, 16:9 stage and caption + thumbnail strip space as a filled gallery, so a record without media does not shift. */
+.fides-cx-media__empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; aspect-ratio: 16 / 9; max-height: min(360px, 50svh); padding: 16px; border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-soft); color: var(--cx-text); text-align: center; }
 .fides-cx-media__icon { color: var(--cx-text); margin-bottom: 4px; }
 .fides-cx-media__empty-title { margin: 0; color: var(--cx-ink); font-size: 0.9375rem; line-height: 1.25rem; font-weight: 700; }
 .fides-cx-media__empty p { margin: 0; font-size: 0.8125rem; line-height: 1.25rem; }
@@ -415,7 +417,7 @@
 .fides-cx-spec__row dt { color: var(--cx-text); }
 .fides-cx-spec__row dd { margin: 0; color: var(--cx-ink); font-weight: 600; text-align: right; overflow-wrap: anywhere; min-width: 0; }
 .fides-cx-spec__row dd .fides-cx-muted { font-weight: 500; }
-@media (max-width: 389.98px) { .fides-cx-spec__row { flex-direction: column; gap: 2px; } .fides-cx-spec__row dd { text-align: left; } }
+@media (max-width: 389.98px) { .fides-cx .fides-cx-spec__row { flex-direction: column; gap: 2px; } .fides-cx .fides-cx-spec__row dt { max-width: none; } .fides-cx .fides-cx-spec__row dd { text-align: left; } }
 .fides-cx-mark { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; }
 .fides-cx-mark--yes [aria-hidden] { color: var(--cx-ok); }
 .fides-cx-mark--no [aria-hidden] { color: var(--cx-no); }
@@ -431,3 +433,25 @@
 
 .fides-cx-spec > .fides-cx-checks { padding-top: 6px; border-top: 1px solid var(--cx-line); display: flex; flex-wrap: wrap; gap: 4px 16px; }
 @media (max-width: 1023.98px) { .fides-cx .fides-cx-group__options { padding-bottom: 16px; } }
+
+/* Missing media: space a filled gallery uses for the caption and the thumbnail strip of several items. */
+.fides-cx-media__reserve { height: calc(44px + 12px + 56px); }
+@media (max-width: 1023.98px) { .fides-cx-media__reserve { height: calc(74px + 12px + 56px); } }
+
+/* Description: clamped to the media area by connector-design.js; without JS the full text shows. */
+.fides-cx-desc__body.is-clamped { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+.fides-cx .fides-cx-desc__toggle { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; padding: 0; border: 0; background: transparent; color: var(--cx-link); font: inherit; font-size: 0.9375rem; font-weight: 650; cursor: pointer; }
+.fides-cx .fides-cx-desc__toggle[hidden] { display: none; }
+.fides-cx .fides-cx-desc__toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fides-cx .fides-cx-desc__toggle:focus-visible { outline: 2px solid var(--cx-blue); outline-offset: 2px; border-radius: 2px; }
+
+/* Specifications per Paper: equal-height blocks per row on desktop, dividers between rows, values wrap on the right. */
+@media (min-width: 1024px) { .fides-cx .fides-cx-specs { align-items: stretch; } }
+.fides-cx .fides-cx-spec { padding: 15px 16px; }
+.fides-cx .fides-cx-spec__title { margin: 0 0 8px; font-size: 0.9375rem; line-height: 1.25rem; font-weight: 700; }
+.fides-cx .fides-cx-spec__row { padding: 8px 0; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cx .fides-cx-spec__row dt { flex: 0 1 auto; max-width: 48%; color: var(--cx-text); }
+.fides-cx .fides-cx-spec__row dd { flex: 1 1 0; font-weight: 600; }
+.fides-cx .fides-cx-spec > .fides-cx-checks { padding-top: 8px; gap: 4px 18px; }
+.fides-cx-spec__row dd .fides-ds-term { font-weight: 600; text-align: right; }
+.fides-cx-hero__meta .fides-cx-info { margin-left: -4px; }

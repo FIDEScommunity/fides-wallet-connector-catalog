@@ -171,7 +171,7 @@ final class Fides_Connector_Design {
             return $parts;
         }
         $item           = self::routed_record();
-        $parts['title'] = $item !== null ? (string) $item['name'] . ' - ' . self::translated('Wallet connectors') : self::translated('Wallet connector not found');
+        $parts['title'] = $item !== null ? (string) $item['name'] . ' - ' . self::translated('Wallet connectors', 'Wallet connector catalog') : self::translated('Wallet connector not found');
         return $parts;
     }
 
@@ -188,7 +188,7 @@ final class Fides_Connector_Design {
             return $title;
         }
         $sep   = apply_filters('document_title_separator', '-');
-        $parts = array((string) $item['name'], self::translated('Wallet connectors'));
+        $parts = array((string) $item['name'], self::translated('Wallet connectors', 'Wallet connector catalog'));
         $blog  = trim((string) get_bloginfo('name'));
         if ($blog !== '') {
             $parts[] = $blog;
@@ -197,14 +197,19 @@ final class Fides_Connector_Design {
     }
 
     /** A UI string in the current TranslatePress language (the English text when there is no translation). */
-    private static function translated(string $text): string {
+    /**
+     * Looks $text up in the TranslatePress dictionary of the current language. $source names a separate dictionary
+     * row when the same English text needs another translation here (the menu label "Wallet connectors" vs this title part).
+     */
+    public static function translated(string $text, string $source = ''): string {
         global $TRP_LANGUAGE;
         $settings = get_option('trp_settings');
         if (! function_exists('trp_translate') || empty($TRP_LANGUAGE) || ! is_array($settings) || ($settings['default-language'] ?? '') === $TRP_LANGUAGE) {
             return $text;
         }
-        $out = trim(html_entity_decode(wp_strip_all_tags((string) trp_translate('<span>' . esc_html($text) . '</span>', null, false)), ENT_QUOTES, 'UTF-8'));
-        return $out !== '' ? $out : $text;
+        $key = $source !== '' ? $source : $text;
+        $out = trim(html_entity_decode(wp_strip_all_tags((string) trp_translate('<span>' . esc_html($key) . '</span>', null, false)), ENT_QUOTES, 'UTF-8'));
+        return $out !== '' && $out !== $key ? $out : $text;
     }
 
     /** @param array<string, bool|string> $robots */

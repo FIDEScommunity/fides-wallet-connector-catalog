@@ -496,11 +496,57 @@
     });
   }
 
+  /**
+   * Record description: from 1024px it is clamped so the text column (description + integrations) ends level with the
+   * media area; below that to about ten lines. "Show more" reveals the full text, "Show less" clamps it again. A text
+   * that fits gets no button. Re-measured on resize; while expanded nothing is clamped.
+   */
+  function initDescription(root) {
+    var box = root.querySelector("[data-cx-desc]");
+    if (!box) return;
+    var body = box.querySelector(".fides-cx-desc__body");
+    var toggle = box.querySelector("[data-cx-desc-toggle]");
+    var expanded = false;
+    function limit() {
+      if (!WIDE.matches) return Math.round(parseFloat(getComputedStyle(body).lineHeight) * 10) || 250;
+      var media = root.querySelector(".fides-cx-about .fides-cx-media");
+      var integrations = root.querySelector(".fides-cx-about__text .fides-cx-integrations");
+      if (!media) return 400;
+      var gap = parseFloat(getComputedStyle(box.parentElement).rowGap) || 0;
+      var used = integrations ? integrations.offsetHeight + gap : 0;
+      return Math.max(160, media.offsetHeight - used - 46);
+    }
+    function apply() {
+      body.style.maxHeight = "";
+      body.classList.remove("is-clamped");
+      var max = limit();
+      var overflows = body.scrollHeight > max + 8;
+      toggle.hidden = !overflows;
+      if (!overflows) { expanded = false; return; }
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      toggle.querySelector("[data-cx-desc-more]").hidden = expanded;
+      toggle.querySelector("[data-cx-desc-less]").hidden = !expanded;
+      if (!expanded) {
+        body.style.maxHeight = max + "px";
+        body.classList.add("is-clamped");
+      }
+    }
+    toggle.addEventListener("click", function () {
+      expanded = !expanded;
+      apply();
+      if (!expanded && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    var timer = 0;
+    window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(apply, 120); });
+    window.addEventListener("load", apply);
+    apply();
+  }
+
   onReady(function () {
     Array.prototype.forEach.call(document.querySelectorAll(".fides-cx"), function (root) {
       logoFallbacks(root);
       if (root.hasAttribute("data-cx-overview")) initOverview(root);
-      else initTabs(root);
+      else { initTabs(root); initDescription(root); }
     });
   });
 })();
