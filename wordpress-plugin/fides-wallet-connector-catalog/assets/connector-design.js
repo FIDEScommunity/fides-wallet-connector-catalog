@@ -155,6 +155,16 @@
     var seq = 0;
     var pending = null;
 
+    /* An old link with a sort that is no longer offered renders the fallback sort; drop the stale value from the URL. */
+    var sortParam = new URLSearchParams(location.search).get("sort");
+    var sortField = form.querySelector("[data-cx-sort]");
+    if (sortParam !== null && sortField && sortParam !== sortField.value && window.history.replaceState) {
+      var fixed = new URLSearchParams(location.search);
+      if (sortField.value === "explore") fixed.delete("sort"); else fixed.set("sort", sortField.value);
+      var rest = fixed.toString().replace(/%2C/g, ",");
+      window.history.replaceState(window.history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+    }
+
     function announce() {
       var count = root.querySelector("[data-cx-count]");
       var applied = root.querySelector("[data-cx-text-filters-applied]");

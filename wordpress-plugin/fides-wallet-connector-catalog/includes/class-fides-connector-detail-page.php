@@ -339,7 +339,7 @@ final class Fides_Connector_Detail_Page {
                 self::term('Open source', 'openSource') => self::boolean($item['openSource'] ?? null),
                 self::term('License', 'license') => esc_html(Fides_Connector_Design::license_label($item)),
                 'Repository'       => $repo !== '' ? self::external_link($repo, (string) preg_replace('~^https?://(www\.)?~i', '', $repo)) : '',
-                'Provider'         => esc_html(Fides_Connector_Design::provider($item)),
+                'Provider'         => self::provider_html($item),
                 'Country'          => esc_html($country),
                 'Wallet product'   => $wallet,
             )),
@@ -382,6 +382,13 @@ final class Fides_Connector_Detail_Page {
 
     private static function yes(string $label): string {
         return '<span class="fides-cx-mark fides-cx-mark--yes"><span aria-hidden="true">✓</span> <span>' . esc_html($label) . '</span></span>';
+    }
+
+    /** Provider name, linked to the organization profile with the same mapping as the hero. */
+    private static function provider_html(array $item): string {
+        $provider = Fides_Connector_Design::provider($item);
+        $org_url  = $provider !== '' ? Fides_Connector_Design::organization_url($item) : '';
+        return $org_url !== '' ? '<a href="' . esc_url($org_url) . '">' . esc_html($provider) . '</a>' : esc_html($provider);
     }
 
     private const OPTION_VOCAB = array('RP intermediary' => 'Intermediary', 'EAA provider' => 'EAA Provider', 'QEAA provider' => 'QEAA Provider');

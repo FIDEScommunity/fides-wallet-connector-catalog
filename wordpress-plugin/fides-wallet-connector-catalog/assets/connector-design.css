@@ -265,15 +265,14 @@
 @media (max-width: 1023.98px) { .fides-cx-contribute__title { font-size: 1.3125rem; line-height: 1.75rem; } }
 
 /* ---------- Record page ---------- */
-.fides-cx .fides-ds-detail-top { flex-wrap: wrap; justify-content: flex-start; gap: 6px 22px; margin: 22px 0 0; color: var(--cx-text); }
+.fides-cx .fides-ds-detail-top { flex-wrap: wrap; justify-content: flex-start; gap: 6px 22px; margin: 0; color: var(--cx-text); }
 .fides-cx .fides-ds-detail-top__back { flex: 0 0 auto; }
 .fides-cx .fides-ds-detail-top__back .fides-ds-action-link { color: var(--cx-text); font-size: 0.875rem; line-height: 1.125rem; }
 @media (max-width: 1023.98px) {
-  .fides-cx .fides-ds-detail-top { margin-top: 16px; }
   .fides-cx .fides-ds-detail-top__back .fides-ds-action-link { min-height: 44px; color: var(--cx-blue); font-size: 1rem; font-weight: 650; line-height: 1.375rem; }
 }
 
-.fides-cx-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 176px; margin: 20px 0 0; padding: 26px 160px 26px 26px; border-left: 5px solid var(--cx-field); border-radius: 8px; background: var(--cx-intro); }
+.fides-cx-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 176px; margin: 28px 0 0; padding: 26px 160px 26px 26px; border-left: 5px solid var(--cx-field); border-radius: 8px; background: var(--cx-intro); }
 .fides-cx-hero__identity { min-width: 0; }
 .fides-cx-hero__title { margin: 0; color: var(--cx-ink); font-size: 2.4375rem; line-height: 2.875rem; font-weight: 800; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .fides-cx-hero__provider { margin: 8px 0 0; color: var(--cx-text); font-size: 1rem; line-height: 1.25rem; }
@@ -317,7 +316,7 @@
   .fides-cx-actionsrow { padding: 12px 0 16px; border-bottom: 0; }
   .fides-cx-hero__actions { gap: 8px; }
   .fides-cx-hero__actions .fides-cx-btn { min-height: 44px; font-size: 1rem; line-height: 1.375rem; }
-  .fides-cx-hero { min-height: 0; padding: 20px 12px 12px; border-left-width: 4px; align-items: flex-start; gap: 8px; }
+  .fides-cx-hero { min-height: 0; margin-top: 31px; padding: 20px 12px 12px; border-left-width: 4px; align-items: flex-start; gap: 8px; }
   .fides-cx-hero__title { font-size: 1.5rem; line-height: 1.4; font-weight: 760; letter-spacing: 0; }
   .fides-cx-hero__provider { margin-top: 4px; font-size: 1rem; line-height: 1.375rem; font-weight: 500; }
   .fides-cx-hero__logo { position: static; transform: none; width: 60px; height: 60px; margin-top: 23px; border-radius: 8px; }
@@ -543,10 +542,10 @@
 /* Compatible wallets: a modest gap between the supporting sentence and the cards. */
 .fides-cx .fides-cx-lede + .fides-cx-wallets { margin-top: 14px; }
 
-/* Detail: same distance from the main menu to "Back to results" and the breadcrumb as on the overview. */
-.fides-cx.fides-cx-detail .fides-ds-detail-top { margin-top: -8px; }
-/* The Back link and the breadcrumb sit in 44px rows; this lifts their text to the overview breadcrumb's text line. */
-@media (max-width: 1023.98px) { .fides-cx.fides-cx-detail .fides-ds-detail-top { margin-top: -9px; } }
+/* Detail: the Back hit area (40px, 44px on phones) overflows a 24px layout box, the breadcrumb's line height, so the
+   row lays out like the overview breadcrumb and its text sits at the same distance from the main menu. */
+.fides-cx.fides-cx-detail .fides-ds-detail-top__back .fides-ds-action-link { margin-block: -8px; }
+@media (max-width: 1023.98px) { .fides-cx.fides-cx-detail .fides-ds-detail-top__back .fides-ds-action-link { margin-block: -10px; } }
 
 /* Relation cards: the link itself never underlines (a parent underline would propagate to every child); only the title does. */
 .fides-cx a.fides-relation-card, .fides-cx a.fides-relation-card:hover, .fides-cx a.fides-relation-card:focus, .fides-cx a.fides-relation-card:focus-visible { text-decoration: none !important; background-image: none; box-shadow: none; }

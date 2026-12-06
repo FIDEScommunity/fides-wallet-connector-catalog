@@ -20,6 +20,7 @@ Supported deeplinks:
 == Changelog ==
 
 = Unreleased (design pilot) =
+* Product information links the provider to the organization profile (same mapping as the header); "Last updated" sort removed (old ?sort=lastUpdated links fall back to Explore and drop the stale parameter); detail breadcrumb row lays out like the overview, the Back hit area overflows a 24px layout box instead of shifting the row.
 * Provider name links to the organization profile when orgId exists in the organization catalog; list view per Paper (header row, logo | name | provider | capabilities); no migration date on cards; only Wallet Connectors and Countries KPIs; detail breadcrumb text level with the overview.
 * Detail: hybrid deployment reads "Hosted (SaaS) · On-premises" (main filter labels); wallet card link never underlines, only the name; glossary terms stay dashed on hover; compact listing block without the updated date (updatedAt follows bulk migrations).
 * Overview KPIs: "New/Updated in the last 30 days" hidden; updatedAt follows bulk file changes and firstSeenAt history is younger than 30 days. Detail: 14px regular spec values, wallet gap, wrapping media tiles with a subtler selection, breadcrumb spacing equal to the overview.

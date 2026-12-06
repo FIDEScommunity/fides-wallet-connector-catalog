@@ -39,7 +39,6 @@ final class Fides_Connector_Design {
     /** Sort keys and labels of the listing script, in its order. */
     public const SORTS = array(
         'explore'     => 'Explore',
-        'lastUpdated' => 'Last updated',
         'rating'      => 'Likes',
         'az'          => 'A-Z',
     );
@@ -828,10 +827,6 @@ final class Fides_Connector_Design {
         $defer = $state['q'] === '' && self::active_count($state) === 0;
         usort($items, static function ($a, $b) use ($sort, $defer) {
             $name = strcasecmp((string) $a['name'], (string) $b['name']);
-            if ($sort === 'lastUpdated') {
-                $diff = self::updated_ts($b) - self::updated_ts($a);
-                return $diff !== 0 ? $diff : $name;
-            }
             if ($sort === 'rating') {
                 $diff = self::likes((string) $b['id']) - self::likes((string) $a['id']);
                 return $diff !== 0 ? $diff : $name;
