@@ -191,8 +191,11 @@
 /* Cards (grid) and rows (list) */
 .fides-cx .fides-cx-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
 @media (max-width: 599.98px) { .fides-cx-card { min-height: 0; } }
-@media (min-width: 600px) { .fides-cx .fides-cx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .fides-cx .fides-cx-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Columns follow the width of the results area, not the viewport: 3 while each card gets at least 250px
+   (3 x 250 + 2 x 12 gap = 774px), 2 from 512px, otherwise 1. The sidebar appearing at 1024px may change the count. */
+.fides-cx .fides-cx-list { container-type: inline-size; container-name: cx-results; }
+@container cx-results (min-width: 512px) { .fides-cx .fides-cx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container cx-results (min-width: 774px) { .fides-cx .fides-cx-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fides-cx-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; min-height: 210px; padding: 14px; border: 1px solid var(--cx-line); border-radius: 8px; background: #fff; text-align: center; }
 .fides-cx-card:hover { border-color: var(--cx-blue); }
 .fides-cx-card:focus-within { outline: 3px solid var(--cx-blue); outline-offset: 2px; }
@@ -201,7 +204,7 @@
 .fides-cx-card__title { margin: 0; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 750; overflow-wrap: anywhere; }
 .fides-cx-card__link { color: var(--cx-ink) !important; text-decoration: none; }
 .fides-cx-card__link::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
-.fides-cx .fides-cx-card__provider { margin: 4px 0 0; color: var(--cx-text); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; }
+.fides-cx .fides-cx-card__provider { overflow-wrap: anywhere; margin: 4px 0 0; color: var(--cx-text); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; }
 .fides-cx .fides-cx-card__meta { margin: 12px 0 0; color: var(--cx-ink); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 600; }
 .fides-cx-card__likes, .fides-cx-card__updated { display: none; margin: 0; color: var(--cx-text); font-size: 0.8125rem; }
 
