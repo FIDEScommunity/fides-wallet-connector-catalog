@@ -10,20 +10,9 @@
       "connectorFunctions": [
         "verifier"
       ],
-      "deploymentModel": "on_premises",
       "openSource": true,
       "license": "Apache-2.0",
       "status": "beta",
-      "vcFormat": [
-        "sd_jwt_vc",
-        "mdoc"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "backendIntegrations": [
-        "rest_api"
-      ],
       "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
