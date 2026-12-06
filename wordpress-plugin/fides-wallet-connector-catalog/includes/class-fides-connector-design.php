@@ -139,6 +139,7 @@ final class Fides_Connector_Design {
         add_action('template_redirect', array(__CLASS__, 'redirect_to_detail_route'), 5);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical'), 20, 2);
         add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
+        add_filter('pre_get_document_title', array(__CLASS__, 'filter_document_title'), 30);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
     }
 
@@ -170,8 +171,40 @@ final class Fides_Connector_Design {
             return $parts;
         }
         $item           = self::routed_record();
-        $parts['title'] = $item !== null ? (string) $item['name'] . ' - Wallet connectors' : 'Wallet connector not found';
+        $parts['title'] = $item !== null ? (string) $item['name'] . ' - ' . self::translated('Wallet connectors') : self::translated('Wallet connector not found');
         return $parts;
+    }
+
+    /**
+     * TranslatePress translates the document title as one string, so "{name} - Wallet connectors" would need a row per
+     * record. The catalog label is therefore looked up in the TranslatePress dictionary of the current language.
+     */
+    public static function filter_document_title($title) {
+        if (! self::on_detail_route() || ! is_string($title) || $title === '') {
+            return $title;
+        }
+        $item = self::routed_record();
+        if ($item === null) {
+            return $title;
+        }
+        $sep   = apply_filters('document_title_separator', '-');
+        $parts = array((string) $item['name'], self::translated('Wallet connectors'));
+        $blog  = trim((string) get_bloginfo('name'));
+        if ($blog !== '') {
+            $parts[] = $blog;
+        }
+        return implode(' ' . $sep . ' ', $parts);
+    }
+
+    /** A UI string in the current TranslatePress language (the English text when there is no translation). */
+    private static function translated(string $text): string {
+        global $TRP_LANGUAGE;
+        $settings = get_option('trp_settings');
+        if (! function_exists('trp_translate') || empty($TRP_LANGUAGE) || ! is_array($settings) || ($settings['default-language'] ?? '') === $TRP_LANGUAGE) {
+            return $text;
+        }
+        $out = trim(html_entity_decode(wp_strip_all_tags((string) trp_translate('<span>' . esc_html($text) . '</span>', null, false)), ENT_QUOTES, 'UTF-8'));
+        return $out !== '' ? $out : $text;
     }
 
     /** @param array<string, bool|string> $robots */

@@ -23,6 +23,7 @@ if (! defined('ABSPATH')) {
 final class Fides_Connector_Detail_Page {
 
     private const NOT_PROVIDED = 'Not provided';
+    private const ICON_IMAGE = '<svg class="fides-cx-media__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
     private const ICON_SHARE   = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
     private const ICON_EDIT    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
@@ -158,11 +159,15 @@ final class Fides_Connector_Detail_Page {
 
         <?php $media_title = Fides_DS_Gallery::title(count($images), count($videos)); ?>
         <div class="fides-cx-media">
-          <h3 class="fides-cx-h3"><?php echo esc_html($images || $videos ? $media_title : 'Videos and images'); ?></h3>
           <?php if ($images || $videos) : ?>
+            <h3 class="fides-cx-h3"><?php echo esc_html($media_title); ?></h3>
             <?php echo Fides_DS_Gallery::render(Fides_DS_Gallery::items($images, $videos), $media_title); // phpcs:ignore WordPress.Security.EscapeOutput ?>
           <?php else : ?>
-            <p class="fides-cx-muted">No videos or images provided yet.</p>
+            <div class="fides-cx-media__empty">
+              <?php echo self::ICON_IMAGE; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+              <h3 class="fides-cx-media__empty-title">Media</h3>
+              <p>No videos or images provided yet.</p>
+            </div>
           <?php endif; ?>
         </div>
         </div>

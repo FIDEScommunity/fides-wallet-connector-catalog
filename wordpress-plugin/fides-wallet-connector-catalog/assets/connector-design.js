@@ -2,11 +2,13 @@
  * Wallet connector overview and record page (design pilot, styleguide v3).
  *
  * The overview is a server-rendered GET form. This script only improves it:
- *  - 1024px and wider: a sidebar choice, the sort select or the view toggle submits at once; after the reload the
- *    focus returns to the control that was used and the result count is announced.
+ *  - 1024px and wider: a sidebar choice, a chip, Clear, the sort select, the view toggle or paging updates the results
+ *    at once without a page load (fetch + region swap + history), keeping scroll position and focus; the result count
+ *    is announced in a live region. Without fetch it falls back to a normal GET.
  *  - Below 1024px: the sidebar is a modal filter panel with draft choices. "Show N results" applies them, Close and
  *    Escape restore the choices from before opening, "Clear all" goes back to the default EUDI filter. N and the
- *    option counts are computed from the embedded index with the same rules as the server.
+ *    option counts are computed from the embedded index with the same rules as the server; only "Show N results"
+ *    loads the new results.
  *  - The "Sort by" sheet (phone) and the logo fallback.
  * Catalog-agnostic apart from the "cx" class prefix and the "connector" return key.
  */
@@ -14,7 +16,6 @@
   "use strict";
 
   var WIDE = window.matchMedia("(min-width: 1024px)");
-  var STORE = "fides-cx-after-submit";
   var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
   function onReady(fn) {
@@ -151,21 +152,162 @@
       return form.getAttribute("action").split("?")[0] + (query ? "?" + query : "");
     }
 
-    /* keepPage: the view toggle does not change the results, so it stays on the current page. */
-    function go(focusKey, keepPage) {
+    var seq = 0;
+    var pending = null;
+
+    function announce() {
+      var count = root.querySelector("[data-cx-count]");
+      var applied = root.querySelector("[data-cx-text-filters-applied]");
+      if (!live || !count) return;
+      live.textContent = "";
+      window.setTimeout(function () {
+        live.textContent = count.textContent.replace(/\s+/g, " ").trim() + ". " + (applied ? applied.textContent : "");
+      }, 50);
+    }
+
+    /* Brings the form controls in line with a freshly rendered overview (chips, paging and history change state). */
+    function syncControls(doc) {
+      var fresh = {};
+      Array.prototype.forEach.call(doc.querySelectorAll("input[data-cx-filter]"), function (box) {
+        var label = box.closest(".fides-cx-option");
+        var count = label && label.querySelector("[data-cx-option-count] span");
+        fresh[box.getAttribute("data-cx-filter") + ":" + box.value] = { checked: box.checked, count: count ? count.textContent : null };
+      });
+      checkboxes().forEach(function (box) {
+        var f = fresh[box.getAttribute("data-cx-filter") + ":" + box.value];
+        if (!f) return;
+        box.checked = f.checked;
+        var label = box.closest(".fides-cx-option");
+        var count = label && label.querySelector("[data-cx-option-count] span");
+        if (count && f.count !== null) count.textContent = f.count;
+      });
+      Array.prototype.forEach.call(form.querySelectorAll("[data-cx-group]"), function (group) {
+        var dot = group.querySelector(".fides-cx-group__dot");
+        if (dot) dot.hidden = !group.querySelector("input[data-cx-filter]:checked");
+      });
+      var badge = form.querySelector("[data-cx-active-badge]");
+      var freshBadge = doc.querySelector("[data-cx-active-badge]");
+      if (badge && freshBadge) {
+        badge.hidden = freshBadge.hidden;
+        badge.innerHTML = freshBadge.innerHTML;
+      }
+      var clear = form.querySelector("[data-cx-clear]");
+      var freshClear = doc.querySelector("[data-cx-clear]");
+      if (clear && freshClear) {
+        clear.hidden = freshClear.hidden;
+        clear.setAttribute("href", freshClear.getAttribute("href"));
+      }
+      var search = form.querySelector("#fides-cx-search-input");
+      var freshSearch = doc.querySelector("#fides-cx-search-input");
+      if (search && freshSearch && document.activeElement !== search) search.value = freshSearch.value;
+      var sort = form.querySelector("[data-cx-sort]");
+      var freshSort = doc.querySelector("[data-cx-sort]");
+      if (sort && freshSort) sort.value = freshSort.value;
+      var view = form.querySelector("[data-cx-view-input]");
+      var freshView = doc.querySelector("[data-cx-view-input]");
+      if (view && freshView) {
+        view.value = freshView.value;
+        view.disabled = freshView.disabled;
+      }
+      Array.prototype.forEach.call(form.querySelectorAll("[data-cx-view]"), function (button) {
+        var f = doc.querySelector('[data-cx-view="' + button.getAttribute("data-cx-view") + '"]');
+        if (f) button.setAttribute("aria-pressed", f.getAttribute("aria-pressed"));
+      });
+      var ids = form.querySelector("[data-cx-ids]");
+      if (ids && !doc.querySelector("[data-cx-ids]")) ids.remove();
+    }
+
+    function swapRegions(doc) {
+      Array.prototype.forEach.call(root.querySelectorAll("[data-cx-swap]"), function (el) {
+        var fresh = doc.querySelector('[data-cx-swap="' + el.getAttribute("data-cx-swap") + '"]');
+        if (!fresh) return;
+        el.innerHTML = fresh.innerHTML;
+        el.hidden = fresh.hidden;
+      });
       try {
-        sessionStorage.setItem(STORE, JSON.stringify({ focus: focusKey || "", path: location.pathname }));
-      } catch (e) { /* storage blocked: no focus restore */ }
+        index = JSON.parse(indexEl ? indexEl.textContent : "{}") || index;
+      } catch (e) { /* keep the previous index */ }
+      logoFallbacks(root);
+    }
+
+    /*
+     * Applies the current form state without a page load: the overview is fetched as HTML, the result regions are
+     * replaced and the address is updated. Only the newest request may update the page (older ones are aborted
+     * and their late answers ignored), so quick successive choices never fall back to an older state.
+     * opts.page: page number to show; opts.focus: element to focus after the update when focus was lost;
+     * opts.scrollToResults: bring the results into view (paging).
+     */
+    function update(opts) {
+      opts = opts || {};
       var url = targetUrl();
-      var page = keepPage ? new URLSearchParams(location.search).get("catalog_page") : null;
-      if (page && /^\d+$/.test(page) && page !== "1") url += (url.indexOf("?") === -1 ? "?" : "&") + "catalog_page=" + page;
-      window.location.assign(url);
+      if (opts.page && opts.page !== "1") url += (url.indexOf("?") === -1 ? "?" : "&") + "catalog_page=" + opts.page;
+      if (!window.fetch || !window.DOMParser || !window.history.pushState) {
+        window.location.assign(url);
+        return;
+      }
+      if (url !== location.pathname + location.search && url !== location.href) window.history.pushState({ cx: 1 }, "", url);
+      load(url, opts);
+    }
+
+    function load(url, opts) {
+      var mine = ++seq;
+      if (pending) pending.abort();
+      pending = "AbortController" in window ? new AbortController() : null;
+      root.setAttribute("aria-busy", "true");
+      fetch(url, { credentials: "same-origin", headers: { Accept: "text/html" }, signal: pending ? pending.signal : undefined })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.text();
+        })
+        .then(function (html) {
+          if (mine !== seq) return;
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          if (!doc.querySelector("[data-cx-overview] [data-cx-swap=\"list\"]")) throw new Error("No overview in response");
+          var active = document.activeElement;
+          swapRegions(doc);
+          syncControls(doc);
+          root.removeAttribute("aria-busy");
+          pending = null;
+          if ((!active || active === document.body || !root.contains(active)) && opts.focus) {
+            var target = typeof opts.focus === "function" ? opts.focus() : opts.focus;
+            if (target && visible(target)) target.focus({ preventScroll: true });
+            else root.querySelector("[data-cx-count]").focus({ preventScroll: true });
+          }
+          if (opts.scrollToResults) {
+            var top = root.querySelector(".fides-cx-results");
+            var y = top ? top.getBoundingClientRect().top : 0;
+            if (y < 0) window.scrollTo({ top: window.scrollY + y - 16, behavior: "instant" });
+          }
+          announce();
+        })
+        .catch(function (error) {
+          if (mine !== seq || (error && error.name === "AbortError")) return;
+          window.location.assign(url);
+        });
+    }
+
+    window.addEventListener("popstate", function () {
+      if (location.pathname === form.getAttribute("action").split("?")[0].replace(/^https?:\/\/[^/]+/, "")) load(location.href, {});
+    });
+
+    function resetFilters(clearSearch) {
+      checkboxes().forEach(function (box) {
+        box.checked = box.getAttribute("data-cx-filter") === "eudi" && box.value === "eudi";
+      });
+      var ids = form.querySelector("[data-cx-ids]");
+      if (ids) ids.remove();
+      if (clearSearch) form.querySelector("#fides-cx-search-input").value = "";
     }
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var submitter = event.submitter;
-      go(submitter && submitter.hasAttribute("data-cx-apply") ? "open" : document.activeElement && document.activeElement.id === "fides-cx-search-input" ? "#fides-cx-search-input" : "");
+      if (submitter && submitter.hasAttribute("data-cx-apply")) {
+        closePanel(false);
+        update({ focus: openBtn });
+      } else {
+        update({});
+      }
     });
 
     form.addEventListener("change", function (event) {
@@ -175,9 +317,9 @@
           updateDraft();
           return;
         }
-        if (WIDE.matches) go("filter:" + target.getAttribute("data-cx-filter") + ":" + target.value);
+        if (WIDE.matches) update({});
       } else if (target.matches("[data-cx-sort]")) {
-        go("#fides-cx-sort-select");
+        update({});
       }
     });
 
@@ -186,8 +328,51 @@
         var input = form.querySelector("[data-cx-view-input]");
         input.disabled = button.getAttribute("data-cx-view") !== "list";
         input.value = button.getAttribute("data-cx-view");
-        go("view:" + button.getAttribute("data-cx-view"), true);
+        Array.prototype.forEach.call(form.querySelectorAll("[data-cx-view]"), function (b) {
+          b.setAttribute("aria-pressed", b === button ? "true" : "false");
+        });
+        update({ page: new URLSearchParams(location.search).get("catalog_page") });
       });
+    });
+
+    /* Chips, Clear, paging and the sort sheet change the form state too, so they never use a stale link. */
+    root.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var el = event.target.closest && event.target.closest("[data-cx-chip], [data-cx-clear], [data-cx-reset], .fides-cx-pagination a, [data-cx-sort-option]");
+      if (!el || !root.contains(el)) return;
+      event.preventDefault();
+      if (el.hasAttribute("data-cx-chip")) {
+        var key = el.getAttribute("data-cx-chip");
+        var items = Array.prototype.slice.call(root.querySelectorAll("[data-cx-chip]"));
+        var pos = items.indexOf(el);
+        var box = null;
+        if (key === "connectors") {
+          var ids = form.querySelector("[data-cx-ids]");
+          if (ids) ids.remove();
+        } else {
+          var split = key.indexOf(":");
+          box = form.querySelector('input[data-cx-filter="' + key.slice(0, split) + '"][value="' + key.slice(split + 1).replace(/"/g, "") + '"]');
+          if (box) box.checked = false;
+        }
+        update({
+          focus: function () {
+            var left = root.querySelectorAll("[data-cx-chip]");
+            if (left.length) return left[Math.min(pos, left.length - 1)];
+            return box && visible(box) ? box : null;
+          }
+        });
+      } else if (el.hasAttribute("data-cx-clear") || el.hasAttribute("data-cx-reset")) {
+        resetFilters(el.hasAttribute("data-cx-reset"));
+        update({ focus: function () { return form.querySelector("input[data-cx-filter]:checked") || form.querySelector("input[data-cx-filter]"); } });
+      } else if (el.hasAttribute("data-cx-sort-option")) {
+        form.querySelector("[data-cx-sort]").value = el.getAttribute("data-cx-sort-option");
+        closeSheet();
+        update({ focus: sortBtn });
+      } else {
+        var page = new URL(el.href, location.href).searchParams.get("catalog_page") || "1";
+        var rel = el.getAttribute("rel");
+        update({ page: page, scrollToResults: true, focus: function () { return (rel && root.querySelector('.fides-cx-pagination a[rel="' + rel + '"]')) || root.querySelector(".fides-cx-pagination a") || root.querySelector(".fides-cx-card__link"); } });
+      }
     });
 
     /* Phone filter panel */
@@ -285,33 +470,6 @@
         window.FidesDS.rememberReturn("connector", card.getAttribute("data-connector-id"), window.location.href, event.detail === 0);
       }
     });
-
-    /* After a reload caused by a choice: focus that control again and announce the result count */
-    var after = null;
-    try {
-      after = JSON.parse(sessionStorage.getItem(STORE) || "null");
-      sessionStorage.removeItem(STORE);
-    } catch (e) { after = null; }
-    if (after && after.path === location.pathname) {
-      var focusEl = null;
-      if (after.focus.indexOf("filter:") === 0) {
-        var parts = after.focus.split(":");
-        focusEl = form.querySelector('input[data-cx-filter="' + parts[1] + '"][value="' + parts.slice(2).join(":").replace(/"/g, "") + '"]');
-      } else if (after.focus.indexOf("view:") === 0) {
-        focusEl = form.querySelector('[data-cx-view="' + after.focus.slice(5) + '"]');
-      } else if (after.focus.charAt(0) === "#") {
-        focusEl = document.querySelector(after.focus);
-      }
-      if (!focusEl || !visible(focusEl)) focusEl = root.querySelector("[data-cx-count]");
-      if (focusEl) focusEl.focus({ preventScroll: focusEl.matches("[data-cx-count]") ? false : true });
-      var count = root.querySelector("[data-cx-count]");
-      if (live && count) {
-        var applied = root.querySelector("[data-cx-text-filters-applied]");
-        window.setTimeout(function () {
-          live.textContent = count.textContent.replace(/\s+/g, " ").trim() + ". " + (applied ? applied.textContent : "");
-        }, 150);
-      }
-    }
   }
 
   /* ---------- Record page: the section link of the section in view is marked current ---------- */

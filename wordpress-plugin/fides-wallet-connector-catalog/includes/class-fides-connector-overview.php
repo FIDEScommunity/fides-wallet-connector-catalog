@@ -74,8 +74,9 @@ final class Fides_Connector_Overview {
     </nav>
 
     <header class="fides-cx-intro">
+      <h1 class="fides-cx-title"><?php echo esc_html($title); ?></h1>
+      <div class="fides-cx-intro__row">
       <div class="fides-cx-intro__text">
-        <h1 class="fides-cx-title"><?php echo esc_html($title); ?></h1>
         <div class="fides-cx-intro__full fides-cx-wide-only">
           <p>The Wallet Connector Catalog provides an overview of commercial and open-source offerings that help organizations integrate digital wallets, including European Digital Identity (EUDI) Wallets, into their websites, apps and existing systems. With a connector, an organization can request information from a wallet and verify the verifiable credentials people choose to share. Some wallet connectors also let organizations issue their own data as verifiable credentials to digital wallets.</p>
           <p>Use this catalog to compare what different providers offer and find a connector that fits your needs.</p>
@@ -103,6 +104,7 @@ final class Fides_Connector_Overview {
           <a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($upd); ?>"><span>Update</span><span class="fides-ds-visually-hidden"> a wallet connector</span> <span aria-hidden="true">→</span></a>
         <?php endif; ?>
       </div>
+      </div>
     </header>
 
     <?php if (! $items) : ?>
@@ -115,16 +117,14 @@ final class Fides_Connector_Overview {
       <button type="submit" class="fides-ds-visually-hidden" tabindex="-1">Search</button>
       <input type="hidden" name="view" value="<?php echo esc_attr($state['view']); ?>" data-cx-view-input<?php echo $state['view'] === 'list' ? '' : ' disabled'; ?>>
       <?php if ($state['ids']) : ?>
-        <input type="hidden" name="connectors" value="<?php echo esc_attr(implode(',', $state['ids'])); ?>">
+        <input type="hidden" name="connectors" data-cx-ids value="<?php echo esc_attr(implode(',', $state['ids'])); ?>">
       <?php endif; ?>
 
       <aside class="fides-cx-filters" id="fides-cx-filters" aria-labelledby="fides-cx-filters-title" data-cx-filters>
         <div class="fides-cx-filters__head">
           <h2 class="fides-cx-filters__title" id="fides-cx-filters-title"><span>Filters</span></h2>
           <span class="fides-cx-badge" data-cx-active-badge<?php echo $active > 0 ? '' : ' hidden'; ?>><span data-no-translation><?php echo esc_html((string) $active); ?></span><span class="fides-ds-visually-hidden"> active</span></span>
-          <?php if ($active > 0) : ?>
-            <a class="fides-cx-clear fides-cx-wide-only" href="<?php echo esc_url($clear_url); ?>"><span aria-hidden="true">×</span> <span>Clear</span><span class="fides-ds-visually-hidden"> filters</span></a>
-          <?php endif; ?>
+          <a class="fides-cx-clear fides-cx-wide-only" href="<?php echo esc_url($clear_url); ?>" data-cx-clear<?php echo $active > 0 ? '' : ' hidden'; ?>><span aria-hidden="true">×</span> <span>Clear</span><span class="fides-ds-visually-hidden"> filters</span></a>
           <button type="button" class="fides-cx-filters__close fides-cx-narrow-only" data-cx-close aria-label="Close filters"><?php echo self::ICON_X; // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
         </div>
         <div class="fides-cx-filters__body" data-cx-filters-body>
@@ -169,34 +169,33 @@ final class Fides_Connector_Overview {
         <div class="fides-cx-mobilebar fides-cx-narrow-only">
           <button type="button" class="fides-cx-mobilebar__filters" data-cx-open aria-controls="fides-cx-filters" aria-expanded="false" aria-haspopup="dialog">
             <span>Filters</span>
-            <?php if ($active > 0) : ?><span aria-hidden="true">·</span> <span data-no-translation><?php echo esc_html((string) $active); ?></span><span class="fides-ds-visually-hidden"> active</span><?php endif; ?>
+            <span data-cx-swap="mobile-active" data-no-dynamic-translation><?php if ($active > 0) : ?><span aria-hidden="true">·</span> <span data-no-translation><?php echo esc_html((string) $active); ?></span><span class="fides-ds-visually-hidden"> active</span><?php endif; ?></span>
             <?php echo self::ICON_CHEVRON; // phpcs:ignore WordPress.Security.EscapeOutput ?>
           </button>
           <button type="button" class="fides-cx-mobilebar__sort" data-cx-sort-open aria-controls="fides-cx-sort-sheet" aria-expanded="false" aria-haspopup="dialog">
-            <span class="fides-ds-visually-hidden">Sort by: </span><span><?php echo esc_html(Fides_Connector_Design::SORTS[ $state['sort'] ]); ?></span><?php echo self::ICON_CHEVRON; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            <span class="fides-ds-visually-hidden">Sort by: </span><span data-cx-swap="mobile-sort" data-no-dynamic-translation><?php echo esc_html(Fides_Connector_Design::SORTS[ $state['sort'] ]); ?></span><?php echo self::ICON_CHEVRON; // phpcs:ignore WordPress.Security.EscapeOutput ?>
           </button>
         </div>
 
-        <?php if ($chips) : ?>
-          <ul class="fides-cx-chips" aria-label="Active filters">
+          <ul class="fides-cx-chips" aria-label="Active filters" data-cx-swap="chips" data-no-dynamic-translation<?php echo $chips ? '' : ' hidden'; ?>>
             <?php foreach ($chips as $chip) : ?>
-              <li><a class="fides-cx-chip" href="<?php echo esc_url($chip['href']); ?>" data-cx-chip><span><?php echo $chip['html']; // phpcs:ignore WordPress.Security.EscapeOutput ?></span><span aria-hidden="true" class="fides-cx-chip__x">×</span><span class="fides-ds-visually-hidden"> (remove filter)</span></a></li>
+              <li><a class="fides-cx-chip" href="<?php echo esc_url($chip['href']); ?>" data-cx-chip="<?php echo esc_attr($chip['key']); ?>"><span><?php echo $chip['html']; // phpcs:ignore WordPress.Security.EscapeOutput ?></span><span aria-hidden="true" class="fides-cx-chip__x">×</span><span class="fides-ds-visually-hidden"> (remove filter)</span></a></li>
             <?php endforeach; ?>
           </ul>
-        <?php endif; ?>
 
-        <h2 class="fides-cx-count" id="fides-cx-count" tabindex="-1" data-cx-count>
+        <h2 class="fides-cx-count" id="fides-cx-count" tabindex="-1" data-cx-count data-cx-swap="count" data-no-dynamic-translation>
           <span data-no-translation><?php echo esc_html((string) $total); ?></span> <span><?php echo $total === 1 ? 'wallet connector' : 'wallet connectors'; ?></span>
         </h2>
         </div>
 
-        <ul class="fides-cx-kpis fides-cx-wide-only" aria-label="Catalog statistics">
+        <ul class="fides-cx-kpis fides-cx-wide-only" aria-label="Catalog statistics" data-cx-swap="kpis" data-no-dynamic-translation>
           <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['total']); ?></span><span class="fides-cx-kpis__label">Wallet Connectors</span></li>
           <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['new']); ?></span><span class="fides-cx-kpis__label">New in the last 30 days</span></li>
           <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['updated']); ?></span><span class="fides-cx-kpis__label">Updated in the last 30 days</span></li>
           <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label">Countries</span></li>
         </ul>
 
+        <div class="fides-cx-list" data-cx-swap="list" data-no-dynamic-translation>
         <?php if ($visible) : ?>
           <ul class="fides-cx-cards<?php echo $state['view'] === 'list' ? ' fides-cx-cards--list' : ''; ?>" data-cx-results>
             <?php foreach ($visible as $index_pos => $item) : ?>
@@ -217,10 +216,11 @@ final class Fides_Connector_Overview {
               $reset['sort'] = $state['sort'];
               $reset['view'] = $state['view'];
               ?>
-              <p><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url(Fides_Connector_Design::url_for($base, $reset)); ?>">Clear search and filters</a></p>
+              <p><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url(Fides_Connector_Design::url_for($base, $reset)); ?>" data-cx-reset>Clear search and filters</a></p>
             <?php endif; ?>
           </div>
         <?php endif; ?>
+        </div>
       </div>
     </form>
 
@@ -230,7 +230,7 @@ final class Fides_Connector_Overview {
           <h2 class="fides-cx-sheet__title" id="fides-cx-sort-title">Sort by</h2>
           <button type="button" class="fides-cx-filters__close" data-cx-sort-close aria-label="Close sort options"><?php echo self::ICON_X; // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
         </div>
-        <ul class="fides-cx-sheet__options">
+        <ul class="fides-cx-sheet__options" data-cx-swap="sheet" data-no-dynamic-translation>
           <?php foreach (Fides_Connector_Design::SORTS as $value => $label) : ?>
             <?php
             $sorted          = $state;
@@ -238,7 +238,7 @@ final class Fides_Connector_Overview {
             $sorted['page']  = 1;
             $current         = $state['sort'] === $value;
             ?>
-            <li><a class="fides-cx-sheet__option<?php echo $current ? ' is-current' : ''; ?>" href="<?php echo esc_url(Fides_Connector_Design::url_for($base, $sorted)); ?>"<?php echo $current ? ' aria-current="true"' : ''; ?>><span><?php echo esc_html($label); ?></span><?php echo $current ? self::ICON_CHECK : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></a></li>
+            <li><a data-cx-sort-option="<?php echo esc_attr($value); ?>" class="fides-cx-sheet__option<?php echo $current ? ' is-current' : ''; ?>" href="<?php echo esc_url(Fides_Connector_Design::url_for($base, $sorted)); ?>"<?php echo $current ? ' aria-current="true"' : ''; ?>><span><?php echo esc_html($label); ?></span><?php echo $current ? self::ICON_CHECK : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></a></li>
           <?php endforeach; ?>
         </ul>
       </div>
@@ -260,7 +260,7 @@ final class Fides_Connector_Overview {
 
     <p class="fides-ds-visually-hidden" aria-live="polite" data-cx-live></p>
     <span hidden data-cx-text-results>results</span><span hidden data-cx-text-result>result</span><span hidden data-cx-text-filters-applied>Filters applied.</span>
-    <script type="application/json" data-cx-index><?php echo wp_json_encode($index); // phpcs:ignore WordPress.Security.EscapeOutput ?></script>
+    <script type="application/json" data-cx-index data-cx-swap="index" data-no-dynamic-translation><?php echo wp_json_encode($index); // phpcs:ignore WordPress.Security.EscapeOutput ?></script>
   </div>
 </div>
         <?php
@@ -346,7 +346,7 @@ final class Fides_Connector_Overview {
         return $html;
     }
 
-    /** @return list<array{html:string, href:string}> */
+    /** @return list<array{html:string, href:string, key:string}> */
     private static function chips(string $base, array $state): array {
         $chips = array();
         foreach ($state['filters'] as $group => $values) {
@@ -358,14 +358,14 @@ final class Fides_Connector_Overview {
                 $html                       = $group === 'eudi'
                     ? esc_html($label)
                     : '<span>' . esc_html(Fides_Connector_Design::GROUPS[ $group ]['label']) . '</span>: <span>' . esc_html($label) . '</span>';
-                $chips[] = array('html' => $html, 'href' => Fides_Connector_Design::url_for($base, $next));
+                $chips[] = array('html' => $html, 'href' => Fides_Connector_Design::url_for($base, $next), 'key' => $group . ':' . $value);
             }
         }
         if ($state['ids']) {
             $next         = $state;
             $next['ids']  = array();
             $next['page'] = 1;
-            $chips[]      = array('html' => esc_html('Linked connectors'), 'href' => Fides_Connector_Design::url_for($base, $next));
+            $chips[]      = array('html' => esc_html('Linked connectors'), 'href' => Fides_Connector_Design::url_for($base, $next), 'key' => 'connectors');
         }
         return $chips;
     }

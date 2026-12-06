@@ -63,7 +63,8 @@
 @media (max-width: 1023.98px) { .fides-cx-crumbs ol { margin-top: 16px; font-size: 0.9375rem; } }
 
 /* Intro */
-.fides-cx-intro { display: flex; gap: 24px; margin: 20px 0; padding: 24px 26px; border-left: 5px solid var(--cx-field); border-radius: 8px; background: var(--cx-intro); }
+.fides-cx-intro { margin: 20px 0; padding: 24px 26px; border-left: 5px solid var(--cx-field); border-radius: 8px; background: var(--cx-intro); }
+.fides-cx-intro__row { display: flex; align-items: flex-start; gap: 24px; }
 .fides-cx-intro__text { flex: 1 1 auto; min-width: 0; }
 .fides-cx-title { margin: 0; color: var(--cx-ink); font-size: 2.375rem; line-height: 2.8125rem; font-weight: 750; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .fides-cx-intro__full { max-width: 915px; }
@@ -71,7 +72,8 @@
 .fides-cx-intro__lead { margin: 9px 0 0; font-size: 0.875rem; line-height: 1.25rem; }
 .fides-cx-intro__more { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: 2px; color: var(--cx-text) !important; font-size: 0.875rem; font-weight: 650; text-decoration: none; }
 .fides-cx-intro__more:hover { text-decoration: underline; }
-.fides-cx-intro__actions { display: flex; flex-direction: column; gap: 8px; flex: 0 0 190px; }
+/* The buttons start level with the first intro paragraph (its top margin), not with the title. */
+.fides-cx-intro__actions { display: flex; flex-direction: column; gap: 8px; flex: 0 0 190px; margin-top: 14px; }
 .fides-cx-tiers { margin-top: 14px; border-top: 1px solid var(--cx-field); }
 .fides-cx-tiers summary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding-top: 6px; color: var(--cx-link); font-size: 0.8125rem; font-weight: 650; cursor: pointer; list-style: none; }
 .fides-cx-tiers summary::-webkit-details-marker { display: none; }
@@ -79,7 +81,8 @@
 .fides-cx-tiers p { margin: 4px 0 0; font-size: 0.875rem; line-height: 1.3125rem; }
 .fides-cx-tiers strong { color: var(--cx-ink); }
 @media (max-width: 1023.98px) {
-  .fides-cx-intro { display: block; margin: 10px 0 16px; padding: 14px; border-left-width: 4px; }
+  .fides-cx-intro__row { display: block; }
+  .fides-cx-intro { margin: 10px 0 16px; padding: 14px; border-left-width: 4px; }
   .fides-cx-title { font-size: 1.6875rem; line-height: 1.4; font-weight: 760; }
 }
 
@@ -118,10 +121,11 @@
 .fides-cx-group__title svg { margin-left: auto; flex: 0 0 auto; transition: transform .15s; }
 .fides-cx-group[open] > .fides-cx-group__title svg { transform: rotate(180deg); }
 .fides-cx-group__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cx-blue); }
-.fides-cx-group__options { margin: 0 0 10px; padding: 0; border: 0; min-width: 0; }
+.fides-cx-group__options { margin: -4px 0 10px; padding: 0; border: 0; min-width: 0; }
 .fides-cx-group__options--scroll { max-height: 260px; overflow: auto; }
-.fides-cx-option { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 2px 0; color: var(--cx-ink); font-size: 0.8125rem; font-weight: 500; line-height: 1.125rem; cursor: pointer; }
+.fides-cx-option { display: flex; align-items: center; gap: 8px; min-height: 26px; padding: 1px 0; color: var(--cx-ink); font-size: 0.8125rem; font-weight: 500; line-height: 1.125rem; cursor: pointer; }
 .fides-cx-option input { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; border-radius: 3px; accent-color: var(--cx-blue); }
+.fides-cx-option input:focus-visible { outline: 3px solid var(--cx-blue); outline-offset: 2px; }
 .fides-cx-option__label { flex: 1 1 auto; overflow-wrap: anywhere; }
 .fides-cx-option__count { color: var(--cx-text); font-size: 0.75rem; font-weight: 500; }
 .fides-cx-option__count span::before { content: "("; }
@@ -146,8 +150,8 @@
 .fides-cx .fides-cx-search input.fides-cx-search__input::placeholder { color: var(--cx-text); opacity: 1; }
 @media (min-width: 1024px) { .fides-cx .fides-cx-search input.fides-cx-search__input { min-height: 40px; } }
 .fides-cx-or { color: var(--cx-text); font-size: 0.8125rem; }
-.fides-cx .fides-cx-sort { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--cx-ink); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
-.fides-cx .fides-cx-sort select { width: auto; min-height: 40px; margin: 0; padding: 0 28px 0 12px; border: 1px solid var(--cx-field); border-radius: 5px; background-color: #fff; color: var(--cx-link); font-size: 0.875rem; font-weight: 650; font-family: inherit; }
+.fides-cx .fides-cx-sort { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 4px; padding: 0; color: var(--cx-ink); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+.fides-cx .fides-cx-sort select { box-sizing: border-box; width: auto; height: 40px; min-height: 40px; margin: 0; line-height: 38px; vertical-align: middle; padding: 0 28px 0 12px; border: 1px solid var(--cx-field); border-radius: 5px; background-color: #fff; color: var(--cx-link); font-size: 0.875rem; font-weight: 650; font-family: inherit; }
 .fides-cx-views { display: inline-flex; gap: 4px; }
 .fides-cx-view { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--cx-field); border-radius: 5px; background: #fff; color: var(--cx-link); cursor: pointer; }
 .fides-cx-view[aria-pressed="true"] { border-color: var(--cx-blue); background: var(--cx-blue); color: #fff; }
@@ -163,6 +167,11 @@
 .fides-cx-chip__x { font-size: 1.0625rem; line-height: 1; }
 
 .fides-cx .fides-cx-count { margin: 14px 0 12px; color: var(--cx-text); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; }
+@media (min-width: 1024px) {
+  /* The first KPI shows the number; the heading stays for screen readers and as a focus target. */
+  .fides-cx .fides-cx-count { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .fides-cx .fides-cx-controls { margin-bottom: 12px; }
+}
 .fides-cx-count:focus { outline: none; }
 .fides-cx-count:focus-visible { outline: 3px solid var(--cx-blue); }
 
@@ -194,8 +203,8 @@
 .fides-cx-card__title { margin: 0; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 750; overflow-wrap: anywhere; }
 .fides-cx-card__link { color: var(--cx-ink) !important; text-decoration: none; }
 .fides-cx-card__link::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
-.fides-cx-card__provider { margin: 6px 0 0; color: var(--cx-text); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; }
-.fides-cx-card__meta { margin: 6px 0 0; color: var(--cx-ink); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 600; }
+.fides-cx .fides-cx-card__provider { margin: 4px 0 0; color: var(--cx-text); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; }
+.fides-cx .fides-cx-card__meta { margin: 12px 0 0; color: var(--cx-ink); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 600; }
 .fides-cx-card__likes, .fides-cx-card__updated { display: none; margin: 0; color: var(--cx-text); font-size: 0.8125rem; }
 
 .fides-cx-card__logo, .fides-cx-hero__logo, .fides-cx-wallet__logo { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; border: 1px solid var(--cx-line); background: #fff; overflow: hidden; }
@@ -211,7 +220,7 @@
   .fides-cx-cards--list .fides-cx-card__logo { width: 44px; height: 44px; border-radius: 6px; }
   .fides-cx-cards--list .fides-cx-card__logo img { width: 34px; height: 34px; }
   .fides-cx-cards--list .fides-cx-card__body { flex: 1 1 auto; }
-  .fides-cx-cards--list .fides-cx-card__provider, .fides-cx-cards--list .fides-cx-card__meta { margin-top: 2px; }
+  .fides-cx .fides-cx-cards--list .fides-cx-card__provider, .fides-cx .fides-cx-cards--list .fides-cx-card__meta { margin-top: 2px; }
   .fides-cx-cards--list .fides-cx-card__likes, .fides-cx-cards--list .fides-cx-card__updated { display: block; white-space: nowrap; }
   .fides-cx-cards--list .fides-cx-card__updated { min-width: 96px; text-align: right; }
   .fides-cx-cards--list .fides-cx-card__link::after { border-radius: 0; }
@@ -289,8 +298,12 @@
   .fides-cx-hero__tools .fides-cx-tier p { position: absolute; right: 0; top: 100%; z-index: 5; width: 300px; padding: 12px; border: 1px solid var(--cx-line); border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(18, 33, 60, .12); }
 }
 
-.fides-cx-statusrow { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 12px; margin-top: 6px; }
-.fides-cx-statusrow .fides-cx-tier { flex: 1 1 auto; }
+.fides-cx-statusrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 6px; }
+.fides-cx-statusrow .fides-cx-tier { flex: 1 1 auto; min-width: 0; }
+/* Status left and like count right on one row; the preview note runs below on its own line. */
+.fides-cx .fides-cx-statusrow .fides-cx-likes { display: contents; }
+.fides-cx-statusrow .fides-cx-likes__count { flex: 0 0 auto; }
+.fides-cx-statusrow .fides-cx-likes__note { flex: 1 0 100%; text-align: right; }
 .fides-cx-statusrow .fides-cx-tier summary { min-height: 44px; font-size: 1rem; font-weight: 600; }
 .fides-cx-statusrow .fides-cx-tier[open] p { padding-bottom: 8px; }
 
@@ -344,6 +357,11 @@
 @media (max-width: 1023.98px) { .fides-cx-h2 { font-size: 1.3125rem; line-height: 1.75rem; } .fides-cx-h2--sub { font-size: 1.1875rem; } }
 .fides-cx-about__text .fides-ds-prose, .fides-cx-about__text .fides-ds-prose p { color: var(--cx-text); font-size: 1rem; line-height: 1.5625rem; }
 .fides-cx-media { margin-top: 24px; }
+/* Same proportions as a filled gallery stage, so sparse and rich records keep the same layout. */
+.fides-cx-media__empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; aspect-ratio: 16 / 9; padding: 16px; border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-soft); color: var(--cx-text); text-align: center; }
+.fides-cx-media__icon { color: var(--cx-text); margin-bottom: 4px; }
+.fides-cx-media__empty-title { margin: 0; color: var(--cx-ink); font-size: 0.9375rem; line-height: 1.25rem; font-weight: 700; }
+.fides-cx-media__empty p { margin: 0; font-size: 0.8125rem; line-height: 1.25rem; }
 .fides-cx-integrations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; padding: 16px; border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-soft); }
 @media (max-width: 479.98px) { .fides-cx-integrations { grid-template-columns: minmax(0, 1fr); } }
 .fides-cx-integration { min-width: 0; }
@@ -353,7 +371,12 @@
 .fides-cx-checks li { display: flex; align-items: center; gap: 7px; min-height: 20px; color: var(--cx-ink); font-size: 0.8125rem; line-height: 1.25rem; overflow-wrap: anywhere; }
 .fides-cx-checks__box { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 14px; height: 14px; border: 1px solid var(--cx-ok-line); border-radius: 3px; background: var(--cx-ok-bg); color: var(--cx-ok); font-size: 0.625rem; font-weight: 700; line-height: 1; }
 @media (min-width: 1024px) {
-  .fides-cx-about { display: grid; grid-template-columns: minmax(0, 590fr) minmax(0, 584fr); gap: 26px; align-items: start; }
+  .fides-cx-about { display: grid; grid-template-columns: minmax(0, 590fr) minmax(0, 584fr); gap: 26px; align-items: stretch; }
+  /* Short descriptions: the integrations panel sits at the bottom, level with the media area (Paper). */
+  .fides-cx-about__text { display: flex; flex-direction: column; gap: 14px; }
+  .fides-cx-about__text > * { margin-bottom: 0; }
+  .fides-cx-about__text .fides-cx-integrations { margin-top: auto; }
+  .fides-cx-about .fides-cx-media { align-self: start; }
   .fides-cx-about .fides-cx-media { margin-top: 0; }
 }
 
@@ -388,3 +411,7 @@
 .fides-cx-closing__title { margin: 0; color: var(--cx-ink); font-size: 1.25rem; line-height: 1.625rem; font-weight: 750; }
 .fides-cx-closing__date { margin: 4px 0 0; color: var(--cx-text); }
 .fides-cx-closing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; }
+
+/* Immediate feedback while new results load (no layout change, so nothing jumps). */
+.fides-cx[aria-busy="true"] [data-cx-swap="list"], .fides-cx[aria-busy="true"] [data-cx-swap="kpis"] { opacity: .55; transition: opacity .12s ease-out .06s; }
+@media (prefers-reduced-motion: reduce) { .fides-cx[aria-busy="true"] [data-cx-swap="list"], .fides-cx[aria-busy="true"] [data-cx-swap="kpis"] { transition: none; } }
