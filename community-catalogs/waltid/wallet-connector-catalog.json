@@ -88,7 +88,7 @@
     },
     {
       "id": "walt-id-issuer2",
-      "name": "walt.id Issuer2",
+      "name": "walt.id Issuer",
       "description": "Create, sign and deliver verifiable credentials through an API with support for OpenID4VCI 1.0, PID and electronic attestations of attributes.",
       "website": "https://walt.id/eidas2/issuer",
       "documentation": "https://docs.walt.id/community-stack/issuer2/getting-started",
@@ -115,7 +115,8 @@
       "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ]
+      ],
+      "catalogTier": "Community"
     },
     {
       "id": "walt-id-verifier2",
@@ -148,5 +149,6 @@
         "EUDI Wallet ARF"
       ]
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-06T19:07:13+00:00"
 }
