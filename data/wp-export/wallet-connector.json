@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-06T19:07:13+00:00",
+    "generatedAt": "2026-12-06T19:27:59+00:00",
     "entries": [
         {
             "itemId": "unicore",
@@ -98,6 +98,52 @@
             },
             "publishedAt": "2026-12-06 19:07:13",
             "updatedAt": "2026-12-06 19:07:13"
+        },
+        {
+            "itemId": "walt-id-verifier2",
+            "slug": "waltid",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:waltid",
+                "connectors": [
+                    {
+                        "id": "walt-id-verifier2",
+                        "name": "walt.id Verifier",
+                        "description": "Request and check credentials presented by identity wallets through a verifier API that supports OpenID4VP 1.0 and EUDI credential formats.",
+                        "website": "https://walt.id/eidas2/verifier",
+                        "documentation": "https://docs.walt.id/community-stack/verifier2/getting-started",
+                        "playgroundUrls": [
+                            "https://eudi-demo.walt.id/verify"
+                        ],
+                        "connectorFunctions": [
+                            "verifier"
+                        ],
+                        "deploymentModel": "on_premises",
+                        "openSource": true,
+                        "license": "Apache-2.0",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "backendIntegrations": [
+                            "rest_api"
+                        ],
+                        "managedService": false,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-06T19:27:59+00:00"
+            },
+            "publishedAt": "2026-12-06 19:27:59",
+            "updatedAt": "2026-12-06 19:27:59"
         }
     ]
 }
