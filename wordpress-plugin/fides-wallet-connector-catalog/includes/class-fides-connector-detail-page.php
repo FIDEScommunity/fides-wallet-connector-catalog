@@ -79,7 +79,6 @@ final class Fides_Connector_Detail_Page {
         $update_url  = Fides_Connector_Design::update_url($item);
         $explorer    = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/ecosystem-explorer/') : home_url('/ecosystem-explorer/');
         $likes       = Fides_Connector_Design::likes($id);
-        $status      = trim((string) ($item['status'] ?? ''));
         $learn       = Fides_Connector_Design::learn_url();
 
         $sections = array(
@@ -109,9 +108,8 @@ final class Fides_Connector_Detail_Page {
         <?php if ($kicker !== '') : ?>
           <p class="fides-cx-hero__provider"><?php echo esc_html($kicker); ?></p>
         <?php endif; ?>
-        <?php if ($status !== '' || Fides_Connector_Design::is_eudi($item)) : ?>
+        <?php if (Fides_Connector_Design::is_eudi($item)) : ?>
           <p class="fides-cx-hero__meta">
-            <?php if ($status !== '') : ?><span class="fides-cx-tag fides-cx-tag--status"><?php echo esc_html(Fides_Connector_Design::value_label($status)); ?></span><?php endif; ?>
             <?php if (Fides_Connector_Design::is_eudi($item)) : ?><span class="fides-cx-tag">EUDI Wallet Connector</span><?php echo self::info_button('EUDI Wallet Connector', 'EUDI Wallet Connector'); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php endif; ?>
           </p>
         <?php endif; ?>
@@ -176,14 +174,14 @@ final class Fides_Connector_Detail_Page {
       <section class="fides-cx-section" id="wallets" aria-labelledby="wallets-title">
         <h2 class="fides-cx-h2 fides-cx-h2--sub" id="wallets-title"><span>Compatible wallets</span><?php if ($wallets) : ?> <span aria-hidden="true">·</span> <span data-no-translation><?php echo esc_html((string) count($wallets)); ?></span><?php endif; ?></h2>
         <?php if ($wallets) : ?>
-          <p class="fides-cx-muted fides-cx-intro">Wallets the provider lists as working with this connector.</p>
+          <p class="fides-cx-muted fides-cx-lede">Wallets the provider lists as working with this connector.</p>
           <ul class="fides-cx-wallets">
             <?php foreach ($wallets as $wallet) : ?>
               <li><?php echo self::wallet_row($wallet); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
             <?php endforeach; ?>
           </ul>
         <?php else : ?>
-          <p class="fides-cx-muted fides-cx-intro"><?php echo esc_html(self::NOT_PROVIDED); ?></p>
+          <p class="fides-cx-muted fides-cx-lede"><?php echo esc_html(self::NOT_PROVIDED); ?></p>
         <?php endif; ?>
       </section>
 
@@ -325,7 +323,6 @@ final class Fides_Connector_Detail_Page {
         }
         $repo     = Fides_Connector_Design::http_url($item['repository'] ?? '');
         $deploy   = trim((string) ($item['deploymentModel'] ?? ''));
-        $status   = trim((string) ($item['status'] ?? ''));
         $country  = Fides_Connector_Design::country_label(Fides_Connector_Design::country_code($item));
         $pricing  = trim((string) ($item['pricing'] ?? ''));
 
@@ -338,7 +335,6 @@ final class Fides_Connector_Detail_Page {
                 self::term('Interoperability profiles', 'interopProfile')   => self::values_html($item, 'interoperabilityProfiles'),
             )),
             array('Product information', '', array(
-                'Status'           => $status !== '' ? esc_html(Fides_Connector_Design::value_label($status)) : '',
                 self::term('Deployment model', 'deploymentModel') => $deploy !== '' ? esc_html(Fides_Connector_Design::value_label($deploy)) : '',
                 self::term('Managed service', 'managedService')   => self::boolean($item['managedService'] ?? null),
                 self::term('Open source', 'openSource') => self::boolean($item['openSource'] ?? null),
@@ -464,8 +460,8 @@ final class Fides_Connector_Detail_Page {
 
     /**
      * Media per Paper: a main area plus a row of compact tiles that is always shown. Real items use the shared
-     * gallery contract (stage + .fides-ds-gallery__thumb), so selecting works through design-system.js; the remaining
-     * visible positions are neutral placeholders that are neither links nor focusable.
+     * gallery contract (stage + .fides-ds-gallery__thumb), so selecting works through design-system.js: one tile per
+     * item. Without media three neutral placeholders keep the row; they are neither links nor focusable.
      *
      * @param list<string> $images
      * @param list<array<string, string>> $videos
@@ -482,7 +478,7 @@ final class Fides_Connector_Detail_Page {
                 . '<span class="fides-ds-gallery__thumb-media">' . ($media['poster'] !== '' ? '<img src="' . esc_url($media['poster']) . '" alt="" loading="lazy" decoding="async">' : '') . '</span>'
                 . '<span class="fides-ds-visually-hidden">Show ' . esc_html($media['label']) . '</span></a></li>';
         }
-        for ($i = count($items); $i < self::MEDIA_TILES; $i++) {
+        for ($i = $items ? self::MEDIA_TILES : 0; $i < self::MEDIA_TILES; $i++) {
             $tiles .= '<li class="fides-cx-tile fides-cx-tile--empty" aria-hidden="true">' . self::ICON_IMAGE . '</li>';
         }
         $html = '<div class="fides-cx-media"><h3 class="fides-cx-h3">' . esc_html($title) . '</h3>';
