@@ -285,14 +285,16 @@ final class Fides_Connector_Detail_Page {
         $profiles = Fides_Connector_Design::strings($item, 'interoperabilityProfiles');
         $deploy   = trim((string) ($item['deploymentModel'] ?? ''));
         $rows     = array(
-            array('Capabilities', 'connectorFunctions', implode(' · ', Fides_Connector_Design::labels($item, 'connectorFunctions'))),
+            array('Capabilities', 'connectorFunctions', self::values_html($item, 'connectorFunctions', ' · ')),
             array('Deployment', 'deploymentModel', $deploy !== '' ? Fides_Connector_Design::value_label($deploy) : ''),
             array('Interoperability', 'interopProfile', implode(' · ', $profiles)),
         );
         $html = '';
         foreach ($rows as $row) {
             list($label, $key, $value) = $row;
-            $html .= '<div><dt>' . self::term($label, $key) . '</dt><dd>' . ($value !== '' ? esc_html($value) : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>') . '</dd></div>';
+            // Capabilities is already HTML (Issuer and Verifier open their own definitions, as in the old modal).
+            $value_html = $key === 'connectorFunctions' ? $value : esc_html($value);
+            $html .= '<div><dt>' . self::term($label, $key) . '</dt><dd>' . ($value !== '' ? $value_html : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>') . '</dd></div>';
         }
         return '<dl class="fides-cx-summary">' . $html . '</dl>';
     }
@@ -314,7 +316,7 @@ final class Fides_Connector_Detail_Page {
         foreach (self::INTEGRATION_OPTIONS[ $field ] as $value => $label) {
             $on    = in_array($value, $stated, true);
             $html .= '<li class="' . ($on ? 'is-provided' : 'is-empty') . '"><span class="fides-cx-checks__box" aria-hidden="true">' . ($on ? '✓' : '') . '</span>'
-                . '<span>' . esc_html($label) . '</span><span class="fides-ds-visually-hidden">' . ($on ? ' (provided)' : ' (not provided)') . '</span></li>';
+                . '<span>' . self::option_label($label) . '</span><span class="fides-ds-visually-hidden">' . ($on ? ' (provided)' : ' (not provided)') . '</span></li>';
         }
         return $html . '</ul>';
     }
@@ -398,8 +400,16 @@ final class Fides_Connector_Detail_Page {
         return '<span class="fides-cx-mark fides-cx-mark--yes"><span aria-hidden="true">✓</span> <span>' . esc_html($label) . '</span></span>';
     }
 
+    private const OPTION_VOCAB = array('RP intermediary' => 'Intermediary', 'EAA provider' => 'EAA Provider', 'QEAA provider' => 'QEAA Provider');
+
+    private static function option_label(string $label): string {
+        $key   = self::OPTION_VOCAB[ $label ] ?? $label;
+        $entry = Fides_Connector_Design::vocabulary($key);
+        return $entry ? Fides_DS_Glossary::term($label, $key, $entry) : esc_html($label);
+    }
+
     /** Comma-separated values; a value with a vocabulary definition becomes a glossary button (as in the old modal). */
-    private static function values_html(array $item, string $field): string {
+    private static function values_html(array $item, string $field, string $separator = ', '): string {
         $out = array();
         foreach (Fides_Connector_Design::strings($item, $field) as $raw) {
             $label = Fides_Connector_Design::value_label($raw);
@@ -407,7 +417,7 @@ final class Fides_Connector_Detail_Page {
             $key   = Fides_Connector_Design::vocabulary($raw) ? $raw : $label;
             $out[ $label ] = $entry ? Fides_DS_Glossary::term($label, $key, $entry) : esc_html($label);
         }
-        return implode(', ', $out);
+        return implode($separator, $out);
     }
 
     /** Only the (i) button, for a term that is shown as a tag or value. '' when the vocabulary has no definition. */
