@@ -236,6 +236,9 @@ final class Fides_Connector_Design {
         self::$likes          = null;
         self::$detail_page_id = null;
         self::$overview_url   = null;
+        if (class_exists('Fides_Connector_Page_Index')) {
+            Fides_Connector_Page_Index::reset();
+        }
     }
 
     /** True when the shared design system is loaded (tiles with the DS classes). */
@@ -289,29 +292,17 @@ final class Fides_Connector_Design {
 
     // ---------- Routing ----------
 
-    /** Published page with [fides_connector_detail]; 0 when the site has none (classic modal routing stays). */
+    /**
+     * Published page with [fides_connector_detail]; 0 when the site has none (classic modal routing stays).
+     * The filter fides_connector_detail_page_id may return a page ID (0 switches the record route off); otherwise the
+     * cached page index answers without searching post_content.
+     */
     public static function detail_page_id(): int {
         if (self::$detail_page_id !== null) {
             return self::$detail_page_id;
         }
-        self::$detail_page_id = 0;
         $filtered = apply_filters('fides_connector_detail_page_id', null);
-        if (is_int($filtered)) {
-            self::$detail_page_id = $filtered;
-            return self::$detail_page_id;
-        }
-        $pages = get_posts(array(
-            'post_type'        => 'page',
-            'post_status'      => 'publish',
-            's'                => '[fides_connector_detail',
-            'posts_per_page'   => 1,
-            'orderby'          => 'ID',
-            'order'            => 'ASC',
-            'suppress_filters' => true,
-        ));
-        if ($pages && $pages[0] instanceof WP_Post && has_shortcode((string) $pages[0]->post_content, 'fides_connector_detail')) {
-            self::$detail_page_id = (int) $pages[0]->ID;
-        }
+        self::$detail_page_id = is_int($filtered) ? $filtered : Fides_Connector_Page_Index::get('detail');
         return self::$detail_page_id;
     }
 
@@ -320,21 +311,8 @@ final class Fides_Connector_Design {
         if (self::$overview_url !== null) {
             return self::$overview_url;
         }
-        self::$overview_url = '';
-        $pages = get_posts(array(
-            'post_type'        => 'page',
-            'post_status'      => 'publish',
-            's'                => 'design="pilot"',
-            'posts_per_page'   => 50,
-            'suppress_filters' => true,
-        ));
-        foreach ($pages as $page) {
-            $content = $page instanceof WP_Post ? (string) $page->post_content : '';
-            if (has_shortcode($content, 'fides_wallet_connector_catalog') && strpos($content, 'design="pilot"') !== false) {
-                self::$overview_url = (string) get_permalink($page);
-                break;
-            }
-        }
+        $id = Fides_Connector_Page_Index::get('overview');
+        self::$overview_url = $id > 0 ? (string) get_permalink($id) : '';
         return self::$overview_url;
     }
 
@@ -365,17 +343,18 @@ final class Fides_Connector_Design {
      * (301), so every record has one address. An unknown id on /connector/{id}/ answers 404.
      */
     public static function redirect_to_detail_route(): void {
-        if (! is_singular() || self::detail_page_id() === 0) {
+        if (! is_singular()) {
             return;
         }
         $post = get_post();
         if (! $post instanceof WP_Post) {
             return;
         }
+        // Ordinary pages (Learn, other catalogs) stop here, before the record page is looked up.
         $content   = (string) $post->post_content;
         $is_detail = has_shortcode($content, 'fides_connector_detail');
         $is_list   = has_shortcode($content, 'fides_wallet_connector_catalog') && strpos($content, 'design="pilot"') !== false;
-        if (! $is_detail && ! $is_list) {
+        if ((! $is_detail && ! $is_list) || self::detail_page_id() === 0) {
             return;
         }
         $id = self::requested_id();
@@ -826,9 +805,10 @@ final class Fides_Connector_Design {
     }
 
     /**
-     * Options per group with counts that follow the other groups. Options with no result stay listed while selected.
+     * Options per group with counts that follow the other groups. An option with no result is hidden unless it is
+     * selected (EUDI options always show); hidden options stay in the markup so the browser can show them again.
      *
-     * @return array<string, list<array{value:string, label:string, count:int}>>
+     * @return array<string, list<array{value:string, label:string, count:int, hidden:bool}>>
      */
     public static function facets(array $items, array $state): array {
         $out = array();
@@ -857,10 +837,12 @@ final class Fides_Connector_Design {
             foreach (array_keys($all) as $value) {
                 $count    = (int) ($counts[ $value ] ?? 0);
                 $selected = in_array((string) $value, $state['filters'][ $group ], true);
-                if ($count === 0 && ! $selected && $group !== 'eudi') {
-                    continue;
-                }
-                $options[] = array('value' => (string) $value, 'label' => self::option_label($group, (string) $value), 'count' => $count);
+                $options[] = array(
+                    'value'  => (string) $value,
+                    'label'  => self::option_label($group, (string) $value),
+                    'count'  => $count,
+                    'hidden' => $count === 0 && ! $selected && $group !== 'eudi',
+                );
             }
             if (! isset(self::OPTION_LABELS[ $group ]) || $group === 'license') {
                 usort($options, static function ($a, $b) {
@@ -888,8 +870,11 @@ final class Fides_Connector_Design {
 
     /** @return list<array<string, mixed>> */
     public static function sort_items(array $items, array $state): array {
-        $sort  = $state['sort'];
-        $defer = $state['q'] === '' && self::active_count($state) === 0;
+        return self::sorted($items, $state['sort'], $state['q'] === '' && self::active_count($state) === 0);
+    }
+
+    /** $defer: records without a logo go last (Explore on the unfiltered list). */
+    private static function sorted(array $items, string $sort, bool $defer): array {
         usort($items, static function ($a, $b) use ($sort, $defer) {
             $name = strcasecmp((string) $a['name'], (string) $b['name']);
             if ($sort === 'rating') {
@@ -929,28 +914,43 @@ final class Fides_Connector_Design {
     }
 
     /**
-     * Compact filter index for the phone filter panel, so "Show N results" and the option counts can be computed
-     * from the draft selection in the browser with the same rules. Search and linked ids do not change inside the
-     * panel, so only the records that pass them are included.
+     * Filter index for the browser: the option counts of the phone panel and the instant desktop update are computed
+     * from it with the same rules as the server. Search and linked ids are applied here (records that fail them are
+     * left out), so the browser only filters, sorts and pages. Per record "_" holds the id, whether it has a logo
+     * (Explore puts those first on the unfiltered list) and its position in each sort order.
      *
-     * @return array{kinds:array<string, string>, items:list<array<string, list<string>>>}
+     * @return array{kinds:array<string, string>, q:string, ids:bool, pageSize:int, items:list<array<string, mixed>>}
      */
     public static function client_index(array $items, array $state): array {
         $base            = $state;
         $base['filters'] = array_fill_keys(array_keys(self::GROUPS), array());
-        $rows            = array();
-        foreach ($items as $item) {
-            if (! self::matches($item, $base)) {
-                continue;
+        $kept            = array_values(array_filter($items, static function ($item) use ($base) {
+            return self::matches($item, $base);
+        }));
+        $ranks = array();
+        foreach (array_keys(self::SORTS) as $sort) {
+            foreach (self::sorted($kept, $sort, false) as $pos => $item) {
+                $ranks[ (string) $item['id'] ][ $sort ] = $pos;
             }
+        }
+        $rows = array();
+        foreach ($kept as $item) {
+            $id     = (string) $item['id'];
             $values = array();
             foreach (array_keys(self::GROUPS) as $group) {
                 $values[ $group ] = self::group_values($item, $group);
             }
-            $rows[] = $values;
+            $values['_'] = array('id' => $id, 'logo' => self::logo($item) !== '', 'rank' => $ranks[ $id ]);
+            $rows[]      = $values;
         }
-        return array('kinds' => array_map(static function ($def) {
-            return $def['kind'];
-        }, self::GROUPS), 'items' => $rows);
+        return array(
+            'kinds'    => array_map(static function ($def) {
+                return $def['kind'];
+            }, self::GROUPS),
+            'q'        => $state['q'],
+            'ids'      => (bool) $state['ids'],
+            'pageSize' => self::PAGE_SIZE,
+            'items'    => $rows,
+        );
     }
 }

@@ -270,11 +270,40 @@ final class Fides_Connector_Overview {
 
     <p class="fides-ds-visually-hidden" aria-live="polite" data-cx-live></p>
     <span hidden data-cx-text-results>results</span><span hidden data-cx-text-result>result</span><span hidden data-cx-text-filters-applied>Filters applied.</span>
+    <?php if ($items) : ?>
     <script type="application/json" data-cx-index data-cx-swap="index" data-no-dynamic-translation><?php echo wp_json_encode($index); // phpcs:ignore WordPress.Security.EscapeOutput ?></script>
+    <?php echo self::client_templates($index); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+    <?php endif; ?>
   </div>
 </div>
         <?php
         return (string) ob_get_clean();
+    }
+
+    /**
+     * Inert markup the browser assembles results from without a request: one card per indexed record and the
+     * translatable pieces (count words, list head, range, paging edges, empty state) exactly as the server writes them.
+     */
+    private static function client_templates(array $index): string {
+        $cards = '';
+        foreach ($index['items'] as $row) {
+            $item = Fides_Connector_Design::find((string) $row['_']['id']);
+            if ($item) {
+                $cards .= '<li data-cx-card="' . esc_attr((string) $item['id']) . '">' . self::card($item, false) . '</li>';
+            }
+        }
+        return '<template data-cx-cards data-cx-swap="cards" data-no-dynamic-translation>' . $cards . '</template>'
+            . '<template data-cx-parts data-no-dynamic-translation>'
+            . '<span data-cx-part="one">wallet connector</span><span data-cx-part="many">wallet connectors</span>'
+            . '<li class="fides-cx-cards__head" aria-hidden="true" data-cx-part="head"><span></span><span>Name</span><span>Provider</span><span>Capabilities</span></li>'
+            . '<span data-cx-part="showing">Showing</span><span data-cx-part="of">of</span>'
+            . '<span data-cx-part="prev"><span aria-hidden="true">←</span> <span>Previous</span></span>'
+            . '<span data-cx-part="next"><span>Next</span> <span aria-hidden="true">→</span></span>'
+            . '<span data-cx-part="pages">Catalog pages</span>'
+            . '<div data-cx-part="empty"><h3 class="fides-cx-state__title">No wallet connectors match your search and filters.</h3><p>Try another search term or remove a filter.</p></div>'
+            . '<a class="fides-cx-btn fides-cx-btn--outline" data-cx-part="reset">Clear search and filters</a>'
+            . '<span data-cx-part="remove"> (remove filter)</span>'
+            . '</template>';
     }
 
     /** Compact "Learn more" block (shared by overview and record page). */
@@ -333,7 +362,10 @@ final class Fides_Connector_Overview {
             }
             $selected = $state['filters'][ $group ];
             $open     = $selected || in_array($group, array('eudi', 'capability', 'deployment', 'service'), true);
-            $html    .= '<details class="fides-cx-group"' . ($open ? ' open' : '') . ' data-cx-group="' . esc_attr($group) . '">'
+            $empty    = ! array_filter($facets[ $group ], static function ($option) {
+                return ! $option['hidden'];
+            });
+            $html    .= '<details class="fides-cx-group"' . ($open ? ' open' : '') . ($empty ? ' hidden' : '') . ' data-cx-group="' . esc_attr($group) . '">'
                 . '<summary class="fides-cx-group__title"><span>' . esc_html($def['label']) . '</span>'
                 . '<span class="fides-cx-group__dot"' . ($selected ? '' : ' hidden') . ' aria-hidden="true"></span>' . self::ICON_CHEVRON . '</summary>'
                 . '<fieldset class="fides-cx-group__options"><legend class="fides-ds-visually-hidden">' . esc_html($def['label']) . '</legend>';
@@ -343,7 +375,7 @@ final class Fides_Connector_Overview {
             }
             foreach ($facets[ $group ] as $option) {
                 $checked = in_array($option['value'], $selected, true);
-                $html   .= '<label class="fides-cx-option">'
+                $html   .= '<label class="fides-cx-option"' . ($option['hidden'] ? ' hidden' : '') . '>'
                     . '<input type="checkbox" name="' . esc_attr($group) . '[]" value="' . esc_attr($option['value']) . '"' . checked($checked, true, false) . ' data-cx-filter="' . esc_attr($group) . '">'
                     . '<span class="fides-cx-option__label">' . esc_html($option['label']) . '</span>'
                     . '<span class="fides-cx-option__count" data-cx-option-count><span data-no-translation>' . esc_html((string) $option['count']) . '</span></span>'

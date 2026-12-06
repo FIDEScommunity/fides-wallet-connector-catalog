@@ -3,8 +3,10 @@
  *
  * The overview is a server-rendered GET form. This script only improves it:
  *  - 1024px and wider: a sidebar choice, a chip, Clear, the sort select, the view toggle or paging updates the results
- *    at once without a page load (fetch + region swap + history), keeping scroll position and focus; the result count
- *    is announced in a live region. Without fetch it falls back to a normal GET.
+ *    at once without a page load, keeping scroll position and focus; the result count is announced in a live region.
+ *    Filters, sort, view and paging are applied in the browser from the embedded index and card templates (same rules
+ *    as the server, see renderLocal); a new search term or linked connectors fetch the overview as HTML and swap the
+ *    result regions. Without fetch it falls back to a normal GET.
  *  - Below 1024px: the sidebar is a modal filter panel with draft choices. "Show N results" applies them, Close and
  *    Escape restore the choices from before opening, "Clear all" clears every draft choice (the default EUDI filter too). N and the
  *    option counts are computed from the embedded index with the same rules as the server; only "Show N results"
@@ -127,15 +129,14 @@
       }
     }
 
-    /** Clean URL: default values left out, groups comma-joined (same model as url_for on the server). */
-    function targetUrl() {
+    var basePath = form.getAttribute("action").split("?")[0];
+
+    /** Clean URL for a state: default values left out, groups comma-joined (same model as url_for on the server). */
+    function urlFor(st) {
       var params = new URLSearchParams();
-      var data = new FormData(form);
-      var q = (data.get("q") || "").toString().trim();
-      if (q) params.set("q", q);
-      var sel = selection();
-      Object.keys(sel).forEach(function (group) {
-        var values = sel[group];
+      if (st.q) params.set("q", st.q);
+      Object.keys(st.sel).forEach(function (group) {
+        var values = st.sel[group];
         if (group === "eudi") {
           if (values.length === 1 && values[0] === "eudi") return;
           params.set(group, values.length ? values.join(",") : "none");
@@ -143,13 +144,28 @@
           params.set(group, values.join(","));
         }
       });
-      var ids = data.get("connectors");
-      if (ids) params.set("connectors", ids.toString());
-      var sort = (data.get("sort") || "explore").toString();
-      if (sort !== "explore") params.set("sort", sort);
-      if (data.get("view") === "list") params.set("view", "list");
+      if (st.ids) params.set("connectors", st.ids);
+      if (st.sort !== "explore") params.set("sort", st.sort);
+      if (st.view === "list") params.set("view", "list");
+      if (st.page > 1) params.set("catalog_page", String(st.page));
       var query = params.toString().replace(/%2C/g, ",");
-      return form.getAttribute("action").split("?")[0] + (query ? "?" + query : "");
+      return basePath + (query ? "?" + query : "");
+    }
+
+    function formState(page) {
+      var data = new FormData(form);
+      return {
+        q: (data.get("q") || "").toString().trim(),
+        sel: selection(),
+        ids: (data.get("connectors") || "").toString(),
+        sort: (data.get("sort") || "explore").toString(),
+        view: data.get("view") === "list" ? "list" : "grid",
+        page: Math.max(1, parseInt(page, 10) || 1)
+      };
+    }
+
+    function targetUrl() {
+      return urlFor(formState(1));
     }
 
     var seq = 0;
@@ -249,14 +265,266 @@
      */
     function update(opts) {
       opts = opts || {};
-      var url = targetUrl();
-      if (opts.page && opts.page !== "1") url += (url.indexOf("?") === -1 ? "?" : "&") + "catalog_page=" + opts.page;
-      if (!window.fetch || !window.DOMParser || !window.history.pushState) {
+      var st = formState(opts.page);
+      var url = urlFor(st);
+      if (!window.history.pushState || (!window.fetch && !canRenderLocal(st))) {
         window.location.assign(url);
         return;
       }
       if (url !== location.pathname + location.search && url !== location.href) window.history.pushState({ cx: 1 }, "", url);
-      load(url, opts);
+      if (canRenderLocal(st)) renderLocal(st, opts);
+      else if (window.fetch && window.DOMParser) load(url, opts);
+      else window.location.assign(url);
+    }
+
+    /* After an update: focus when the focused control went away, scroll for paging, announce the count. */
+    function settle(opts, active) {
+      if ((!active || active === document.body || !root.contains(active) || !visible(active)) && opts.focus) {
+        var target = typeof opts.focus === "function" ? opts.focus() : opts.focus;
+        if (target && visible(target)) target.focus({ preventScroll: true });
+        else root.querySelector("[data-cx-count]").focus({ preventScroll: true });
+      }
+      if (opts.scrollToResults) {
+        var top = root.querySelector(".fides-cx-results");
+        var y = top ? top.getBoundingClientRect().top : 0;
+        if (y < 0) window.scrollTo({ top: window.scrollY + y - 16, behavior: "instant" });
+      }
+      announce();
+    }
+
+    /* ---------- Results rendered in the browser (mirror of Fides_Connector_Overview::render) ---------- */
+
+    var cardsTpl = root.querySelector("[data-cx-cards]");
+    var partsTpl = root.querySelector("[data-cx-parts]");
+
+    function part(name) {
+      return partsTpl && partsTpl.content ? partsTpl.content.querySelector('[data-cx-part="' + name + '"]') : null;
+    }
+
+    function esc(text) {
+      return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* Only filters, sort, view and page change: search and linked ids stay as indexed by the server. */
+    function canRenderLocal(st) {
+      return !!(cardsTpl && cardsTpl.content && part("many") && index.items && index.pageSize)
+        && typeof index.q === "string" && !index.ids && !st.ids && st.q === index.q;
+    }
+
+    function countOf(sel, skip, group, value) {
+      return index.items.filter(function (values) {
+        return matches(values, sel, skip) && (values[group] || []).indexOf(value) !== -1;
+      }).length;
+    }
+
+    function pagination(st, page, pages) {
+      if (pages < 2) return "";
+      function link(target) {
+        return esc(urlFor({ q: st.q, sel: st.sel, ids: "", sort: st.sort, view: st.view, page: target }));
+      }
+      var html = '<nav class="fides-cx-pagination" aria-label="' + esc(part("pages").textContent) + '"><ul>';
+      if (page > 1) html += '<li><a class="fides-cx-pagination__edge" href="' + link(page - 1) + '" rel="prev">' + part("prev").innerHTML + "</a></li>";
+      var numbers = [1, page - 1, page, page + 1, pages].filter(function (n, i, all) {
+        return n >= 1 && n <= pages && all.indexOf(n) === i;
+      }).sort(function (a, b) { return a - b; });
+      var last = 0;
+      numbers.forEach(function (n) {
+        if (last && n > last + 1) html += '<li class="fides-cx-pagination__gap" aria-hidden="true">…</li>';
+        html += n === page
+          ? '<li><span class="fides-cx-pagination__page is-current" aria-current="page" data-no-translation>' + n + "</span></li>"
+          : '<li><a class="fides-cx-pagination__page" href="' + link(n) + '" data-no-translation>' + n + "</a></li>";
+        last = n;
+      });
+      if (page < pages) html += '<li><a class="fides-cx-pagination__edge" href="' + link(page + 1) + '" rel="next">' + part("next").innerHTML + "</a></li>";
+      return html + "</ul></nav>";
+    }
+
+    function swap(name, html, hidden) {
+      var el = root.querySelector('[data-cx-swap="' + name + '"]');
+      if (!el) return;
+      el.innerHTML = html;
+      el.hidden = !!hidden;
+    }
+
+    function renderLocal(st, opts) {
+      seq++;
+      if (pending) pending.abort();
+      pending = null;
+      root.removeAttribute("aria-busy");
+      var active = document.activeElement;
+      var sel = st.sel;
+      var activeCount = 0;
+      Object.keys(sel).forEach(function (g) { activeCount += sel[g].length; });
+      var defer = st.q === "" && activeCount === 0;
+      var sort = st.sort;
+      var rows = index.items.filter(function (values) { return matches(values, sel, ""); });
+      rows.sort(function (a, b) {
+        if (defer && sort === "explore") {
+          var logo = (a._.logo ? 0 : 1) - (b._.logo ? 0 : 1);
+          if (logo !== 0) return logo;
+        }
+        return a._.rank[sort] - b._.rank[sort];
+      });
+      var size = index.pageSize;
+      var total = rows.length;
+      var pages = Math.max(1, Math.ceil(total / size));
+      var page = Math.min(st.page, pages);
+      var shown = rows.slice((page - 1) * size, page * size);
+
+      /* Results list, range and paging */
+      var list = "";
+      if (shown.length) {
+        list += '<ul class="fides-cx-cards' + (st.view === "list" ? " fides-cx-cards--list" : "") + '" data-cx-results>';
+        if (st.view === "list") {
+          var head = part("head").cloneNode(true);
+          head.removeAttribute("data-cx-part");
+          list += head.outerHTML;
+        }
+        shown.forEach(function (values, pos) {
+          var tpl = cardsTpl.content.querySelector('[data-cx-card="' + values._.id.replace(/"/g, "") + '"]');
+          if (!tpl) return;
+          var html = tpl.innerHTML;
+          if (pos < 6) html = html.replace('loading="lazy"', 'loading="eager"');
+          list += "<li>" + html + "</li>";
+        });
+        list += '</ul><div class="fides-cx-pager"><p class="fides-cx-range"><span>' + esc(part("showing").textContent) + '</span> <span data-no-translation>'
+          + ((page - 1) * size + 1) + "–" + ((page - 1) * size + shown.length) + '</span> <span>' + esc(part("of").textContent) + '</span> <span data-no-translation>' + total + "</span></p>"
+          + pagination(st, page, pages) + "</div>";
+      } else {
+        list += '<div class="fides-cx-state" role="status">' + part("empty").innerHTML;
+        if (activeCount > 0 || st.q !== "") {
+          var reset = { q: "", sel: {}, ids: "", sort: sort, view: st.view, page: 1 };
+          Object.keys(sel).forEach(function (g) { reset.sel[g] = []; });
+          list += '<p><a class="fides-cx-btn fides-cx-btn--outline" href="' + esc(urlFor(reset)) + '" data-cx-reset>' + esc(part("reset").textContent) + "</a></p>";
+        }
+        list += "</div>";
+      }
+      swap("list", list, false);
+
+      /* Count, KPIs (only total and countries are shown, see Fides_Connector_Design::metrics) */
+      swap("count", '<span data-no-translation>' + total + '</span> <span>' + esc(part(total === 1 ? "one" : "many").textContent) + "</span>", false);
+      var kpis = root.querySelectorAll('[data-cx-swap="kpis"] .fides-cx-kpis__value');
+      if (kpis.length) {
+        var countries = {};
+        rows.forEach(function (values) { (values.country || []).forEach(function (c) { countries[c] = true; }); });
+        kpis[0].textContent = String(total);
+        kpis[kpis.length - 1].textContent = String(Object.keys(countries).length);
+      }
+
+      /* Sidebar: option counts and visibility, group dots, badge, Clear */
+      var badgeLabel = form.querySelector("[data-cx-active-badge] .fides-ds-visually-hidden");
+      Array.prototype.forEach.call(form.querySelectorAll("[data-cx-group]"), function (groupEl) {
+        var group = groupEl.getAttribute("data-cx-group");
+        var any = false;
+        Array.prototype.forEach.call(groupEl.querySelectorAll("input[data-cx-filter]"), function (box) {
+          var n = countOf(sel, group, group, box.value);
+          var label = box.closest(".fides-cx-option");
+          var count = label.querySelector("[data-cx-option-count] span");
+          if (count) count.textContent = String(n);
+          label.hidden = n === 0 && !box.checked && group !== "eudi";
+          if (!label.hidden) any = true;
+        });
+        groupEl.hidden = !any;
+        var dot = groupEl.querySelector(".fides-cx-group__dot");
+        if (dot) dot.hidden = !groupEl.querySelector("input[data-cx-filter]:checked");
+      });
+      var badge = form.querySelector("[data-cx-active-badge]");
+      if (badge) {
+        badge.hidden = activeCount === 0;
+        badge.querySelector("span").textContent = String(activeCount);
+      }
+      var clear = form.querySelector("[data-cx-clear]");
+      if (clear) {
+        var cleared = { q: st.q, sel: {}, ids: "", sort: sort, view: st.view, page: 1 };
+        Object.keys(sel).forEach(function (g) { cleared.sel[g] = []; });
+        clear.hidden = activeCount === 0;
+        clear.setAttribute("href", urlFor(cleared));
+      }
+
+      /* Chips */
+      var chips = "";
+      Object.keys(sel).forEach(function (group) {
+        sel[group].forEach(function (value) {
+          var box = form.querySelector('input[data-cx-filter="' + group + '"][value="' + value.replace(/"/g, "") + '"]');
+          var label = box ? box.closest(".fides-cx-option").querySelector(".fides-cx-option__label").textContent : value;
+          var legend = box ? box.closest("fieldset").querySelector("legend").textContent : group;
+          var next = { q: st.q, sel: {}, ids: "", sort: sort, view: st.view, page: 1 };
+          Object.keys(sel).forEach(function (g) {
+            next.sel[g] = g === group ? sel[g].filter(function (v) { return v !== value; }) : sel[g];
+          });
+          chips += '<li><a class="fides-cx-chip" href="' + esc(urlFor(next)) + '" data-cx-chip="' + esc(group + ":" + value) + '"><span>'
+            + (group === "eudi" ? esc(label) : "<span>" + esc(legend) + "</span>: <span>" + esc(label) + "</span>")
+            + '</span><span aria-hidden="true" class="fides-cx-chip__x">×</span><span class="fides-ds-visually-hidden">' + esc(part("remove").textContent) + "</span></a></li>";
+        });
+      });
+      swap("chips", chips, chips === "");
+
+      /* Phone bar and sort sheet */
+      swap("mobile-active", activeCount > 0
+        ? '<span aria-hidden="true">·</span> <span data-no-translation>' + activeCount + '</span><span class="fides-ds-visually-hidden">' + esc(badgeLabel ? badgeLabel.textContent : " active") + "</span>"
+        : "", false);
+      var sortOption = sortField && sortField.querySelector('option[value="' + sort + '"]');
+      swap("mobile-sort", esc(sortOption ? sortOption.textContent : sort), false);
+      var check = root.querySelector('[data-cx-swap="sheet"] svg');
+      Array.prototype.forEach.call(root.querySelectorAll("[data-cx-sort-option]"), function (link) {
+        var value = link.getAttribute("data-cx-sort-option");
+        var current = value === sort;
+        link.setAttribute("href", urlFor({ q: st.q, sel: sel, ids: "", sort: value, view: st.view, page: 1 }));
+        link.classList.toggle("is-current", current);
+        if (current) {
+          link.setAttribute("aria-current", "true");
+          if (check) link.appendChild(check);
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+      logoFallbacks(root);
+      settle(opts, active);
+    }
+
+    /* Brings the form in line with a URL; false when the URL needs the server (search, linked ids, unknown values). */
+    function applyUrl(href) {
+      var url = new URL(href, location.href);
+      var params = url.searchParams;
+      if (params.has("connectors") || (params.get("q") || "").trim() !== index.q) return null;
+      var boxes = checkboxes();
+      var known = {};
+      boxes.forEach(function (box) { known[box.getAttribute("data-cx-filter") + ":" + box.value] = true; });
+      var wanted = {};
+      var ok = true;
+      Object.keys(index.kinds || {}).forEach(function (group) {
+        if (!params.has(group)) {
+          wanted[group] = group === "eudi" ? ["eudi"] : [];
+          return;
+        }
+        wanted[group] = params.get(group).split(",").map(function (v) { return v.trim(); }).filter(function (v) { return v && v !== "none"; });
+        wanted[group].forEach(function (v) { if (!known[group + ":" + v]) ok = false; });
+      });
+      var sort = params.get("sort") || "explore";
+      if (!ok || !sortField || !sortField.querySelector('option[value="' + sort.replace(/"/g, "") + '"]')) return null;
+      var page = parseInt(params.get("catalog_page") || "1", 10);
+      var st = { q: index.q, sel: {}, ids: "", sort: sort, view: params.get("view") === "list" ? "list" : "grid", page: page > 0 ? page : 1 };
+      boxes.forEach(function (box) {
+        var group = box.getAttribute("data-cx-filter");
+        st.sel[group] = st.sel[group] || [];
+        if (wanted[group].indexOf(box.value) !== -1) st.sel[group].push(box.value);
+      });
+      /* Same address back (value order included), otherwise the server decides. */
+      var canon = new URL(urlFor(st), location.href).searchParams.toString();
+      if (canon !== new URLSearchParams(url.search.replace(/%2C/gi, ",")).toString()) return null;
+      boxes.forEach(function (box) { box.checked = st.sel[box.getAttribute("data-cx-filter")].indexOf(box.value) !== -1; });
+      sortField.value = sort;
+      var view = form.querySelector("[data-cx-view-input]");
+      if (view) {
+        view.value = st.view;
+        view.disabled = st.view !== "list";
+      }
+      Array.prototype.forEach.call(form.querySelectorAll("[data-cx-view]"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-cx-view") === st.view ? "true" : "false");
+      });
+      var search = form.querySelector("#fides-cx-search-input");
+      if (search) search.value = st.q;
+      return st;
     }
 
     function load(url, opts) {
@@ -278,17 +546,7 @@
           syncControls(doc);
           root.removeAttribute("aria-busy");
           pending = null;
-          if ((!active || active === document.body || !root.contains(active) || !visible(active)) && opts.focus) {
-            var target = typeof opts.focus === "function" ? opts.focus() : opts.focus;
-            if (target && visible(target)) target.focus({ preventScroll: true });
-            else root.querySelector("[data-cx-count]").focus({ preventScroll: true });
-          }
-          if (opts.scrollToResults) {
-            var top = root.querySelector(".fides-cx-results");
-            var y = top ? top.getBoundingClientRect().top : 0;
-            if (y < 0) window.scrollTo({ top: window.scrollY + y - 16, behavior: "instant" });
-          }
-          announce();
+          settle(opts, active);
         })
         .catch(function (error) {
           if (mine !== seq || (error && error.name === "AbortError")) return;
@@ -297,7 +555,10 @@
     }
 
     window.addEventListener("popstate", function () {
-      if (location.pathname === form.getAttribute("action").split("?")[0].replace(/^https?:\/\/[^/]+/, "")) load(location.href, {});
+      if (location.pathname !== basePath.replace(/^https?:\/\/[^/]+/, "")) return;
+      var st = applyUrl(location.href);
+      if (st && canRenderLocal(st)) renderLocal(st, {});
+      else load(location.href, {});
     });
 
     function resetFilters(clearSearch) {

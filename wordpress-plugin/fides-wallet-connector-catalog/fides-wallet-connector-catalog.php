@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Wallet Connector Catalog
  * Description: Searchable catalog of issuer and verifier wallet connector products with shared SSR, SEO, and modal support, plus submit/update forms ([fides_wallet_connector_submit_form], [fides_wallet_connector_update_form]) backed by the shared submission core.
- * Version: 1.4.0-pilot.1
+ * Version: 1.4.0-pilot.2
  * Author: FIDES Community
  * License: Apache-2.0
  * Text Domain: fides-wallet-connector-catalog
@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_WALLET_CONNECTOR_CATALOG_VERSION', '1.4.0-pilot.1');
+define('FIDES_WALLET_CONNECTOR_CATALOG_VERSION', '1.4.0-pilot.2');
 define('FIDES_WALLET_CONNECTOR_CATALOG_DIR', plugin_dir_path(__FILE__));
 define('FIDES_WALLET_CONNECTOR_CATALOG_URL', plugin_dir_url(__FILE__));
 
@@ -28,10 +28,12 @@ require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-c
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-tier.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-submission-adapter.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-wallet-connector-catalog-submission-forms.php';
+require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-connector-page-index.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-connector-design.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-connector-overview.php';
 require_once FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'includes/class-fides-connector-detail-page.php';
 Fides_Wallet_Connector_Catalog_SSR::bootstrap();
+Fides_Connector_Page_Index::bootstrap();
 Fides_Connector_Design::bootstrap();
 Fides_Connector_Detail_Page::bootstrap();
 Fides_Wallet_Connector_Catalog_Submission_Adapter::bootstrap();
