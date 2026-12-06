@@ -23,6 +23,7 @@ if (! defined('ABSPATH')) {
 final class Fides_Connector_Detail_Page {
 
     private const NOT_PROVIDED = 'Not provided';
+    private const MEDIA_TILES  = 3;
     private const ICON_IMAGE = '<svg class="fides-cx-media__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
     private const ICON_SHARE   = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
     private const ICON_EDIT    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
@@ -61,6 +62,7 @@ final class Fides_Connector_Detail_Page {
 
     /** @param array<string, mixed> $item */
     public static function render(array $item, string $listing_url): string {
+        $item        = (array) apply_filters('fides_connector_detail_item', $item);
         $id          = (string) $item['id'];
         $name        = (string) $item['name'];
         $provider    = Fides_Connector_Design::provider($item);
@@ -160,20 +162,7 @@ final class Fides_Connector_Detail_Page {
           </div>
         </div>
 
-        <?php $media_title = Fides_DS_Gallery::title(count($images), count($videos)); ?>
-        <div class="fides-cx-media">
-          <?php if ($images || $videos) : ?>
-            <h3 class="fides-cx-h3"><?php echo esc_html($media_title); ?></h3>
-            <?php echo Fides_DS_Gallery::render(Fides_DS_Gallery::items($images, $videos), $media_title); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-          <?php else : ?>
-            <h3 class="fides-cx-h3">Media</h3>
-            <div class="fides-cx-media__empty">
-              <?php echo self::ICON_IMAGE; // phpcs:ignore WordPress.Security.EscapeOutput ?>
-              <p>No videos or images provided yet.</p>
-            </div>
-            <div class="fides-cx-media__reserve" aria-hidden="true"></div>
-          <?php endif; ?>
-        </div>
+        <?php echo self::media_html($images, $videos); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         </div>
 
         <?php if ($learn !== '') : ?>
@@ -187,14 +176,14 @@ final class Fides_Connector_Detail_Page {
       <section class="fides-cx-section" id="wallets" aria-labelledby="wallets-title">
         <h2 class="fides-cx-h2 fides-cx-h2--sub" id="wallets-title"><span>Compatible wallets</span><?php if ($wallets) : ?> <span aria-hidden="true">·</span> <span data-no-translation><?php echo esc_html((string) count($wallets)); ?></span><?php endif; ?></h2>
         <?php if ($wallets) : ?>
-          <p class="fides-cx-muted">Wallets the provider lists as working with this connector.</p>
+          <p class="fides-cx-muted fides-cx-intro">Wallets the provider lists as working with this connector.</p>
           <ul class="fides-cx-wallets">
             <?php foreach ($wallets as $wallet) : ?>
               <li><?php echo self::wallet_row($wallet); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
             <?php endforeach; ?>
           </ul>
         <?php else : ?>
-          <p class="fides-cx-muted"><?php echo esc_html(self::NOT_PROVIDED); ?></p>
+          <p class="fides-cx-muted fides-cx-intro"><?php echo esc_html(self::NOT_PROVIDED); ?></p>
         <?php endif; ?>
       </section>
 
@@ -471,6 +460,40 @@ final class Fides_Connector_Detail_Page {
             . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name fides-relation-card__title">' . esc_html($wallet['name']) . '</span>'
             . ($wallet['provider'] !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($wallet['provider']) . '</span>' : '')
             . '</span><span class="fides-cx-wallet__arrow fides-relation-card__arrow" aria-hidden="true">→</span></a>';
+    }
+
+    /**
+     * Media per Paper: a main area plus a row of compact tiles that is always shown. Real items use the shared
+     * gallery contract (stage + .fides-ds-gallery__thumb), so selecting works through design-system.js; the remaining
+     * visible positions are neutral placeholders that are neither links nor focusable.
+     *
+     * @param list<string> $images
+     * @param list<array<string, string>> $videos
+     */
+    private static function media_html(array $images, array $videos): string {
+        $items = Fides_DS_Gallery::items($images, $videos);
+        $title = $items ? Fides_DS_Gallery::title(count($images), count($videos)) : 'Media';
+        $tiles = '';
+        foreach ($items as $index => $media) {
+            $tiles .= '<li><a class="fides-ds-gallery__thumb fides-cx-tile" href="' . esc_url($media['url']) . '" data-kind="' . esc_attr($media['kind']) . '"'
+                . ' data-label="' . esc_attr($media['label']) . '" data-poster="' . esc_url($media['poster']) . '"'
+                . ' data-embed="' . esc_url($media['embed']) . '" data-provider="' . esc_attr($media['provider']) . '"'
+                . ($index === 0 ? ' aria-current="true"' : '') . '>'
+                . '<span class="fides-ds-gallery__thumb-media">' . ($media['poster'] !== '' ? '<img src="' . esc_url($media['poster']) . '" alt="" loading="lazy" decoding="async">' : '') . '</span>'
+                . '<span class="fides-ds-visually-hidden">Show ' . esc_html($media['label']) . '</span></a></li>';
+        }
+        for ($i = count($items); $i < self::MEDIA_TILES; $i++) {
+            $tiles .= '<li class="fides-cx-tile fides-cx-tile--empty" aria-hidden="true">' . self::ICON_IMAGE . '</li>';
+        }
+        $html = '<div class="fides-cx-media"><h3 class="fides-cx-h3">' . esc_html($title) . '</h3>';
+        if ($items) {
+            $html .= '<div class="fides-ds-gallery fides-cx-gallery" data-fides-ds-gallery>'
+                . '<div class="fides-ds-gallery__stage" aria-live="polite">' . Fides_DS_Gallery::stage_html($items[0]) . '</div>';
+        } else {
+            $html .= '<div class="fides-cx-gallery"><div class="fides-cx-media__empty">' . self::ICON_IMAGE . '<p>No videos or images provided yet.</p></div>';
+        }
+        $list_label = $items ? ' aria-label="' . esc_attr($title) . '"' : ' aria-hidden="true"';
+        return $html . '<ul class="fides-ds-gallery__strip fides-cx-tiles"' . $list_label . '>' . $tiles . '</ul></div></div>';
     }
 
     /** @return list<string> */

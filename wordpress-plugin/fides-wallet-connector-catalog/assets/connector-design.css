@@ -441,12 +441,9 @@
 .fides-cx-spec > .fides-cx-checks { padding-top: 6px; border-top: 1px solid var(--cx-line); display: flex; flex-wrap: wrap; gap: 4px 16px; }
 @media (max-width: 1023.98px) { .fides-cx .fides-cx-group__options { padding-bottom: 16px; } }
 
-/* Missing media: a compact row for the thumbnail strip a gallery of several items would show. */
-.fides-cx-media__reserve { height: calc(12px + 56px); }
 @media (max-width: 1023.98px) {
   /* Phone: a short empty state, only a compact row kept for possible thumbnails. */
   .fides-cx .fides-cx-media__empty { aspect-ratio: auto; min-height: 112px; }
-  .fides-cx-media__reserve { height: 12px; }
 }
 
 /* Description: clamped to the media area by connector-design.js; without JS the full text shows. */
@@ -493,3 +490,29 @@
   .fides-cx .fides-cx-about .fides-cx-media { order: 2; margin-top: 0; }
   .fides-cx .fides-cx-about .fides-cx-integrations { order: 3; margin-top: 0; }
 }
+
+/* Compatible wallets and other relation cards: only the card title underlines, never the line beneath it. */
+.fides-cx .fides-relation-card, .fides-cx .fides-relation-card:hover, .fides-cx .fides-relation-card:focus, .fides-cx .fides-relation-card:focus-visible { text-decoration: none !important; }
+.fides-cx .fides-relation-card .fides-cx-wallet__provider { text-decoration: none !important; }
+
+/* Supporting sentence under a section heading: below the heading and card names, like the explanatory text in Learn. */
+.fides-cx .fides-cx-intro { margin: 4px 0 0; font-size: 0.875rem; line-height: 1.375rem; }
+
+/* Glossary terms on the connector page: a clearer dashed underline that still reads differently from links. */
+.fides-ds.fides-cx .fides-ds-term { border-bottom: 1.5px dashed color-mix(in srgb, currentColor 70%, transparent); padding-bottom: 1px; }
+.fides-ds.fides-cx .fides-ds-term:hover { border-bottom-style: solid; border-bottom-color: var(--fides-ds-link, #0B4F9C); color: var(--fides-ds-link, #0B4F9C); }
+.fides-ds.fides-cx .fides-ds-term:focus-visible { outline: 2px solid var(--fides-ds-link, #0B4F9C); outline-offset: 2px; border-bottom-style: solid; }
+
+/* Media tiles (Paper): 118 x 55px with 10px gaps, always visible below the main area; placeholders stay neutral. */
+.fides-cx .fides-cx-tiles { display: flex; flex-wrap: nowrap; gap: 10px; margin: 10px -4px 0; padding: 4px; overflow-x: auto; list-style: none; }
+.fides-cx .fides-cx-tiles > li { flex: 0 1 118px; min-width: 76px; }
+.fides-cx .fides-cx-tile { display: flex; align-items: center; justify-content: center; width: 100%; height: 55px; padding: 0; border: 1px solid var(--cx-line); border-radius: 6px; overflow: hidden; }
+.fides-cx a.fides-cx-tile { position: relative; background: #17365E; }
+.fides-cx a.fides-cx-tile .fides-ds-gallery__thumb-media { width: 100%; height: 100%; background: transparent; }
+.fides-cx a.fides-cx-tile .fides-ds-gallery__thumb-media img { object-fit: cover; }
+.fides-cx a.fides-cx-tile[aria-current="true"] { border: 2px solid var(--fides-ds-link, #0A6EF3); }
+.fides-cx a.fides-cx-tile:hover { border-color: var(--fides-ds-link, #0A6EF3); }
+.fides-cx a.fides-cx-tile:focus-visible { outline: 2px solid var(--fides-ds-link, #0B4F9C); outline-offset: 2px; }
+.fides-cx .fides-cx-tile--empty { background: var(--cx-soft, #EBF2FC); color: #6885AD; }
+.fides-cx .fides-cx-tile--empty .fides-cx-media__icon { margin: 0; color: inherit; }
+.fides-cx .fides-cx-gallery .fides-ds-gallery__stage { border-radius: 8px; overflow: hidden; }

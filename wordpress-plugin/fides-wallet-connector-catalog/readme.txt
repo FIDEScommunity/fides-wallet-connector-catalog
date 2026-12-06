@@ -20,6 +20,7 @@ Supported deeplinks:
 == Changelog ==
 
 = Unreleased (design pilot) =
+* Detail page: media area with an always-visible row of tiles (Paper), neutral placeholders; only the wallet name underlines on hover/focus; smaller supporting text; dashed glossary underline; `fides_connector_detail_item` filter.
 * Overview cards: column count follows the width of the results area (3 while cards are at least 250px, then 2, phones 1); long connector and organization names wrap.
 * Design pilot: `[fides_wallet_connector_catalog design="pilot"]` renders the server-side v3 overview (sidebar filters, phone filter panel with draft choices, sort sheet) and `[fides_connector_detail]` the record page at `/connector/{id}/`; without these the classic listing and modal stay unchanged.
 * Design pilot: overview and record page restyled to the Paper connector artboards (Inter scale in rem, rectangular controls, blue primary action, full intro with the Community/Official explanation, sidebar Clear, mobile chips and count in the filter block, record header with share, read-only like count). The view toggle keeps the current page. Unknown records get noindex and no canonical. The connector registry entry opts in to `localized_pretty_path` (needs fides-community-tools-tiles 1.13.77 or later) so /nl/connector/{id}/ gets the core title, canonical and JSON-LD.
