@@ -1,8 +1,69 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-07T14:08:46+00:00",
+    "generatedAt": "2026-12-07T15:08:42+00:00",
     "entries": [
+        {
+            "itemId": "eudiplo",
+            "slug": "lf-decentralized-trust",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:lf-decentralized-trust",
+                "connectors": [
+                    {
+                        "id": "eudiplo",
+                        "name": "EUDIPLO",
+                        "description": "Open-source middleware that a backend calls to issue and verify EUDI Wallet attestations. It implements OpenID4VCI 1.0 and OpenID4VP 1.0 with DCQL, SD-JWT VC and ISO/IEC 18013-5 mdoc, publishes a Token Status List, and returns the result by webhook, server-sent events or polling. Operators run it themselves as a container, with optional PostgreSQL, S3-compatible storage and an external key store. One instance can serve many tenants. It is an LF Decentralized Trust project, previously hosted by the OpenWallet Foundation.",
+                        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNXGhSvdCvApqAMcrcZI_FRvc9EU4BH4_W2iajuhctrg&s",
+                        "website": "https://eudiplo.dev/",
+                        "documentation": "https://docs.eudiplo.dev/reference/protocols",
+                        "repository": "https://github.com/EUDIPLO/eudiplo",
+                        "playgroundUrls": [
+                            "https://conformance.eudiplo.dev"
+                        ],
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "on_premises",
+                        "openSource": true,
+                        "license": "Apache-2.0",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks",
+                            "server_sdk"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api"
+                        ],
+                        "managedService": false,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-07T15:08:42+00:00"
+            },
+            "publishedAt": "2026-12-07 15:08:42",
+            "updatedAt": "2026-12-07 15:08:42"
+        },
         {
             "itemId": "trust-platform-eudi-wallet-v2",
             "slug": "idnow-trust-services",
