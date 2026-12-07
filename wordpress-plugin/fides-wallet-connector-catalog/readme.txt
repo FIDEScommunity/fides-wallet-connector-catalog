@@ -32,6 +32,7 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 == Changelog ==
 
 = Unreleased (design pilot) =
+* 1.5.0-pilot.1: record header per the Paper proposal: listing (with its explanation) under the provider line, logo with Edit above Share as 40px icon buttons (44px on phones; Share moves up when Edit is not available); "Last updated" moved to the bottom right of the page; overview Ask FIDES as tall as the search field; filter panel header keeps its height when a selection exists.
 * 1.5.0-pilot.1: KPI scope line removed, KPI order Wallet Connectors, EUDI Connectors, Countries, Updated; selection dot after the filter (i); overview Ask FIDES stays right after the search box at every width; record Ask FIDES stays right-aligned beside the action buttons (or just under them on phones).
 * 1.5.0-pilot.1: filter (i) inline right after the group name (separate button, still keyboard reachable); editable intro links underlined in link colour with hover and focus states; EUDI Wallet Connector shows Yes or No (same rule as the filter); "Updated in the last 30 days" KPI, the "Last updated" sort (as on main) and a localized "Last updated" date in the record header are back.
 * 1.5.0-pilot.1: record page Ask FIDES is the blue primary button, as on the overview. Specifications from 1024px: left Key capabilities, Formats and protocols, eIDAS roles; right Product information stretched to the height of the first two groups, Pricing beside eIDAS roles. One column below 1024px.

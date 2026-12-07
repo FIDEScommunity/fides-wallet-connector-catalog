@@ -609,8 +609,43 @@
 .fides-cx .fides-cx-intro__full > p a:hover { color: #004BA8; text-decoration-thickness: 2px; }
 .fides-cx .fides-cx-intro__full > p a:focus-visible, .fides-cx .fides-cx-intro__lead a:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; border-radius: 2px; }
 
-/* Detail header: last updated date */
-.fides-cx .fides-cx-hero__updated { margin: 8px 0 0; color: var(--cx-label); font-size: 0.8125rem; line-height: 1.125rem; }
+/* Detail: last updated date, bottom right of the page */
+.fides-cx .fides-cx-updated { margin: 24px 0 0; color: var(--cx-label); font-size: 0.8125rem; line-height: 1.125rem; text-align: right; }
+
+/* Detail header (Paper "Wallet Connector · Detailheader voorstel"): name, provider and listing left; logo with a
+   column of icon actions (Edit above Share) right. In the flow, so long names push nothing under the logo. */
+.fides-cx .fides-cx-hero { align-items: center; gap: 30px; min-height: 200px; padding: 24px 30px; }
+.fides-cx .fides-cx-hero__identity { display: flex; flex: 1 1 0; flex-direction: column; gap: 12px; }
+.fides-cx .fides-cx-hero__provider { margin: 0; line-height: 1.375rem; }
+.fides-cx .fides-cx-hero__tier summary { min-height: 24px; color: var(--cx-text); font-size: 0.875rem; font-weight: 600; line-height: 1.25rem; }
+.fides-cx .fides-cx-hero__tier.fides-cx-tier--official summary { color: var(--cx-blue-dark); }
+.fides-cx .fides-cx-hero__tier p { max-width: 560px; margin-top: 6px; }
+.fides-cx .fides-cx-hero__side { display: flex; flex: 0 0 auto; align-items: center; gap: 18px; }
+.fides-cx .fides-cx-hero__logo { position: static; transform: none; width: 84px; height: 84px; margin: 0; }
+.fides-cx .fides-cx-hero__tools { position: static; display: flex; flex-direction: column; gap: 8px; }
+.fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 40px; height: 40px; border: 1px solid #9DB3CD; border-radius: 4px; background: #fff; color: #245482 !important; }
+.fides-cx .fides-cx-hero__tools .fides-cx-icon-link:hover { border-color: var(--cx-link); color: var(--cx-link) !important; }
+.fides-cx .fides-cx-hero__tools .fides-cx-icon-link:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; }
+.fides-cx .fides-cx-hero__tools .fides-cx-icon-link svg { width: 19px; height: 19px; }
+@media (max-width: 1023.98px) {
+  .fides-cx .fides-cx-hero { align-items: flex-start; gap: 12px; min-height: 0; padding: 18px 12px 18px 16px; }
+  .fides-cx .fides-cx-hero__identity { gap: 8px; }
+  .fides-cx .fides-cx-hero__side { gap: 10px; }
+  .fides-cx .fides-cx-hero__logo { width: 60px; height: 60px; }
+  .fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 44px; height: 44px; }
+  .fides-cx .fides-cx-hero__tier summary { min-height: 44px; }
+}
+
+/* Filters panel header: same height with and without a selection (badge and Clear) */
+.fides-cx .fides-cx-filters__head { min-height: 60px; box-sizing: border-box; }
+@media (max-width: 1023.98px) { .fides-cx .fides-cx-filters.is-open .fides-cx-filters__head { min-height: 57px; } }
+
+/* Overview: Ask FIDES exactly as tall as the search field */
+.fides-cx .fides-cx-toolbar__ask { box-sizing: border-box; height: 40px; min-height: 0; }
+.fides-cx .fides-cx-search input.fides-cx-search__input { box-sizing: border-box; height: 40px; }
+@media (max-width: 1023.98px) {
+  .fides-cx .fides-cx-toolbar__ask, .fides-cx .fides-cx-search input.fides-cx-search__input { height: 44px; min-height: 44px; }
+}
 
 /* Provider name links: recognisable as links without hover */
 .fides-cx .fides-cx-hero__org, .fides-cx .fides-cx-spec__rows dd a:not(.fides-ds-term) { color: var(--cx-link) !important; text-decoration: underline; text-underline-offset: 2px; }

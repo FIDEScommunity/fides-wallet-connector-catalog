@@ -111,22 +111,19 @@ final class Fides_Connector_Detail_Page {
             echo Fides_Connector_Design::provider_line_html($provider, $country, $org_url, 'fides-cx-hero__org'); // phpcs:ignore WordPress.Security.EscapeOutput
           ?></p>
         <?php endif; ?>
-        <?php $updated = Fides_Connector_Design::updated_date($item); ?>
-        <?php if ($updated !== '') : ?>
-          <p class="fides-cx-hero__updated"><span>Last updated</span> <time datetime="<?php echo esc_attr(gmdate('Y-m-d', Fides_Connector_Design::updated_ts($item))); ?>" data-no-translation><?php echo esc_html($updated); ?></time></p>
-        <?php endif; ?>
+        <?php echo self::tier_html($item, 'fides-cx-hero__tier'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       </div>
-      <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-      <div class="fides-cx-hero__tools">
-        <?php echo self::tier_html($item, 'fides-cx-wide-only'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-        <?php if ($update_url !== '') : ?>
-          <a class="fides-cx-icon-link fides-cx-wide-only" href="<?php echo esc_url($update_url); ?>"><?php echo self::ICON_EDIT; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Edit listing</span></a>
-        <?php endif; ?>
-        <a class="fides-cx-icon-link" href="<?php echo esc_url('https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($page_url)); ?>" rel="noopener" target="_blank"><?php echo self::ICON_SHARE; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Share on LinkedIn (opens in a new tab)</span></a>
+      <div class="fides-cx-hero__side">
+        <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+        <div class="fides-cx-hero__tools">
+          <?php if ($update_url !== '') : ?>
+            <a class="fides-cx-icon-link" href="<?php echo esc_url($update_url); ?>"><?php echo self::ICON_EDIT; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Edit listing</span></a>
+          <?php endif; ?>
+          <a class="fides-cx-icon-link" href="<?php echo esc_url('https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($page_url)); ?>" rel="noopener" target="_blank"><?php echo self::ICON_SHARE; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Share on LinkedIn (opens in a new tab)</span></a>
+        </div>
       </div>
     </header>
     <div class="fides-cx-statusrow fides-cx-narrow-only">
-      <?php echo self::tier_html($item, ''); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       <?php echo self::likes_html($id, $likes, '', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     </div>
     <div class="fides-cx-actionsrow">
@@ -214,6 +211,10 @@ final class Fides_Connector_Detail_Page {
           <?php endif; ?>
         </p>
       </section>
+      <?php $updated = Fides_Connector_Design::updated_date($item); ?>
+      <?php if ($updated !== '') : ?>
+        <p class="fides-cx-updated"><span>Last updated</span> <time datetime="<?php echo esc_attr(gmdate('Y-m-d', Fides_Connector_Design::updated_ts($item))); ?>" data-no-translation><?php echo esc_html($updated); ?></time></p>
+      <?php endif; ?>
     </div>
     <?php echo Fides_DS_Glossary::templates(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
   </div>
