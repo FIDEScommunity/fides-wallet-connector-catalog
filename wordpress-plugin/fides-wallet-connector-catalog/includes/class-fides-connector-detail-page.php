@@ -114,13 +114,13 @@ final class Fides_Connector_Detail_Page {
         <?php echo self::tier_html($item, 'fides-cx-hero__tier'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       </div>
       <div class="fides-cx-hero__side">
-        <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
         <div class="fides-cx-hero__tools">
           <?php if ($update_url !== '') : ?>
             <a class="fides-cx-icon-link" href="<?php echo esc_url($update_url); ?>" data-cx-edit><?php echo self::ICON_EDIT; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Edit listing</span></a>
           <?php endif; ?>
           <a class="fides-cx-icon-link" href="<?php echo esc_url('https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($page_url)); ?>" rel="noopener" target="_blank" data-cx-linkedin><?php echo self::ICON_LINKEDIN; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Share on LinkedIn (opens in a new tab)</span></a>
         </div>
+        <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
       </div>
     </header>
     <div class="fides-cx-actionsrow">

@@ -629,22 +629,19 @@
 .fides-cx .fides-cx-hero__tier { display: flex; align-items: center; gap: 2px; margin: 0; color: var(--cx-text); font-size: 0.875rem; font-weight: 600; line-height: 1.25rem; }
 .fides-cx .fides-cx-hero__tier.fides-cx-tier--official { color: var(--cx-blue-dark); }
 .fides-cx .fides-cx-hero__tier .fides-cx-info { margin: -6px -6px -6px 0; color: inherit; }
-.fides-cx .fides-cx-hero__side { display: flex; flex: 0 0 auto; align-items: center; gap: 18px; }
+.fides-cx .fides-cx-hero__side { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 10px; }
 .fides-cx .fides-cx-hero__logo { position: static; transform: none; width: 84px; height: 84px; margin: 0; }
-.fides-cx .fides-cx-hero__tools { position: static; display: flex; flex-direction: column; gap: 8px; }
+.fides-cx .fides-cx-hero__tools { position: static; display: flex; flex-direction: row; justify-content: flex-end; gap: 8px; }
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 40px; height: 40px; border: 1px solid #9DB3CD; border-radius: 4px; background: #fff; color: #245482 !important; }
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link:hover { border-color: var(--cx-link); color: var(--cx-link) !important; }
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; }
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link svg { width: 19px; height: 19px; }
 @media (max-width: 1023.98px) {
-  /* Phones and tablets keep the earlier header: no icon column, Share as a plain icon in the top right corner, no Edit
-     (the closing band links the update form). */
   .fides-cx .fides-cx-hero { align-items: flex-start; gap: 8px; min-height: 0; padding: 20px 12px 12px; }
   .fides-cx .fides-cx-hero__identity { gap: 8px; }
-  .fides-cx .fides-cx-hero__logo { width: 60px; height: 60px; margin-top: 28px; }
-  .fides-cx .fides-cx-hero__tools { position: absolute; top: 2px; right: 4px; }
-  .fides-cx .fides-cx-hero__tools [data-cx-edit] { display: none; }
-  .fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 44px; height: 44px; border: 0; background: transparent; color: var(--cx-text) !important; }
+  .fides-cx .fides-cx-hero__side { gap: 8px; }
+  .fides-cx .fides-cx-hero__logo { width: 60px; height: 60px; margin: 0; }
+  .fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 44px; height: 44px; }
 }
 
 /* Filters panel header: same height with and without a selection (badge and Clear) */
