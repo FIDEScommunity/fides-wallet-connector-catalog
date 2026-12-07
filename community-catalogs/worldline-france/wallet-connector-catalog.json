@@ -24,9 +24,6 @@
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ],
-      "backendIntegrations": [
-        "other"
-      ],
       "managedService": true
     }
   ]

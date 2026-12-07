@@ -19,9 +19,6 @@
         "sd_jwt_vc",
         "mdoc"
       ],
-      "backendIntegrations": [
-        "other"
-      ],
       "managedService": false,
       "issuanceProtocols": [
         "OpenID4VCI"

@@ -18,9 +18,6 @@
       "vcFormat": [
         "sd_jwt_vc"
       ],
-      "backendIntegrations": [
-        "other"
-      ],
       "managedService": false,
       "issuanceProtocols": [
         "OpenID4VCI"

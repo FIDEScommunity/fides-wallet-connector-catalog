@@ -23,9 +23,6 @@
       "presentationProtocols": [
         "OpenID4VP"
       ],
-      "backendIntegrations": [
-        "other"
-      ],
       "managedService": false
     }
   ]
