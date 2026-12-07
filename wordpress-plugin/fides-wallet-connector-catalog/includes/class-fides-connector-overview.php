@@ -379,9 +379,7 @@ final class Fides_Connector_Overview {
                 return ! $option['hidden'];
             });
             $vocab    = Fides_Connector_Design::vocabulary((string) $def['vocab']);
-            $info     = class_exists('Fides_DS_Glossary') && trim((string) ($vocab['description'] ?? '')) !== ''
-                ? Fides_Connector_Detail_Page::info_html((string) $def['label'], (string) $def['vocab'], $vocab, 'Explain filter: ' . $def['label'])
-                : '';
+            $info     = class_exists('Fides_DS_Glossary') ? self::filter_info($group, (string) $def['label'], $vocab, $facets[ $group ]) : '';
             // The (i) sits next to the summary, not inside it: a button inside <summary> is not keyboard-reliable.
             // The (i) follows the title inline: an invisible copy of the title (aria-hidden) sets its position.
             $info     = $info !== '' ? '<span class="fides-cx-grouphead__info"><span class="fides-cx-grouphead__ghost" aria-hidden="true">' . esc_html($def['label']) . '</span>' . $info . '</span>' : '';
@@ -405,6 +403,45 @@ final class Fides_Connector_Overview {
             $html .= '</fieldset></details></div>';
         }
         return $html;
+    }
+
+    /** Vocabulary key per filter option where it differs from the option label (CONNECTOR_OPTION_TO_VOCAB on main). */
+    private const OPTION_VOCAB = array(
+        'eudi'     => array('eudi' => 'EUDI Wallet Connector', 'intermediary' => 'Intermediary'),
+        'deployment' => array('saas' => 'SaaS', 'on_premises' => 'On-premises'),
+        'service'  => array('managed' => 'Managed service'),
+        'license'  => array('open' => 'openSource', 'proprietary' => 'proprietary'),
+        'backend'  => array('other' => ''),
+        'frontend' => array('other' => ''),
+    );
+
+    /**
+     * Filter group (i) with its own dialog template, as the vocabulary popup on main: the group definition, then every
+     * option that has a vocabulary definition as "Option: definition". '' when there is nothing to explain.
+     */
+    private static function filter_info(string $group, string $label, array $vocab, array $options): string {
+        $items = '';
+        foreach ($options as $option) {
+            $value = (string) $option['value'];
+            $keys  = isset(self::OPTION_VOCAB[ $group ][ $value ]) ? array(self::OPTION_VOCAB[ $group ][ $value ]) : array($value, (string) $option['label']);
+            foreach (array_filter($keys, 'strlen') as $key) {
+                $entry = Fides_Connector_Design::vocabulary($key);
+                if (trim((string) ($entry['description'] ?? '')) !== '') {
+                    $items .= '<li><strong>' . esc_html($option['label']) . '</strong>: ' . esc_html(trim((string) $entry['description'])) . '</li>';
+                    break;
+                }
+            }
+        }
+        $description = trim((string) ($vocab['description'] ?? ''));
+        if ($description === '' && $items === '') {
+            return '';
+        }
+        $id = Fides_DS_Glossary::template_id('cx-filter-' . $group);
+        return Fides_Connector_Detail_Page::info_button($id, 'Explain filter: ' . $label)
+            . '<template id="' . esc_attr($id) . '" data-fides-ds-term-title="' . esc_attr($label) . '">'
+            . ($description !== '' ? '<p>' . esc_html($description) . '</p>' : '')
+            . ($items !== '' ? '<ul class="fides-cx-dialog-list">' . $items . '</ul>' : '')
+            . '</template>';
     }
 
     /** @return list<array{html:string, href:string, key:string}> */
