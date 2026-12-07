@@ -1,8 +1,50 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-06T19:27:59+00:00",
+    "generatedAt": "2026-12-07T14:08:46+00:00",
     "entries": [
+        {
+            "itemId": "trust-platform-eudi-wallet-v2",
+            "slug": "idnow-trust-services",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:idnow-trust-services",
+                "connectors": [
+                    {
+                        "id": "trust-platform-eudi-wallet-v2",
+                        "name": "Trust Platform – EUDI Wallet",
+                        "description": "Add a verification step to an IDnow workflow that requests and verifies personal identity data from an EU Digital Identity Wallet.",
+                        "website": "https://docs.idnow.io/docs/platform-guides/eudi-wallet-v2/",
+                        "connectorFunctions": [
+                            "verifier"
+                        ],
+                        "deploymentModel": "saas",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "backendIntegrations": [
+                            "rest_api"
+                        ],
+                        "managedService": false,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-07T14:08:46+00:00"
+            },
+            "publishedAt": "2026-12-07 14:08:46",
+            "updatedAt": "2026-12-07 14:08:46"
+        },
         {
             "itemId": "unicore",
             "slug": "impierce",
