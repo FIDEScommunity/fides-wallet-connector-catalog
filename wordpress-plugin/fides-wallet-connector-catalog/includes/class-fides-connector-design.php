@@ -672,6 +672,12 @@ final class Fides_Connector_Design {
         return self::http_url((string) get_option('fides_wallet_connector_organization_url', 'https://fides.community/ecosystem-explorer/organization-catalog/'));
     }
 
+    /** Update form URL for this record regardless of who is viewing ('' without a form page); for the sign-in redirect. */
+    public static function update_form_url_for(array $item): string {
+        $form = self::update_form_url();
+        return $form !== '' ? add_query_arg('connector', rawurlencode((string) $item['id']), $form) : '';
+    }
+
     /** Update form page, '' when this site has no published page with [fides_wallet_connector_update_form]. */
     public static function update_form_url(): string {
         if (! function_exists('fides_wallet_connector_catalog_update_form_url')) {

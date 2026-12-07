@@ -604,3 +604,13 @@
 /* Provider name links: recognisable as links without hover */
 .fides-cx .fides-cx-hero__org, .fides-cx .fides-cx-spec__rows dd a:not(.fides-ds-term) { color: var(--cx-link) !important; text-decoration: underline; text-underline-offset: 2px; }
 .fides-cx .fides-cx-hero__org:hover { text-decoration-thickness: 2px; }
+
+/* Record actions: Ask FIDES and likes together on the right */
+.fides-cx-actionsrow__end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-left: auto; }
+.fides-cx .fides-cx-actionsrow__end .fides-cx-likes { margin-left: 0; padding-top: 0; }
+@media (max-width: 1023.98px) {
+  .fides-cx-actionsrow__end { width: 100%; justify-content: flex-end; }
+}
+
+/* Specifications: two independent columns from 1024px */
+.fides-cx-specs__col { display: grid; gap: 14px; align-content: start; min-width: 0; }
