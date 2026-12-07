@@ -1,6 +1,6 @@
 {
   "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
-  "orgId": "org:eudiplo",
+  "orgId": "org:lf-decentralized-trust",
   "connectors": [
     {
       "id": "eudiplo",
@@ -42,7 +42,10 @@
       "frontendIntegrations": [
         "headless_api"
       ],
-      "managedService": false
+      "managedService": false,
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ]
     }
   ]
 }
