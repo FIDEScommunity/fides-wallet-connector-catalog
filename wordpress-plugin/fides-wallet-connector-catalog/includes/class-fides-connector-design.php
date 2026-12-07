@@ -509,6 +509,37 @@ final class Fides_Connector_Design {
         return preg_match('#^https?://[^\s/]+#i', $url) ? $url : '';
     }
 
+    /**
+     * Outbound attribution, same rules as appendOutboundUtm() in the shared fides-catalog-ui.js (modal links on main):
+     * only http(s) links to another host get utm_source=fides.community, utm_medium=referral,
+     * utm_campaign=connector_catalog; links to this site or (*.)fides.community and links that already carry utm_source
+     * stay as they are. Filter fides_catalog_outbound_utm (false) switches it off, like window.fidesCatalogOutboundUtm.
+     * Candidate to move to the shared core when the other catalogs get their new pages.
+     */
+    public static function outbound_url(string $url): string {
+        if (! apply_filters('fides_catalog_outbound_utm', true, 'connector')) {
+            return $url;
+        }
+        $parts = wp_parse_url($url);
+        if (! is_array($parts) || ! in_array(strtolower((string) ($parts['scheme'] ?? '')), array('http', 'https'), true) || empty($parts['host'])) {
+            return $url;
+        }
+        $host = preg_replace('/^www\./', '', strtolower((string) $parts['host']));
+        $own  = preg_replace('/^www\./', '', strtolower((string) wp_parse_url(home_url('/'), PHP_URL_HOST)));
+        if ($host === $own || $host === 'fides.community' || substr($host, -16) === '.fides.community') {
+            return $url;
+        }
+        parse_str((string) ($parts['query'] ?? ''), $query);
+        if (array_key_exists('utm_source', $query)) {
+            return $url;
+        }
+        return add_query_arg(array(
+            'utm_source'   => 'fides.community',
+            'utm_medium'   => 'referral',
+            'utm_campaign' => 'connector_catalog',
+        ), $url);
+    }
+
     public static function logo(array $item): string {
         $logo = self::http_url($item['logo'] ?? '');
         return $logo !== '' ? $logo : self::http_url($item['organization']['logoUri'] ?? '');

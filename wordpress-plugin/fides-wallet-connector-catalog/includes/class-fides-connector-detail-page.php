@@ -258,7 +258,7 @@ final class Fides_Connector_Detail_Page {
         }
         $html = '';
         foreach ($targets as $i => $target) {
-            $html .= '<a class="fides-cx-btn ' . ($i === 0 ? 'fides-cx-btn--primary' : 'fides-cx-btn--outline') . '" href="' . esc_url($target[1]) . '" rel="noopener" target="_blank">'
+            $html .= '<a class="fides-cx-btn ' . ($i === 0 ? 'fides-cx-btn--primary' : 'fides-cx-btn--outline') . '" href="' . esc_url(Fides_Connector_Design::outbound_url($target[1])) . '" rel="noopener" target="_blank">'
                 . '<span>' . esc_html($target[0]) . '</span> <span aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
         }
         return $html !== '' ? '<p class="fides-cx-hero__actions">' . $html . '</p>' : '';
@@ -475,7 +475,7 @@ final class Fides_Connector_Detail_Page {
         $title = $items ? Fides_DS_Gallery::title(count($images), count($videos)) : 'Media';
         $tiles = '';
         foreach ($items as $index => $media) {
-            $tiles .= '<li><a class="fides-ds-gallery__thumb fides-cx-tile" href="' . esc_url($media['url']) . '" data-kind="' . esc_attr($media['kind']) . '"'
+            $tiles .= '<li><a class="fides-ds-gallery__thumb fides-cx-tile" href="' . esc_url(Fides_Connector_Design::outbound_url($media['url'])) . '" data-kind="' . esc_attr($media['kind']) . '"'
                 . ' data-label="' . esc_attr($media['label']) . '" data-poster="' . esc_url($media['poster']) . '"'
                 . ' data-embed="' . esc_url($media['embed']) . '" data-provider="' . esc_attr($media['provider']) . '"'
                 . ($index === 0 ? ' aria-current="true"' : '') . '>'
@@ -517,7 +517,7 @@ final class Fides_Connector_Detail_Page {
     }
 
     private static function external_link(string $url, string $text, string $class = ''): string {
-        return '<a' . ($class !== '' ? ' class="' . esc_attr($class) . '"' : '') . ' href="' . esc_url($url) . '" rel="noopener" target="_blank">'
+        return '<a' . ($class !== '' ? ' class="' . esc_attr($class) . '"' : '') . ' href="' . esc_url(Fides_Connector_Design::outbound_url($url)) . '" rel="noopener" target="_blank">'
             . esc_html($text) . '<span aria-hidden="true"> ↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
     }
 
