@@ -324,7 +324,9 @@ final class Fides_Connector_Overview {
         }
         return '<aside class="fides-cx-learn" aria-labelledby="fides-cx-learn-title">'
             . '<h2 class="fides-cx-learn__title" id="fides-cx-learn-title">Learn more</h2>'
-            . '<p><a class="fides-cx-learn__link" href="' . esc_url($learn) . '">How do wallet connectors work?</a></p>'
+            . '<ul class="fides-cx-learn__list">' . implode('', array_map(static function ($link) {
+                return '<li><a class="fides-cx-learn__link" href="' . esc_url($link[1]) . '">' . esc_html($link[0]) . '</a></li>';
+            }, Fides_Connector_Design::learn_links())) . '</ul>'
             . '</aside>';
     }
 

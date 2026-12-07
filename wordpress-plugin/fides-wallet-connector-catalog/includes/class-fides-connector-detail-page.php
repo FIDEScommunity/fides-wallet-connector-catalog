@@ -123,16 +123,13 @@ final class Fides_Connector_Detail_Page {
         </div>
       </div>
     </header>
-    <div class="fides-cx-statusrow fides-cx-narrow-only">
-      <?php echo self::likes_html($id, $likes, '', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-    </div>
     <div class="fides-cx-actionsrow">
       <?php echo self::actions_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       <div class="fides-cx-actionsrow__end">
       <?php if (has_action('fides_assistant_enqueue_headless') !== false) : ?>
         <button type="button" class="fides-cx-btn fides-cx-btn--primary fides-cx-ask" data-cx-ask-fides="record" data-cx-ask-prefill="<?php echo esc_attr(sprintf(Fides_Connector_Design::translated('What is %s and which wallets and protocols does it support?'), $name)); ?>" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>"><span>Ask FIDES</span><span class="fides-ds-visually-hidden"> about this wallet connector</span></button>
       <?php endif; ?>
-      <?php echo self::likes_html($id, $likes, 'fides-cx-wide-only', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      <?php echo self::likes_html($id, $likes, '', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       </div>
     </div>
     <?php echo self::summary_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -172,7 +169,7 @@ final class Fides_Connector_Detail_Page {
             <h3 class="fides-cx-learn__title" id="fides-cx-learn-title">Learn more</h3>
             <ul class="fides-cx-learn__list">
               <?php foreach (Fides_Connector_Design::learn_links() as $link) : ?>
-                <li><a class="fides-cx-learn__link" href="<?php echo esc_url($link[1]); ?>"><?php echo esc_html($link[0]); ?></a><p><?php echo esc_html($link[2]); ?></p></li>
+                <li><a class="fides-cx-learn__link" href="<?php echo esc_url($link[1]); ?>"><?php echo esc_html($link[0]); ?></a></li>
               <?php endforeach; ?>
             </ul>
           </aside>
@@ -237,9 +234,12 @@ final class Fides_Connector_Detail_Page {
         $text     = $official
             ? 'The provider manages this listing and keeps it up to date.'
             : 'The FIDES community contributed this listing from public sources. The provider has not claimed it yet, so some details may be missing or out of date.';
-        return '<details class="fides-cx-tier fides-cx-tier--' . ($official ? 'official' : 'community') . ($class !== '' ? ' ' . $class : '') . '">'
-            . '<summary><span class="fides-cx-tier__badge">' . esc_html($label) . '</span><span class="fides-cx-tier__info" aria-hidden="true">ⓘ</span><span class="fides-ds-visually-hidden"> (what does this mean?)</span></summary>'
-            . '<p>' . esc_html($text) . '</p></details>';
+        // The explanation opens in the shared glossary dialog (overlay, Escape closes, focus returns to the (i)).
+        $info = class_exists('Fides_DS_Glossary')
+            ? self::info_html($label, 'listing-tier-' . ($official ? 'official' : 'community'), array('description' => $text), 'What does ' . $label . ' mean?')
+            : '';
+        return '<p class="fides-cx-tier fides-cx-tier--' . ($official ? 'official' : 'community') . ($class !== '' ? ' ' . $class : '') . '">'
+            . '<span class="fides-cx-tier__badge">' . esc_html($label) . '</span>' . $info . '</p>';
     }
 
     /**
