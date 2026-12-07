@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "idnow-trust-services",
+  "connectors": {
+    "trust-platform-eudi-wallet-v2": {
+      "itemId": "trust-platform-eudi-wallet-v2",
+      "publishedAt": "2026-12-07 14:08:46"
+    }
+  },
+  "importedAt": "2026-12-07T14:08:58.382Z"
+}

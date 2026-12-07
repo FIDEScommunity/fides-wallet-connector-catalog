@@ -4,7 +4,7 @@
   "connectors": [
     {
       "id": "trust-platform-eudi-wallet-v2",
-      "name": "Trust Platform – EUDI Wallet v2",
+      "name": "Trust Platform – EUDI Wallet",
       "description": "Add a verification step to an IDnow workflow that requests and verifies personal identity data from an EU Digital Identity Wallet.",
       "website": "https://docs.idnow.io/docs/platform-guides/eudi-wallet-v2/",
       "connectorFunctions": [
@@ -15,8 +15,8 @@
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "mdoc",
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "mdoc"
       ],
       "presentationProtocols": [
         "OpenID4VP"
@@ -27,7 +27,9 @@
       "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ]
+      ],
+      "catalogTier": "Community"
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-07T14:08:46+00:00"
 }

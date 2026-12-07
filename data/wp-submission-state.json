@@ -1,8 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-06T19:28:13.172Z",
+  "lastImportAt": "2026-12-07T14:08:58.434Z",
   "managedConnectors": [
+    {
+      "slug": "idnow-trust-services",
+      "connectorId": "trust-platform-eudi-wallet-v2"
+    },
     {
       "slug": "impierce",
       "connectorId": "unicore"
