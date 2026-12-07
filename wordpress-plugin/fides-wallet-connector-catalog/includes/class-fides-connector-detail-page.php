@@ -117,7 +117,7 @@ final class Fides_Connector_Detail_Page {
         <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
         <div class="fides-cx-hero__tools">
           <?php if ($update_url !== '') : ?>
-            <a class="fides-cx-icon-link" href="<?php echo esc_url($update_url); ?>"><?php echo self::ICON_EDIT; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Edit listing</span></a>
+            <a class="fides-cx-icon-link" href="<?php echo esc_url($update_url); ?>" data-cx-edit><?php echo self::ICON_EDIT; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Edit listing</span></a>
           <?php endif; ?>
           <a class="fides-cx-icon-link" href="<?php echo esc_url('https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($page_url)); ?>" rel="noopener" target="_blank"><?php echo self::ICON_SHARE; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Share on LinkedIn (opens in a new tab)</span></a>
         </div>
@@ -170,7 +170,11 @@ final class Fides_Connector_Detail_Page {
         <?php if ($learn !== '') : ?>
           <aside class="fides-cx-learn fides-cx-learn--inline" aria-labelledby="fides-cx-learn-title">
             <h3 class="fides-cx-learn__title" id="fides-cx-learn-title">Learn more</h3>
-            <p><a class="fides-cx-learn__link" href="<?php echo esc_url($learn); ?>">How do wallet connectors work?</a></p>
+            <ul class="fides-cx-learn__list">
+              <?php foreach (Fides_Connector_Design::learn_links() as $link) : ?>
+                <li><a class="fides-cx-learn__link" href="<?php echo esc_url($link[1]); ?>"><?php echo esc_html($link[0]); ?></a><p><?php echo esc_html($link[2]); ?></p></li>
+              <?php endforeach; ?>
+            </ul>
           </aside>
         <?php endif; ?>
       </section>

@@ -723,6 +723,22 @@ final class Fides_Connector_Design {
         return function_exists('fides_wallet_connector_catalog_learn_url') ? fides_wallet_connector_catalog_learn_url() : home_url(self::LEARN_PATH);
     }
 
+    /**
+     * Learn more questions on the record page: [question, URL, description]. The first is learn_url(); the others sit
+     * beside it on the same Learn base (pilot path included), or under home_url() when learn_url() is set elsewhere.
+     *
+     * @return list<array{0:string, 1:string, 2:string}>
+     */
+    public static function learn_links(): array {
+        $first = self::learn_url();
+        $base  = substr($first, -strlen(self::LEARN_PATH)) === self::LEARN_PATH ? substr($first, 0, -strlen(self::LEARN_PATH)) : untrailingslashit(home_url());
+        return array(
+            array('How do wallet connectors work?', $first, 'What a connector does and how frontend and backend integration fit together.'),
+            array('How can your organization request data from an EUDI Wallet?', $base . '/learn/topics/for-businesses/requesting-data-from-an-eudi-wallet/', 'The next step for organizations that want to request information, including their role as relying party.'),
+            array('How do wallets and services exchange information?', $base . '/learn/topics/technology/how-do-wallets-and-services-exchange-information/', 'Technical background on the exchange a connector supports.'),
+        );
+    }
+
     /** Organization profile URL when orgId exists in the loaded organization catalog, else '' (shown as plain text). */
     public static function organization_url(array $item): string {
         $org_id = trim((string) ($item['orgId'] ?? ''));

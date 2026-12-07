@@ -32,6 +32,7 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 == Changelog ==
 
 = Unreleased (design pilot) =
+* 1.5.0-pilot.1: Learn more on the record page lists three questions with a short description (three columns from 1024px, stacked below), on the same Learn base as the existing link; below 1024px the header keeps the earlier layout (Share icon top right, no Edit icon; the closing band links the update form); Last updated with less space above and more below.
 * 1.5.0-pilot.1: record header per the Paper proposal: listing (with its explanation) under the provider line, logo with Edit above Share as 40px icon buttons (44px on phones; Share moves up when Edit is not available); "Last updated" moved to the bottom right of the page; overview Ask FIDES as tall as the search field; filter panel header keeps its height when a selection exists.
 * 1.5.0-pilot.1: KPI scope line removed, KPI order Wallet Connectors, EUDI Connectors, Countries, Updated; selection dot after the filter (i); overview Ask FIDES stays right after the search box at every width; record Ask FIDES stays right-aligned beside the action buttons (or just under them on phones).
 * 1.5.0-pilot.1: filter (i) inline right after the group name (separate button, still keyboard reachable); editable intro links underlined in link colour with hover and focus states; EUDI Wallet Connector shows Yes or No (same rule as the filter); "Updated in the last 30 days" KPI, the "Last updated" sort (as on main) and a localized "Last updated" date in the record header are back.

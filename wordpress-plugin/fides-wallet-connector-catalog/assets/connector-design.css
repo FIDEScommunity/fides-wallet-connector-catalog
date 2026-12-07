@@ -259,6 +259,11 @@
 .fides-cx-learn--inline { margin-top: 24px; }
 .fides-cx-learn__title { margin: 0; color: var(--cx-text); font-size: 0.8125rem; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
 .fides-cx-learn p { margin: 4px 0 0; }
+.fides-cx .fides-cx-learn__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 10px 0 0; padding: 0; list-style: none; }
+@media (min-width: 1024px) { .fides-cx .fides-cx-learn__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+.fides-cx .fides-cx-learn__list li { min-width: 0; }
+.fides-cx .fides-cx-learn__list .fides-cx-learn__link { font-weight: 650; }
+.fides-cx .fides-cx-learn__list p { margin: 4px 0 0; color: var(--cx-text); font-size: 0.875rem; line-height: 1.25rem; }
 .fides-cx-learn__link { font-size: 1.0625rem; font-weight: 650; }
 .fides-cx-contribute { margin: 24px 0 40px; padding: 22px; border: 1px solid var(--cx-line); border-radius: 8px; background: #fff; }
 .fides-cx-contribute__title { margin: 0 0 8px; color: var(--cx-ink); font-size: 1.5rem; line-height: 1.9375rem; font-weight: 750; }
@@ -610,7 +615,7 @@
 .fides-cx .fides-cx-intro__full > p a:focus-visible, .fides-cx .fides-cx-intro__lead a:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; border-radius: 2px; }
 
 /* Detail: last updated date, bottom right of the page */
-.fides-cx .fides-cx-updated { margin: 24px 0 0; color: var(--cx-label); font-size: 0.8125rem; line-height: 1.125rem; text-align: right; }
+.fides-cx .fides-cx-updated { margin: 16px 0 32px; color: var(--cx-label); font-size: 0.8125rem; line-height: 1.125rem; text-align: right; }
 
 /* Detail header (Paper "Wallet Connector · Detailheader voorstel"): name, provider and listing left; logo with a
    column of icon actions (Edit above Share) right. In the flow, so long names push nothing under the logo. */
@@ -628,11 +633,14 @@
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; }
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link svg { width: 19px; height: 19px; }
 @media (max-width: 1023.98px) {
-  .fides-cx .fides-cx-hero { align-items: flex-start; gap: 12px; min-height: 0; padding: 18px 12px 18px 16px; }
+  /* Phones and tablets keep the earlier header: no icon column, Share as a plain icon in the top right corner, no Edit
+     (the closing band links the update form). */
+  .fides-cx .fides-cx-hero { align-items: flex-start; gap: 8px; min-height: 0; padding: 20px 12px 12px; }
   .fides-cx .fides-cx-hero__identity { gap: 8px; }
-  .fides-cx .fides-cx-hero__side { gap: 10px; }
-  .fides-cx .fides-cx-hero__logo { width: 60px; height: 60px; }
-  .fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 44px; height: 44px; }
+  .fides-cx .fides-cx-hero__logo { width: 60px; height: 60px; margin-top: 28px; }
+  .fides-cx .fides-cx-hero__tools { position: absolute; top: 2px; right: 4px; }
+  .fides-cx .fides-cx-hero__tools [data-cx-edit] { display: none; }
+  .fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 44px; height: 44px; border: 0; background: transparent; color: var(--cx-text) !important; }
   .fides-cx .fides-cx-hero__tier summary { min-height: 44px; }
 }
 
