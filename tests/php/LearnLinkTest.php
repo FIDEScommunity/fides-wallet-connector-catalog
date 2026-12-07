@@ -6,7 +6,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The "Learn more" link helpers live in the main plugin file, which needs WordPress to load.
- * The two functions are extracted from the source and evaluated against small stubs.
+ * The function is extracted from the source and evaluated against small stubs.
  */
 final class LearnLinkTest extends TestCase {
     public static array $options = array();
@@ -31,7 +31,7 @@ final class LearnLinkTest extends TestCase {
             }
         }
         $source = (string) file_get_contents(dirname(__DIR__, 2) . '/wordpress-plugin/fides-wallet-connector-catalog/fides-wallet-connector-catalog.php');
-        foreach (array('fides_wallet_connector_catalog_learn_url', 'fides_wallet_connector_catalog_learn_more_html') as $fn) {
+        foreach (array('fides_wallet_connector_catalog_learn_url') as $fn) {
             if (! preg_match('/^function ' . $fn . '\(\): string \{.*?^\}/ms', $source, $m)) {
                 self::fail("function $fn not found");
             }
@@ -58,12 +58,5 @@ final class LearnLinkTest extends TestCase {
     public function test_filter_can_override(): void {
         self::$filters['fides_wallet_connector_catalog_learn_url'][] = static fn ($u) => 'https://other.example/x/';
         $this->assertSame('https://other.example/x/', fides_wallet_connector_catalog_learn_url());
-    }
-
-    public function test_markup_links_to_the_article_with_descriptive_label(): void {
-        $html = fides_wallet_connector_catalog_learn_more_html();
-        $this->assertStringContainsString('href="https://site.example/learn/topics/for-businesses/how-do-wallet-connectors-work/"', $html);
-        $this->assertStringContainsString('>Learn more →</a>', $html);
-        $this->assertStringContainsString('aria-label="Learn more about how wallet connectors work"', $html);
     }
 }

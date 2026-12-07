@@ -132,10 +132,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Adapter')) {
             if ($item_id === '') {
                 return $url;
             }
-            $path = class_exists('Fides_Wallet_Connector_Catalog_SSR')
-                ? Fides_Wallet_Connector_Catalog_SSR::LISTING_PATH
-                : '/ecosystem-explorer/wallet-connectors/';
-            return add_query_arg('connector', rawurlencode($item_id), home_url($path));
+            return home_url('/connector/' . rawurlencode($item_id) . '/');
         }
 
         /**

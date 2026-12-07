@@ -3,23 +3,36 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.4.0-pilot.1
+Stable tag: 1.5.0-pilot.1
 License: Apache-2.0
 
-Searchable wallet connector catalog with shared modal, SSR, SEO, sitemap, query deeplinks, and pretty detail URLs.
+Wallet connector overview and one record page per connector at /connector/{id}/, served from a single detail template page.
 
 == Description ==
 
-Use `[fides_wallet_connector_catalog]` to render the listing. Shared SSR and SEO require FIDES Community Tools Tiles with the catalog SSR master switch enabled.
+Requires FIDES Community Tools Tiles 1.13.77 or later (design system and shared catalog core).
 
-Supported deeplinks:
+* `[fides_wallet_connector_catalog]` renders the overview (attributes `title`, `intro`, `add_url`, `update_url`).
+* `[fides_connector_detail]` goes on ONE published page: the detail template page. Do not create a page per connector.
 
-* `?connector=<id>`
-* `/connector/<id>/`
+= Setup =
+
+Settings → FIDES Wallet Connector Catalog → **Detail page URL**: enter the URL of the template page (full URL or site path). On save the URL is resolved once with `url_to_postid()` and checked (same site, published page, contains `[fides_connector_detail]`); the resolved page ID is stored in `fides_wallet_connector_detail_page_id`. The same validation runs for `wp option update fides_wallet_connector_detail_page_url <url>`. While the setting is empty or invalid, administrators see a notice with the reason, `/connector/{id}/` answers 404 and `?connector=` links are not redirected.
+
+Optional **Overview page URL** (`fides_wallet_connector_overview_url`) for Back and the breadcrumb on record pages; empty means the `listing_url` attribute of the detail shortcode, otherwise `/ecosystem-explorer/wallet-connectors/`.
+
+Developers: the filter `fides_connector_detail_page_id` returns a page ID that overrides the setting (0 switches the record pages off).
+
+= URLs =
+
+* Record URL: `/connector/{id}/` (and `/nl/connector/{id}/` with TranslatePress). A rewrite maps it to the template page with the record id in the `connector` query var. The record URL is the canonical; the template page URL itself redirects (301) to the record named in its `id` attribute.
+* `?connector={id}` on any front-end page redirects (301) to the record URL, except on the submit and update form pages (they read `?connector=`) and while the detail page URL is not set.
+* Unknown ids on `/connector/{id}/` answer 404 with noindex.
 
 == Changelog ==
 
 = Unreleased (design pilot) =
+* 1.5.0-pilot.1: The plugin only supports the new overview and record page. `[fides_wallet_connector_catalog]` always renders the new overview (the `design` attribute is ignored); the classic listing, the connector modal and their assets (`wallet-connector-catalog.js`, `style.css`, the local `assets/lib/fides-catalog-ui.*` copy) are removed. The record page is configured with the new Detail page URL setting (resolved to a page ID on save, validated, admin notice when missing or invalid) instead of being discovered; the page index option `fides_connector_page_index` from 1.4.0-pilot.2 is no longer read or written (an old value can be deleted). `?connector=` on any page redirects to `/connector/{id}/`. Published-submission emails link to the record URL. Upgrading needs one admin action: set the Detail page URL.
 * 1.4.0-pilot.2 (performance): The record page and the pilot overview are found through a cached page index (autoloaded option `fides_connector_page_index`, checked by ID on read, cleared when a page is saved, changes status, is trashed, restored or deleted; "none found" is cached too) instead of a post_content search on every request. Ordinary pages (Learn, other catalogs) no longer look up the record page at all. The filter `fides_connector_detail_page_id` still wins (0 switches the record route off). On desktop, filters, chips, Clear, sort, view and paging update the overview in the browser from the embedded index and card templates (no request); a new search term or linked connectors still load from the server with busy marking. Options without results stay in the markup as hidden, so the browser can show them again.
 * 1.4.0-pilot.1 (staging review build): Add, Update and "Sign in to suggest an update" only show when this site has a published page with the matching form shortcode (`[fides_wallet_connector_submit_form]`, `[fides_wallet_connector_update_form]`); a URL on another host is kept as configured (filter `fides_connector_form_url`). Record pages print `og:locale` (en_US / nl_NL from the page language) when Yoast does not own the Open Graph tags. Buttons, the listing-type label and the phone sort bar wrap at a 200% browser text size. Needs fides-community-tools-tiles 1.13.77.
 * Final check: Clear moves focus to the results heading when the focused control disappears; glossary term headings wrap at 200% text; text in the brand blue uses #075DCC (AA), #0871F4 stays for borders and fills; provider country sits in its own element so NL shows translated country names.

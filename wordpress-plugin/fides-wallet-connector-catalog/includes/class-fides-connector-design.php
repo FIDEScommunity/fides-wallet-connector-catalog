@@ -2,12 +2,12 @@
 /**
  * Design-system data layer for wallet connectors (design pilot, styleguide v3).
  *
- * Data, labels, filters, facets, sorting and URLs for the pilot overview
- * ([fides_wallet_connector_catalog design="pilot"]) and the record page
+ * Data, labels, filters, facets, sorting and URLs for the overview
+ * ([fides_wallet_connector_catalog]) and the record page
  * ([fides_connector_detail], served at /connector/{id}/). The filter groups,
- * matching rules, option counts and sort keys mirror
- * assets/wallet-connector-catalog.js so both views list the same records for
- * the same choices. Every value comes from the record; nothing is inferred.
+ * matching rules, option counts and sort keys are those of the former classic
+ * listing, so the overview lists the same records for the same choices.
+ * Every value comes from the record; nothing is inferred.
  *
  * Supported / not supported / unknown: only the booleans openSource and
  * managedService can say "no". List fields (formats, protocols, integrations,
@@ -236,9 +236,6 @@ final class Fides_Connector_Design {
         self::$likes          = null;
         self::$detail_page_id = null;
         self::$overview_url   = null;
-        if (class_exists('Fides_Connector_Page_Index')) {
-            Fides_Connector_Page_Index::reset();
-        }
     }
 
     /** True when the shared design system is loaded (tiles with the DS classes). */
@@ -276,8 +273,7 @@ final class Fides_Connector_Design {
     }
 
     public static function is_pilot_content(string $content): bool {
-        return has_shortcode($content, 'fides_connector_detail')
-            || (has_shortcode($content, 'fides_wallet_connector_catalog') && strpos($content, 'design="pilot"') !== false);
+        return has_shortcode($content, 'fides_connector_detail') || has_shortcode($content, 'fides_wallet_connector_catalog');
     }
 
     public static function enqueue(): void {
@@ -293,26 +289,33 @@ final class Fides_Connector_Design {
     // ---------- Routing ----------
 
     /**
-     * Published page with [fides_connector_detail]; 0 when the site has none (classic modal routing stays).
-     * The filter fides_connector_detail_page_id may return a page ID (0 switches the record route off); otherwise the
-     * cached page index answers without searching post_content.
+     * Detail template page (Settings → Detail page URL, resolved to an ID on save); 0 when unset or invalid, which
+     * switches the record route off. The filter fides_connector_detail_page_id may return a page ID instead (0 = off).
+     * Cost per request: one autoloaded option and one get_post() by ID; nothing searches post_content.
      */
     public static function detail_page_id(): int {
         if (self::$detail_page_id !== null) {
             return self::$detail_page_id;
         }
         $filtered = apply_filters('fides_connector_detail_page_id', null);
-        self::$detail_page_id = is_int($filtered) ? $filtered : Fides_Connector_Page_Index::get('detail');
+        self::$detail_page_id = is_int($filtered) ? $filtered : Fides_Connector_Settings::detail_page_id();
         return self::$detail_page_id;
     }
 
-    /** Pilot overview permalink (page with [fides_wallet_connector_catalog design="pilot"]); '' when absent. */
+    /**
+     * Overview URL for Back and the breadcrumb: Settings → Overview page URL, else the listing_url attribute of the
+     * detail shortcode on the template page, else the default listing path.
+     */
     public static function overview_url(): string {
         if (self::$overview_url !== null) {
             return self::$overview_url;
         }
-        $id = Fides_Connector_Page_Index::get('overview');
-        self::$overview_url = $id > 0 ? (string) get_permalink($id) : '';
+        $url = trim((string) get_option(Fides_Connector_Settings::OVERVIEW_URL, ''));
+        $id  = $url === '' ? self::detail_page_id() : 0;
+        if ($id > 0 && preg_match('/\[fides_connector_detail[^\]]*\blisting_url="([^"]+)"/', (string) get_post_field('post_content', $id), $m)) {
+            $url = $m[1];
+        }
+        self::$overview_url = $url !== '' ? esc_url_raw($url) : home_url(Fides_Wallet_Connector_Catalog_SSR::LISTING_PATH);
         return self::$overview_url;
     }
 
@@ -339,31 +342,43 @@ final class Fides_Connector_Design {
     }
 
     /**
-     * ?connector= on the pilot overview, and the detail page under its own page path, move to /connector/{id}/
-     * (301), so every record has one address. An unknown id on /connector/{id}/ answers 404.
+     * Every record has one address, /connector/{id}/:
+     * - ?connector={id} on any front-end page moves there (301), except on the submit and update form pages, which
+     *   read ?connector= to preselect a record;
+     * - the template page under its own path moves to the record named in its id attribute;
+     * - an unknown id on /connector/{id}/ answers 404.
+     * Nothing happens while the detail page URL is not set (see Fides_Connector_Settings::problem()).
      */
     public static function redirect_to_detail_route(): void {
-        if (! is_singular()) {
+        if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST) || is_feed()) {
             return;
         }
-        $post = get_post();
-        if (! $post instanceof WP_Post) {
+        $post    = is_singular() ? get_post() : null;
+        $content = $post instanceof WP_Post ? (string) $post->post_content : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if (! isset($_GET['connector']) && ! has_shortcode($content, 'fides_connector_detail')) {
             return;
         }
-        // Ordinary pages (Learn, other catalogs) stop here, before the record page is looked up.
-        $content   = (string) $post->post_content;
-        $is_detail = has_shortcode($content, 'fides_connector_detail');
-        $is_list   = has_shortcode($content, 'fides_wallet_connector_catalog') && strpos($content, 'design="pilot"') !== false;
-        if ((! $is_detail && ! $is_list) || self::detail_page_id() === 0) {
+        $detail_page = self::detail_page_id();
+        if ($detail_page === 0) {
             return;
         }
-        $id = self::requested_id();
+        $is_detail = $post instanceof WP_Post && (int) $post->ID === $detail_page;
+        $id        = self::requested_id();
         if ($is_detail && self::is_detail_route()) {
             if ($id === '' || self::find($id) === null) {
                 status_header(404);
                 nocache_headers();
             }
             return;
+        }
+        if ($content !== '' && (has_shortcode($content, 'fides_wallet_connector_update_form') || has_shortcode($content, 'fides_wallet_connector_submit_form'))) {
+            return;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $from_query = isset($_GET['connector']);
+        if (! $from_query) {
+            $id = '';
         }
         if ($is_detail && $id === '' && preg_match('/\[fides_connector_detail[^\]]*\bid="([^"]+)"/', $content, $m)) {
             $id = $m[1];
