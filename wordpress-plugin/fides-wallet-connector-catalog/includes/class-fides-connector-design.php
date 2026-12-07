@@ -284,6 +284,14 @@ final class Fides_Connector_Design {
         wp_enqueue_style(self::STYLE_HANDLE);
         wp_enqueue_script('fides-design-system');
         wp_enqueue_script(self::SCRIPT_HANDLE);
+        static $localized = false;
+        if (! $localized) {
+            $localized = true;
+            wp_localize_script(self::SCRIPT_HANDLE, 'fidesConnectorRatings', array(
+                'api'   => rest_url('fides-catalog/v1/'),
+                'nonce' => wp_create_nonce('wp_rest'),
+            ));
+        }
     }
 
     // ---------- Routing ----------
@@ -538,6 +546,31 @@ final class Fides_Connector_Design {
             'utm_medium'   => 'referral',
             'utm_campaign' => 'connector_catalog',
         ), $url);
+    }
+
+    /**
+     * Matomo attributes, same contract as connectorAnalyticsAttrString() / connectorSalesTrackAttrString() in the
+     * shared fides-catalog-ui.js: provider id = orgId (or organization.id) without "org:", lowercased, "|" and spaces
+     * replaced by "-". connector-design.js sends "Provider Outbound" on click and "Detail Open" on the record page.
+     */
+    public static function analytics_attrs(array $item): string {
+        $safe     = static function ($v): string {
+            return (string) preg_replace('/\s+/', '-', str_replace('|', '-', strtolower(trim((string) $v))));
+        };
+        $org      = is_array($item['organization'] ?? null) ? $item['organization'] : array();
+        $provider = $safe(preg_replace('/^org:/i', '', (string) ($item['orgId'] ?? ($org['orgId'] ?? ($org['id'] ?? '')))));
+        $entity   = $safe($item['id'] ?? '');
+        if ($provider === '' || $entity === '') {
+            return '';
+        }
+        return ' data-provider-id="' . esc_attr($provider) . '" data-provider-name="' . esc_attr(trim((string) ($org['name'] ?? ''))) . '"'
+            . ' data-entity-type="connector" data-entity-id="' . esc_attr($entity) . '" data-entity-name="' . esc_attr(trim((string) ($item['name'] ?? ''))) . '"';
+    }
+
+    /** @param string $link_type product | documentation | demo | code_repository (main's provider outbound link types). */
+    public static function sales_track_attrs(array $item, string $link_type): string {
+        $attrs = self::analytics_attrs($item);
+        return $attrs === '' ? '' : ' data-sales-track="wallet-link"' . $attrs . ' data-link-type="' . esc_attr($link_type) . '" data-matomo-ignore="1"';
     }
 
     public static function logo(array $item): string {

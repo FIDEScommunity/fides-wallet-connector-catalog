@@ -86,7 +86,7 @@ final class Fides_Connector_Detail_Page {
 
         ob_start();
         ?>
-<div class="fides-ds fides-cx fides-cx-detail" data-connector-id="<?php echo esc_attr($id); ?>">
+<div class="fides-ds fides-cx fides-cx-detail" data-connector-id="<?php echo esc_attr($id); ?>"<?php echo Fides_Connector_Design::analytics_attrs($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
   <div class="fides-ds-page fides-cx__page">
     <?php
     echo Fides_DS_Detail_Top::render(array( // phpcs:ignore WordPress.Security.EscapeOutput
@@ -125,11 +125,11 @@ final class Fides_Connector_Detail_Page {
     </header>
     <div class="fides-cx-statusrow fides-cx-narrow-only">
       <?php echo self::tier_html($item, ''); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-      <?php echo self::likes_html($likes); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      <?php echo self::likes_html($id, $likes, '', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     </div>
     <div class="fides-cx-actionsrow">
       <?php echo self::actions_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-      <?php echo self::likes_html($likes, 'fides-cx-wide-only'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      <?php echo self::likes_html($id, $likes, 'fides-cx-wide-only', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     </div>
     <?php echo self::summary_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
@@ -228,11 +228,25 @@ final class Fides_Connector_Detail_Page {
             . '<p>' . esc_html($text) . '</p></details>';
     }
 
-    /** Read-only like count: the pilot shows the stored count, liking itself happens in the live catalog. */
-    private static function likes_html(int $likes, string $class = ''): string {
-        return '<p class="fides-cx-likes' . ($class !== '' ? ' ' . $class : '') . '">'
-            . '<span class="fides-cx-likes__count"><span aria-hidden="true">☆</span> <span data-no-translation>' . esc_html((string) $likes) . '</span> <span>' . ($likes === 1 ? 'like' : 'likes') . '</span></span>'
-            . '<span class="fides-cx-likes__note">Liking is not available in this preview</span></p>';
+    /**
+     * Like control on the shared ratings endpoint (fides-catalog/v1/ratings, one like per signed-in user, as in the
+     * old modal). The button state (aria-pressed) and the count are filled in by connector-design.js from
+     * ratings/batch, so a cached page stays correct; signed-out visitors get a sign-in link.
+     */
+    private static function likes_html(string $id, int $likes, string $class, string $page_url): string {
+        $count = '<span class="fides-cx-likes__count"><span aria-hidden="true" data-cx-like-star>☆</span> <span data-no-translation data-cx-like-count>'
+            . esc_html((string) $likes) . '</span> <span data-cx-like-word>' . ($likes === 1 ? 'like' : 'likes') . '</span></span>';
+        $html  = '<div class="fides-cx-likes' . ($class !== '' ? ' ' . $class : '') . '" data-cx-like="' . esc_attr($id) . '">';
+        if (is_user_logged_in()) {
+            $html .= '<button type="button" class="fides-cx-like" aria-pressed="false" data-cx-like-toggle>' . $count
+                . '<span class="fides-ds-visually-hidden"> Like this wallet connector</span></button>';
+        } else {
+            $html .= $count . '<a class="fides-cx-likes__note" href="' . esc_url(wp_login_url($page_url)) . '">Sign in to like</a>';
+        }
+        $html .= '<template data-cx-like-parts><span data-part="one">like</span><span data-part="many">likes</span>'
+            . '<span data-part="error">Your like could not be saved. Please try again.</span></template>'
+            . '<p class="fides-cx-likes__status fides-ds-visually-hidden" role="status" data-cx-like-status></p></div>';
+        return $html;
     }
 
     /**
@@ -244,21 +258,21 @@ final class Fides_Connector_Detail_Page {
         foreach ((array) ($item['playgroundUrls'] ?? array()) as $url) {
             $url = Fides_Connector_Design::http_url($url);
             if ($url !== '') {
-                $targets[] = array('Try playground', $url);
+                $targets[] = array('Try playground', $url, 'demo');
                 break;
             }
         }
         $site = Fides_Connector_Design::http_url($item['website'] ?? '');
         if ($site !== '') {
-            $targets[] = array('Visit product page', $site);
+            $targets[] = array('Visit product page', $site, 'product');
         }
         $docs = Fides_Connector_Design::http_url($item['documentation'] ?? '');
         if ($docs !== '') {
-            $targets[] = array('View documentation', $docs);
+            $targets[] = array('View documentation', $docs, 'documentation');
         }
         $html = '';
         foreach ($targets as $i => $target) {
-            $html .= '<a class="fides-cx-btn ' . ($i === 0 ? 'fides-cx-btn--primary' : 'fides-cx-btn--outline') . '" href="' . esc_url(Fides_Connector_Design::outbound_url($target[1])) . '" rel="noopener" target="_blank">'
+            $html .= '<a class="fides-cx-btn ' . ($i === 0 ? 'fides-cx-btn--primary' : 'fides-cx-btn--outline') . '" href="' . esc_url(Fides_Connector_Design::outbound_url($target[1])) . '"' . Fides_Connector_Design::sales_track_attrs($item, $target[2]) . ' rel="noopener" target="_blank">'
                 . '<span>' . esc_html($target[0]) . '</span> <span aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
         }
         return $html !== '' ? '<p class="fides-cx-hero__actions">' . $html . '</p>' : '';
@@ -336,7 +350,7 @@ final class Fides_Connector_Detail_Page {
                 self::term('Managed service', 'managedService')   => self::boolean($item['managedService'] ?? null),
                 self::term('Open source', 'openSource') => self::boolean($item['openSource'] ?? null),
                 self::term('License', 'license') => esc_html(Fides_Connector_Design::license_label($item)),
-                'Repository'       => $repo !== '' ? self::external_link($repo, (string) preg_replace('~^https?://(www\.)?~i', '', $repo)) : '',
+                'Repository'       => $repo !== '' ? self::external_link($repo, (string) preg_replace('~^https?://(www\.)?~i', '', $repo), '', Fides_Connector_Design::sales_track_attrs($item, 'code_repository')) : '',
                 'Provider'         => self::provider_html($item),
                 'Country'          => esc_html($country),
                 'Wallet product'   => $wallet,
@@ -516,8 +530,8 @@ final class Fides_Connector_Detail_Page {
         return array_values($videos);
     }
 
-    private static function external_link(string $url, string $text, string $class = ''): string {
-        return '<a' . ($class !== '' ? ' class="' . esc_attr($class) . '"' : '') . ' href="' . esc_url(Fides_Connector_Design::outbound_url($url)) . '" rel="noopener" target="_blank">'
+    private static function external_link(string $url, string $text, string $class = '', string $attrs = ''): string {
+        return '<a' . ($class !== '' ? ' class="' . esc_attr($class) . '"' : '') . ' href="' . esc_url(Fides_Connector_Design::outbound_url($url)) . '"' . $attrs . ' rel="noopener" target="_blank">'
             . esc_html($text) . '<span aria-hidden="true"> ↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
     }
 

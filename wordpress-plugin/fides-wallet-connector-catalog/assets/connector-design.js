@@ -813,11 +813,97 @@
     apply();
   }
 
+  // ---------- Matomo (same events as the shared fides-catalog-ui.js on main) ----------
+  // Only pushes to an existing _paq (no tracker means analytics is off) and respects Do Not Track.
+  function trackMatomo(category, action, name) {
+    if (typeof window._paq === "undefined") return;
+    if (navigator.doNotTrack === "1" || navigator.doNotTrack === "yes") return;
+    try { window._paq.push(["trackEvent", category, action, name]); } catch (e) { /* analytics must never break the page */ }
+  }
+  function safePart(value) { return String(value || "").trim().toLowerCase().replace(/\|/g, "-").replace(/\s+/g, "-"); }
+  function outboundHost(href) {
+    try {
+      var url = new URL(href, location.href);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+      if (url.origin === location.origin || url.hostname.replace(/^www\./, "").toLowerCase() === location.hostname.replace(/^www\./, "").toLowerCase()) return "";
+      return url.hostname.toLowerCase();
+    } catch (e) { return ""; }
+  }
+  function initTracking() {
+    document.addEventListener("click", function (event) {
+      var link = event.target && event.target.closest && event.target.closest('.fides-cx [data-sales-track="wallet-link"]');
+      if (!link) return;
+      var d = link.dataset, dest = outboundHost(link.getAttribute("href"));
+      var parts = [safePart(d.providerId), safePart(d.entityType), safePart(d.entityId), safePart(d.linkType), dest];
+      if (parts.every(Boolean) && parts[1] === "connector") trackMatomo("Wallet Connector Catalog", "Provider Outbound", parts.join("|"));
+    }, true);
+    var detail = document.querySelector(".fides-cx-detail[data-entity-id]");
+    if (detail) trackMatomo("Wallet Connector Catalog", "Detail Open", [safePart(detail.dataset.providerId), "connector", safePart(detail.dataset.entityId)].join("|"));
+  }
+
+  // ---------- Likes (shared fides-catalog/v1 ratings endpoint, one like per signed-in user) ----------
+  function initLikes(root) {
+    var boxes = root.querySelectorAll("[data-cx-like]");
+    var cfg = window.fidesConnectorRatings || {};
+    if (!boxes.length || !cfg.api) return;
+    var id = boxes[0].getAttribute("data-cx-like");
+    var tpl = boxes[0].querySelector("[data-cx-like-parts]");
+    var part = function (name) { var el = tpl && tpl.content.querySelector('[data-part="' + name + '"]'); return el ? el.textContent : ""; };
+    var state = { count: 0, mine: false, saving: false };
+    function render() {
+      Array.prototype.forEach.call(boxes, function (box) {
+        box.querySelector("[data-cx-like-count]").textContent = String(state.count);
+        box.querySelector("[data-cx-like-word]").textContent = state.count === 1 ? part("one") : part("many");
+        box.querySelector("[data-cx-like-star]").textContent = state.mine ? "\u2605" : "\u2606";
+        var btn = box.querySelector("[data-cx-like-toggle]");
+        if (btn) { btn.setAttribute("aria-pressed", state.mine ? "true" : "false"); btn.setAttribute("aria-busy", state.saving ? "true" : "false"); }
+      });
+    }
+    function apply(data, summary) {
+      summary = summary || {};
+      var likes = Number(summary.likes);
+      state.count = isFinite(likes) ? likes : (Number(summary.count) || 0);
+      state.mine = Number(data && data.my_like) > 0 || Number(data && data.my_rating) > 0;
+    }
+    function call(method, path, params, body) {
+      var url = new URL(cfg.api + path, location.href);
+      Object.keys(params).forEach(function (k) { url.searchParams.set(k, params[k]); });
+      return fetch(url.toString(), {
+        method: method, credentials: "same-origin",
+        headers: Object.assign({ "X-WP-Nonce": cfg.nonce || "" }, body ? { "Content-Type": "application/json" } : {}),
+        body: body ? JSON.stringify(body) : undefined
+      }).then(function (res) { return res.json().catch(function () { return {}; }).then(function (json) { if (!res.ok) throw new Error("like_failed"); return json; }); });
+    }
+    call("GET", "ratings/batch", { type: "connector", ids: id, _wpnonce: cfg.nonce || "" }).then(function (data) {
+      var r = data && data.results && data.results[id];
+      if (r) { apply(r, r); render(); }
+    }).catch(function () { /* keep the server-rendered count */ });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-cx-like-toggle]"), function (btn) {
+      btn.addEventListener("click", function () {
+        if (state.saving) return;
+        var before = { count: state.count, mine: state.mine };
+        var removing = state.mine;
+        state.saving = true; state.mine = !removing; state.count = Math.max(0, state.count + (removing ? -1 : 1));
+        render();
+        var req = removing
+          ? call("DELETE", "ratings", { _wpnonce: cfg.nonce || "", type: "connector", item_id: id })
+          : call("POST", "ratings", { _wpnonce: cfg.nonce || "" }, { type: "connector", item_id: id, rating: 1 });
+        req.then(function (data) { apply(data, data && data.summary); })
+          .catch(function () {
+            state.count = before.count; state.mine = before.mine;
+            Array.prototype.forEach.call(root.querySelectorAll("[data-cx-like-status]"), function (s) { s.textContent = part("error"); });
+          })
+          .then(function () { state.saving = false; render(); });
+      });
+    });
+  }
+
   onReady(function () {
+    initTracking();
     Array.prototype.forEach.call(document.querySelectorAll(".fides-cx"), function (root) {
       logoFallbacks(root);
       if (root.hasAttribute("data-cx-overview")) initOverview(root);
-      else { initTabs(root); initDescription(root); }
+      else { initTabs(root); initDescription(root); initLikes(root); }
     });
   });
 })();

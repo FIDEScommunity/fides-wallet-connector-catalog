@@ -581,3 +581,11 @@
   .fides-cx .fides-cx-cards--list .fides-cx-card__provider, .fides-cx .fides-cx-cards--list .fides-cx-card__meta { margin: 0; color: #465C7A; font-size: 0.8125rem; line-height: 1.4; font-weight: 500; overflow-wrap: anywhere; }
   .fides-cx .fides-cx-cards--list .fides-cx-card__likes { display: none; }
 }
+
+/* Like toggle (signed-in users) */
+.fides-cx-like { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 12px; border: 1px solid var(--cx-line, #d0d5dd); border-radius: 0; background: transparent; color: var(--cx-ink); font: inherit; cursor: pointer; }
+.fides-cx-like:hover { border-color: var(--cx-ink); }
+.fides-cx-like[aria-pressed="true"] { border-color: #075DCC; color: #075DCC; }
+.fides-cx-like[aria-pressed="true"] .fides-cx-likes__count { color: #075DCC; }
+.fides-cx-like[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+.fides-cx-like:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; }

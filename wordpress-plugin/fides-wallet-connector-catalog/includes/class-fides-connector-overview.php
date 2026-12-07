@@ -328,7 +328,7 @@ final class Fides_Connector_Overview {
             $caps[] = 'EUDI';
         }
         $likes    = Fides_Connector_Design::likes($id);
-        return '<article class="fides-cx-card" data-connector-id="' . esc_attr($id) . '">'
+        return '<article class="fides-cx-card" data-connector-id="' . esc_attr($id) . '"' . Fides_Connector_Design::analytics_attrs($item) . '>'
             . '<div class="fides-cx-card__logo">' . self::logo_html($item, $eager) . '</div>'
             . '<div class="fides-cx-card__body">'
             . '<h3 class="fides-cx-card__title"><a class="fides-cx-card__link" href="' . esc_url(Fides_Connector_Design::detail_url($id)) . '">' . esc_html($name) . '</a></h3>'
