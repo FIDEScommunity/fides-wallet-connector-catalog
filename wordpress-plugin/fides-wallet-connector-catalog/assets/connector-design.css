@@ -629,9 +629,10 @@
 .fides-cx .fides-cx-hero__tier { display: flex; align-items: center; gap: 2px; margin: 0; color: var(--cx-text); font-size: 0.875rem; font-weight: 600; line-height: 1.25rem; }
 .fides-cx .fides-cx-hero__tier.fides-cx-tier--official { color: var(--cx-blue-dark); }
 .fides-cx .fides-cx-hero__tier .fides-cx-info { margin: -6px -6px -6px 0; color: inherit; }
-.fides-cx .fides-cx-hero__side { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 10px; }
+.fides-cx .fides-cx-hero__side { position: relative; display: flex; flex: 0 0 auto; align-self: center; align-items: center; }
 .fides-cx .fides-cx-hero__logo { position: static; transform: none; width: 84px; height: 84px; margin: 0; }
-.fides-cx .fides-cx-hero__tools { position: static; display: flex; flex-direction: row; justify-content: flex-end; gap: 8px; }
+/* Out of the flow so the row never moves or shrinks the logo. */
+.fides-cx .fides-cx-hero__tools { position: absolute; top: auto; right: 0; bottom: calc(100% + 8px); display: flex; gap: 8px; }
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 40px; height: 40px; border: 1px solid #9DB3CD; border-radius: 4px; background: #fff; color: #245482 !important; }
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link:hover { border-color: var(--cx-link); color: var(--cx-link) !important; }
 .fides-cx .fides-cx-hero__tools .fides-cx-icon-link:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; }
@@ -639,7 +640,8 @@
 @media (max-width: 1023.98px) {
   .fides-cx .fides-cx-hero { align-items: flex-start; gap: 8px; min-height: 0; padding: 20px 12px 12px; }
   .fides-cx .fides-cx-hero__identity { gap: 8px; }
-  .fides-cx .fides-cx-hero__logo { width: 60px; height: 60px; margin: 0; }
+  .fides-cx .fides-cx-hero__side { align-self: flex-start; }
+  .fides-cx .fides-cx-hero__logo { width: 60px; height: 60px; margin: 28px 0 0; }
   /* No header icons on phones and tablets; the closing band links the update form. */
   .fides-cx .fides-cx-hero__tools { display: none; }
 }
