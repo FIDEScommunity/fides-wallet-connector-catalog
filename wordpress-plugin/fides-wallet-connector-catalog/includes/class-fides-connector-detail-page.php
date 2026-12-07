@@ -129,7 +129,7 @@ final class Fides_Connector_Detail_Page {
       <?php echo self::actions_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       <div class="fides-cx-actionsrow__end">
       <?php if (has_action('fides_assistant_enqueue_headless') !== false) : ?>
-        <button type="button" class="fides-cx-btn fides-cx-btn--outline fides-cx-ask" data-cx-ask-fides="record" data-cx-ask-prefill="<?php echo esc_attr(sprintf(Fides_Connector_Design::translated('What is %s and which wallets and protocols does it support?'), $name)); ?>" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>"><span>Ask FIDES</span><span class="fides-ds-visually-hidden"> about this wallet connector</span></button>
+        <button type="button" class="fides-cx-btn fides-cx-btn--primary fides-cx-ask" data-cx-ask-fides="record" data-cx-ask-prefill="<?php echo esc_attr(sprintf(Fides_Connector_Design::translated('What is %s and which wallets and protocols does it support?'), $name)); ?>" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>"><span>Ask FIDES</span><span class="fides-ds-visually-hidden"> about this wallet connector</span></button>
       <?php endif; ?>
       <?php echo self::likes_html($id, $likes, 'fides-cx-wide-only', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       </div>
@@ -356,14 +356,14 @@ final class Fides_Connector_Detail_Page {
             array('Key capabilities', '', array(
                 self::term('Capabilities', 'connectorFunctions') => self::values_html($item, 'connectorFunctions'),
                 self::term('EUDI Wallet Connector', 'EUDI Wallet Connector') => self::eudi_value($item),
-            ), 'left'),
+            ), 'key'),
             array('Formats and protocols', '', array(
                 self::term('Credential formats', 'vcFormat')                => self::values_html($item, 'vcFormat'),
                 self::term('Issuance protocols', 'issuanceProtocol')        => self::values_html($item, 'issuanceProtocols'),
                 self::term('Presentation protocols', 'presentationProtocol') => self::values_html($item, 'presentationProtocols'),
                 self::term('Credential status methods', 'credentialStatus') => self::values_html($item, 'credentialStatusMethods'),
                 self::term('Interoperability profiles', 'interopProfile')   => self::values_html($item, 'interoperabilityProfiles'),
-            ), 'left'),
+            ), 'formats'),
             array('Product information', '', array(
                 self::term('Deployment model', 'deploymentModel') => esc_html(Fides_Connector_Design::deployment_label($deploy)),
                 self::term('Managed service', 'managedService')   => self::boolean($item['managedService'] ?? null),
@@ -373,24 +373,25 @@ final class Fides_Connector_Detail_Page {
                 'Provider'         => self::provider_html($item),
                 'Country'          => esc_html($country),
                 self::term('Wallet product', 'walletProduct', self::WALLET_PRODUCT_NOTE) => $wallet,
-            ), 'right'),
-            array('eIDAS roles', 'eidasRoles', null, 'right'),
+            ), 'product'),
+            array('eIDAS roles', 'eidasRoles', null, 'eidas'),
             array('Pricing', '', array(
                 'Pricing' => $pricing !== '' ? esc_html($pricing) : '',
-            ), 'right'),
+            ), 'pricing'),
         );
 
-        // Two columns from 1024px (left: key capabilities, formats and protocols); one column in this order below.
-        $cols = array('left' => '', 'right' => '');
+        // From 1024px a grid (connector-design.css): left Key capabilities, Formats and protocols, eIDAS roles; right
+        // Product information spanning the first two rows, Pricing beside eIDAS roles. Below 1024px one column in DOM order.
+        $out = '';
         foreach ($groups as $group) {
             list($title, $key, $rows, $col) = $group;
             $html = '';
             $heading = '<h3 class="fides-cx-spec__title">' . ($key !== '' ? self::term($title, $key) : esc_html($title)) . '</h3>';
             if ($rows === null) {
-                $cols[ $col ] .= '<section class="fides-cx-spec">' . $heading . self::option_list($key, $item) . '</section>';
+                $out .= '<section class="fides-cx-spec fides-cx-spec--' . $col . '">' . $heading . self::option_list($key, $item) . '</section>';
                 continue;
             }
-            $html .= '<section class="fides-cx-spec">' . $heading . '<dl class="fides-cx-spec__rows">';
+            $html .= '<section class="fides-cx-spec fides-cx-spec--' . $col . '">' . $heading . '<dl class="fides-cx-spec__rows">';
             foreach ($rows as $label => $value) {
                 $value = $value !== '' ? $value : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>';
                 // Labels built by term() are already HTML; plain labels are escaped here.
@@ -398,9 +399,9 @@ final class Fides_Connector_Detail_Page {
                 $html .= '<div class="fides-cx-spec__row"><dt>' . $dt . '</dt><dd>' . $value . '</dd></div>';
             }
             $html .= '</dl></section>';
-            $cols[ $col ] .= $html;
+            $out .= $html;
         }
-        return '<div class="fides-cx-specs__col">' . $cols['left'] . '</div><div class="fides-cx-specs__col">' . $cols['right'] . '</div>';
+        return $out;
     }
 
     /** ✓ Yes for true, the text "No" for an explicit false, '' (shown as "Not provided") otherwise. */

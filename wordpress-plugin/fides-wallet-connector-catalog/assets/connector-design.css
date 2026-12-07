@@ -612,5 +612,12 @@
   .fides-cx-actionsrow__end { width: 100%; justify-content: flex-end; }
 }
 
-/* Specifications: two independent columns from 1024px */
-.fides-cx-specs__col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+/* Specifications grid from 1024px: Product information spans Key capabilities + Formats and protocols */
+@media (min-width: 1024px) {
+  .fides-cx .fides-cx-specs { grid-template-areas: "key product" "formats product" "eidas pricing"; align-items: stretch; }
+  .fides-cx-spec--key { grid-area: key; }
+  .fides-cx-spec--formats { grid-area: formats; }
+  .fides-cx-spec--product { grid-area: product; }
+  .fides-cx-spec--eidas { grid-area: eidas; }
+  .fides-cx-spec--pricing { grid-area: pricing; }
+}
