@@ -161,7 +161,7 @@ final class Fides_Connector_Overview {
           </div>
           <?php if ($ask_fides) : ?>
             <span class="fides-cx-or fides-cx-wide-only" aria-hidden="true">or</span>
-            <button class="fides-cx-btn fides-cx-btn--primary fides-cx-wide-only" id="fides-ask-fides-trigger" type="button" data-cx-ask-fides="search" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>">Ask FIDES</button>
+            <button class="fides-cx-btn fides-cx-btn--primary fides-cx-toolbar__ask" id="fides-ask-fides-trigger" type="button" data-cx-ask-fides="search" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>">Ask FIDES</button>
           <?php endif; ?>
           <label class="fides-cx-sort fides-cx-wide-only" for="fides-cx-sort-select">
             <span>Sort by:</span>
@@ -200,11 +200,10 @@ final class Fides_Connector_Overview {
         </div>
 
         <div class="fides-cx-kpiblock fides-cx-wide-only">
-        <p class="fides-cx-kpis__scope" id="fides-cx-kpis-scope">Figures for the current results</p>
-        <ul class="fides-cx-kpis" aria-labelledby="fides-cx-kpis-scope" data-cx-swap="kpis" data-no-dynamic-translation>
+        <ul class="fides-cx-kpis" data-cx-swap="kpis" data-no-dynamic-translation>
           <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="total"><?php echo esc_html((string) $metrics['total']); ?></span><span class="fides-cx-kpis__label">Wallet Connectors</span></li>
-          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="countries"><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label">Countries</span></li>
           <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="eudi"><?php echo esc_html((string) $metrics['eudi']); ?></span><span class="fides-cx-kpis__label">EUDI Connectors</span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="countries"><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label">Countries</span></li>
           <?php if ($metrics['updated'] !== null) : ?>
             <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="updated"><?php echo esc_html((string) $metrics['updated']); ?></span><span class="fides-cx-kpis__label">Updated in the last 30 days</span></li>
           <?php endif; ?>

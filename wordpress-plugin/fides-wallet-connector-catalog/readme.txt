@@ -32,6 +32,7 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 == Changelog ==
 
 = Unreleased (design pilot) =
+* 1.5.0-pilot.1: KPI scope line removed, KPI order Wallet Connectors, EUDI Connectors, Countries, Updated; selection dot after the filter (i); overview Ask FIDES stays right after the search box at every width; record Ask FIDES stays right-aligned beside the action buttons (or just under them on phones).
 * 1.5.0-pilot.1: filter (i) inline right after the group name (separate button, still keyboard reachable); editable intro links underlined in link colour with hover and focus states; EUDI Wallet Connector shows Yes or No (same rule as the filter); "Updated in the last 30 days" KPI, the "Last updated" sort (as on main) and a localized "Last updated" date in the record header are back.
 * 1.5.0-pilot.1: record page Ask FIDES is the blue primary button, as on the overview. Specifications from 1024px: left Key capabilities, Formats and protocols, eIDAS roles; right Product information stretched to the height of the first two groups, Pricing beside eIDAS roles. One column below 1024px.
 * 1.5.0-pilot.1: outbound links on the record page (product page, documentation, playground, repository, media) get the same attribution as the old modal: utm_source=fides.community, utm_medium=referral, utm_campaign=connector_catalog; not for this site, (*.)fides.community, non-http(s) links or links that already carry utm_source. Filter `fides_catalog_outbound_utm` (false) switches it off.

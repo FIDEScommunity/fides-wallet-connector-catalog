@@ -175,7 +175,9 @@
 
 @media (max-width: 1023.98px) {
   .fides-cx-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; padding: 9px; border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-soft); }
-  .fides-cx-controls .fides-cx-toolbar { display: block; }
+  .fides-cx-controls .fides-cx-toolbar { flex-wrap: nowrap; }
+  .fides-cx-controls .fides-cx-search { flex: 1 1 auto; }
+  .fides-cx .fides-cx-toolbar__ask { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
   .fides-cx-controls .fides-cx-chips { margin: 0; padding-inline: 4px; }
   .fides-cx-chip { min-height: 36px; font-size: 0.875rem; }
   .fides-cx-controls .fides-cx-count { margin: 0; padding-inline: 4px; font-size: 0.875rem; font-weight: 400; }
@@ -590,8 +592,6 @@
 .fides-cx-like[aria-busy="true"] { opacity: 0.6; cursor: progress; }
 .fides-cx-like:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; }
 
-/* KPI scope line: the figures follow the active search and filters */
-.fides-cx .fides-cx-kpis__scope { margin: 0 0 6px; color: var(--cx-label); font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
 
 /* Filter group (i): beside the summary (not inside it), laid over the title row directly after the title text */
 .fides-cx-grouphead { position: relative; }
@@ -599,6 +599,8 @@
 .fides-cx .fides-cx-grouphead__info { position: absolute; z-index: 1; top: 0; left: 0; display: flex; align-items: center; gap: 2px; min-height: 44px; font-size: 0.8125rem; font-weight: 700; line-height: 1.125rem; pointer-events: none; }
 .fides-cx .fides-cx-grouphead__ghost { visibility: hidden; white-space: nowrap; }
 .fides-cx .fides-cx-grouphead__info .fides-cx-info { margin: 0 -6px 0 0; pointer-events: auto; }
+/* Selection dot after the (i), not under it: room for the 2px gap + 32px button - 6px overlap + 6px. */
+.fides-cx .fides-cx-grouphead.has-info .fides-cx-group__dot { margin-left: 34px; }
 @media (min-width: 1024px) { .fides-cx .fides-cx-grouphead__info { left: 15px; } }
 @media (max-width: 1023.98px) { .fides-cx .fides-cx-grouphead__info { min-height: 52px; font-size: 0.9375rem; } }
 
@@ -615,11 +617,9 @@
 .fides-cx .fides-cx-hero__org:hover { text-decoration-thickness: 2px; }
 
 /* Record actions: Ask FIDES and likes together on the right */
-.fides-cx-actionsrow__end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-left: auto; }
+.fides-cx-actionsrow__end { display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; margin-left: auto; }
+.fides-cx .fides-cx-actionsrow__end .fides-cx-ask { flex: 0 0 auto; white-space: nowrap; }
 .fides-cx .fides-cx-actionsrow__end .fides-cx-likes { margin-left: 0; padding-top: 0; }
-@media (max-width: 1023.98px) {
-  .fides-cx-actionsrow__end { width: 100%; justify-content: flex-end; }
-}
 
 /* Specifications grid from 1024px: Product information spans Key capabilities + Formats and protocols */
 @media (min-width: 1024px) {
