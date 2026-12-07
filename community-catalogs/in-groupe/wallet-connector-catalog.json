@@ -13,9 +13,6 @@
       "issuanceProtocols": [
         "OpenID4VCI"
       ],
-      "playgroundUrls": [
-        "https://aptitude-verifier-playground.utoconnect.com/"
-      ],
       "deploymentModel": "saas",
       "openSource": false,
       "license": "proprietary",

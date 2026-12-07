@@ -8,7 +8,6 @@
       "description": "Configure digital identity providers for verification in Didit. EUDI Wallet availability is listed as coming soon in the referenced integration information.",
       "website": "https://didit.me/solutions/eid-verification/",
       "connectorFunctions": [
-        "issuer",
         "verifier"
       ],
       "deploymentModel": "saas",
@@ -24,9 +23,6 @@
       "managedService": false,
       "presentationProtocols": [
         "OpenID4VP"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
       ]
     }
   ]

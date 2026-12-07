@@ -8,7 +8,6 @@
       "description": "Authenticate users through one integration for electronic identity schemes and digital wallets, with support for EUDI Wallet integration.",
       "website": "https://www.signicat.com/nl/producten/online-identificatie/eid-hub",
       "connectorFunctions": [
-        "issuer",
         "verifier"
       ],
       "deploymentModel": "saas",
@@ -31,10 +30,7 @@
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ],
-      "documentation": "https://developer.signicat.com/docs/eid-hub/identity-wallets/eudi-wallet/integration-guide/implement/",
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ]
+      "documentation": "https://developer.signicat.com/docs/eid-hub/identity-wallets/eudi-wallet/integration-guide/implement/"
     }
   ]
 }
