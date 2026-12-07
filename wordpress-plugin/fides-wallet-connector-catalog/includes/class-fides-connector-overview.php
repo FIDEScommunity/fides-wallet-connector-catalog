@@ -382,6 +382,8 @@ final class Fides_Connector_Overview {
                 ? Fides_Connector_Detail_Page::info_html((string) $def['label'], (string) $def['vocab'], $vocab, 'Explain filter: ' . $def['label'])
                 : '';
             // The (i) sits next to the summary, not inside it: a button inside <summary> is not keyboard-reliable.
+            // The (i) follows the title inline: an invisible copy of the title (aria-hidden) sets its position.
+            $info     = $info !== '' ? '<span class="fides-cx-grouphead__info"><span class="fides-cx-grouphead__ghost" aria-hidden="true">' . esc_html($def['label']) . '</span>' . $info . '</span>' : '';
             $html    .= '<div class="fides-cx-grouphead' . ($info !== '' ? ' has-info' : '') . '">' . $info
                 . '<details class="fides-cx-group"' . ($open ? ' open' : '') . ($empty ? ' hidden' : '') . ' data-cx-group="' . esc_attr($group) . '">'
                 . '<summary class="fides-cx-group__title"><span>' . esc_html($def['label']) . '</span>'

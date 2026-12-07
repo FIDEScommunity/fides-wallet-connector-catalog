@@ -39,6 +39,7 @@ final class Fides_Connector_Design {
     /** Sort keys and labels of the listing script, in its order. */
     public const SORTS = array(
         'explore'     => 'Explore',
+        'lastUpdated' => 'Last updated',
         'rating'      => 'Likes',
         'az'          => 'A-Z',
     );
@@ -998,6 +999,10 @@ final class Fides_Connector_Design {
             if ($sort === 'az') {
                 return $name;
             }
+            if ($sort === 'lastUpdated') {
+                $diff = self::updated_ts($b) - self::updated_ts($a);
+                return $diff !== 0 ? $diff : $name;
+            }
             if ($defer) {
                 $logo = (self::logo($a) !== '' ? 0 : 1) - (self::logo($b) !== '' ? 0 : 1);
                 if ($logo !== 0) {
@@ -1022,10 +1027,30 @@ final class Fides_Connector_Design {
                 $countries[ self::country_code($item) ] = true;
             }
         }
-        // Only reliable figures. firstSeenAt is the crawler's first sighting (the launch import for most records) and
-        // updatedAt follows bulk file changes, so "new" and "updated" stay hidden (null) until the data supports them.
-        $eudi = count(array_filter($items, array(__CLASS__, 'is_eudi')));
-        return array('total' => count($items), 'new' => null, 'updated' => null, 'countries' => count($countries), 'eudi' => $eudi);
+        // firstSeenAt is the crawler's first sighting (the launch import for most records), so "new" stays hidden (null).
+        $eudi    = count(array_filter($items, array(__CLASS__, 'is_eudi')));
+        $updated = count(array_filter($items, array(__CLASS__, 'updated_recently')));
+        return array('total' => count($items), 'new' => null, 'updated' => $updated, 'countries' => count($countries), 'eudi' => $eudi);
+    }
+
+    /** Updated in the last 30 days (updatedAt, else fetchedAt), as updatedLast30Days in the listing script on main. */
+    public static function updated_recently(array $item): bool {
+        $ts = self::updated_ts($item);
+        return $ts > 0 && $ts >= time() - 30 * DAY_IN_SECONDS;
+    }
+
+    /** Date of updated_ts() as "7 December 2026", with Dutch month names on the Dutch site. */
+    public static function updated_date(array $item): string {
+        $ts = self::updated_ts($item);
+        if ($ts <= 0) {
+            return '';
+        }
+        $month = (int) gmdate('n', $ts);
+        $nl    = strpos((string) determine_locale(), 'nl') === 0;
+        $names = $nl
+            ? array('januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december')
+            : array('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December');
+        return gmdate('j', $ts) . ' ' . $names[ $month - 1 ] . ' ' . gmdate('Y', $ts);
     }
 
     /**
@@ -1055,7 +1080,7 @@ final class Fides_Connector_Design {
             foreach (array_keys(self::GROUPS) as $group) {
                 $values[ $group ] = self::group_values($item, $group);
             }
-            $values['_'] = array('id' => $id, 'logo' => self::logo($item) !== '', 'rank' => $ranks[ $id ]);
+            $values['_'] = array('id' => $id, 'logo' => self::logo($item) !== '', 'upd' => self::updated_recently($item), 'rank' => $ranks[ $id ]);
             $rows[]      = $values;
         }
         return array(

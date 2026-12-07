@@ -403,12 +403,13 @@
 
       /* Count and KPIs of the current results (same rules as Fides_Connector_Design::metrics) */
       swap("count", '<span data-no-translation>' + total + '</span> <span>' + esc(part(total === 1 ? "one" : "many").textContent) + "</span>", false);
-      var countries = {}, eudiCount = 0;
+      var countries = {}, eudiCount = 0, updatedCount = 0;
       rows.forEach(function (values) {
         (values.country || []).forEach(function (c) { countries[c] = true; });
         if ((values.eudi || []).indexOf("eudi") !== -1) eudiCount++;
+        if (values._.upd) updatedCount++;
       });
-      var kpiValues = { total: total, countries: Object.keys(countries).length, eudi: eudiCount };
+      var kpiValues = { total: total, countries: Object.keys(countries).length, eudi: eudiCount, updated: updatedCount };
       Array.prototype.forEach.call(root.querySelectorAll("[data-cx-kpi]"), function (el) {
         var key = el.getAttribute("data-cx-kpi");
         if (Object.prototype.hasOwnProperty.call(kpiValues, key)) el.textContent = String(kpiValues[key]);

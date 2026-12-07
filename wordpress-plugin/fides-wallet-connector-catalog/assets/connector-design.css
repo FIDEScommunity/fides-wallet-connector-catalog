@@ -593,13 +593,22 @@
 /* KPI scope line: the figures follow the active search and filters */
 .fides-cx .fides-cx-kpis__scope { margin: 0 0 6px; color: var(--cx-label); font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
 
-/* Filter group (i): beside the summary (not inside it), over the right end of the title row */
+/* Filter group (i): beside the summary (not inside it), laid over the title row directly after the title text */
 .fides-cx-grouphead { position: relative; }
 .fides-cx-grouphead:has(> details[hidden]) { display: none; }
-.fides-cx .fides-cx-grouphead > .fides-cx-info { position: absolute; z-index: 1; top: 6px; right: 36px; margin: 0; }
-@media (max-width: 1023.98px) {
-  .fides-cx .fides-cx-grouphead > .fides-cx-info { top: 10px; right: 38px; }
-}
+.fides-cx .fides-cx-grouphead__info { position: absolute; z-index: 1; top: 0; left: 0; display: flex; align-items: center; gap: 2px; min-height: 44px; font-size: 0.8125rem; font-weight: 700; line-height: 1.125rem; pointer-events: none; }
+.fides-cx .fides-cx-grouphead__ghost { visibility: hidden; white-space: nowrap; }
+.fides-cx .fides-cx-grouphead__info .fides-cx-info { margin: 0 -6px 0 0; pointer-events: auto; }
+@media (min-width: 1024px) { .fides-cx .fides-cx-grouphead__info { left: 15px; } }
+@media (max-width: 1023.98px) { .fides-cx .fides-cx-grouphead__info { min-height: 52px; font-size: 0.9375rem; } }
+
+/* Overview intro: editable content links are visibly links */
+.fides-cx .fides-cx-intro__full > p a, .fides-cx .fides-cx-intro__lead a { color: #075DCC; text-decoration: underline; text-underline-offset: 2px; }
+.fides-cx .fides-cx-intro__full > p a:hover { color: #004BA8; text-decoration-thickness: 2px; }
+.fides-cx .fides-cx-intro__full > p a:focus-visible, .fides-cx .fides-cx-intro__lead a:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; border-radius: 2px; }
+
+/* Detail header: last updated date */
+.fides-cx .fides-cx-hero__updated { margin: 8px 0 0; color: var(--cx-label); font-size: 0.8125rem; line-height: 1.125rem; }
 
 /* Provider name links: recognisable as links without hover */
 .fides-cx .fides-cx-hero__org, .fides-cx .fides-cx-spec__rows dd a:not(.fides-ds-term) { color: var(--cx-link) !important; text-decoration: underline; text-underline-offset: 2px; }

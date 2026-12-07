@@ -111,6 +111,10 @@ final class Fides_Connector_Detail_Page {
             echo Fides_Connector_Design::provider_line_html($provider, $country, $org_url, 'fides-cx-hero__org'); // phpcs:ignore WordPress.Security.EscapeOutput
           ?></p>
         <?php endif; ?>
+        <?php $updated = Fides_Connector_Design::updated_date($item); ?>
+        <?php if ($updated !== '') : ?>
+          <p class="fides-cx-hero__updated"><span>Last updated</span> <time datetime="<?php echo esc_attr(gmdate('Y-m-d', Fides_Connector_Design::updated_ts($item))); ?>" data-no-translation><?php echo esc_html($updated); ?></time></p>
+        <?php endif; ?>
       </div>
       <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
       <div class="fides-cx-hero__tools">
@@ -303,13 +307,9 @@ final class Fides_Connector_Detail_Page {
         return '<dl class="fides-cx-summary">' . $html . '</dl>';
     }
 
-    /**
-     * ✓ Yes when the record is an EUDI Wallet Connector by the catalog's rule (isEudiWalletConnector true or the
-     * EUDI Wallet ARF profile, as the EUDI filter and the old pill); otherwise '' ("Not provided"): an explicit false
-     * is not shown as "No", because the flag is often missing or stale for records that never claimed it.
-     */
+    /** ✓ Yes / No by the catalog's rule (isEudiWalletConnector true or the EUDI Wallet ARF profile), as the EUDI filter. */
     private static function eudi_value(array $item): string {
-        return Fides_Connector_Design::is_eudi($item) ? self::yes('Yes') : '';
+        return Fides_Connector_Design::is_eudi($item) ? self::yes('Yes') : self::no();
     }
 
     /** Full option lists per integration field (Paper), keyed by the schema values. */
@@ -410,9 +410,13 @@ final class Fides_Connector_Detail_Page {
             return self::yes('Yes');
         }
         if ($value === false) {
-            return '<span class="fides-cx-mark fides-cx-mark--no">No</span>';
+            return self::no();
         }
         return '';
+    }
+
+    private static function no(): string {
+        return '<span class="fides-cx-mark fides-cx-mark--no">No</span>';
     }
 
     private static function yes(string $label): string {
