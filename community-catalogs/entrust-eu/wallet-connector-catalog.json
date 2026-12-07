@@ -5,10 +5,9 @@
     {
       "id": "entrust-eu-workflow-studio-present-digital-identity-wallet",
       "name": "Workflow Studio – Present Digital Identity Wallet",
-      "description": "Add a Present Digital Identity Wallet task to an Entrust onboarding workflow so users can present a government-issued digital identity credential.",
+      "description": "Preview of Entrust's Present Digital Identity Wallet task in Workflow Studio. It lets onboarding workflows verify government-issued digital identity credentials from France Identité and the German d-you wallet. Production availability will be announced separately.",
       "website": "https://documentation.identity.entrust.com/guide/eu-digital-identity-wallet/",
       "connectorFunctions": [
-        "issuer",
         "verifier"
       ],
       "deploymentModel": "saas",
@@ -27,9 +26,6 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
       ]
     }
   ]

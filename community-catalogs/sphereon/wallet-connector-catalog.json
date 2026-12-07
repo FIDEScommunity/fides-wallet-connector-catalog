@@ -26,8 +26,7 @@
         "vcdm_2_0"
       ],
       "issuanceProtocols": [
-        "OpenID4VCI",
-        "ISO 18013-5 (Device Retrieval)"
+        "OpenID4VCI"
       ],
       "presentationProtocols": [
         "OpenID4VP",
@@ -72,8 +71,7 @@
         "vcdm_2_0"
       ],
       "issuanceProtocols": [
-        "OpenID4VCI",
-        "ISO 18013-5 (Device Retrieval)"
+        "OpenID4VCI"
       ],
       "presentationProtocols": [
         "OpenID4VP",

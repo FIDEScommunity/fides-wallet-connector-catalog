@@ -15,7 +15,8 @@
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "mdoc"
+        "mdoc",
+        "sd_jwt_vc"
       ],
       "presentationProtocols": [
         "OpenID4VP"

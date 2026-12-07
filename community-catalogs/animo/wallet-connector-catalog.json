@@ -74,7 +74,7 @@
       "name": "Paradym Verifier",
       "description": "Verify credentials across formats, protocols, and trust layers with the Paradym Verifier API & Dashboard.",
       "website": "https://paradym.id/products/paradym-verifier",
-      "documentation": "https://docs.paradym.id/api-and-dashboard/issue-credentials",
+      "documentation": "https://docs.paradym.id/api-and-dashboard/verify-credentials",
       "playgroundUrls": [
         "https://playground.paradym.id/"
       ],
