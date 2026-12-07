@@ -639,9 +639,9 @@
 @media (max-width: 1023.98px) {
   .fides-cx .fides-cx-hero { align-items: flex-start; gap: 8px; min-height: 0; padding: 20px 12px 12px; }
   .fides-cx .fides-cx-hero__identity { gap: 8px; }
-  .fides-cx .fides-cx-hero__side { gap: 8px; }
   .fides-cx .fides-cx-hero__logo { width: 60px; height: 60px; margin: 0; }
-  .fides-cx .fides-cx-hero__tools .fides-cx-icon-link { width: 44px; height: 44px; }
+  /* No header icons on phones and tablets; the closing band links the update form. */
+  .fides-cx .fides-cx-hero__tools { display: none; }
 }
 
 /* Filters panel header: same height with and without a selection (badge and Clear) */

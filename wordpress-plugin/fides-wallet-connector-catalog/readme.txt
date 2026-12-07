@@ -32,7 +32,7 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 == Changelog ==
 
 = Unreleased (design pilot) =
-* 1.5.0-pilot.1: Record header icons (Edit when available, LinkedIn) sit side by side in one row above the logo on every width.
+* 1.5.0-pilot.1: Record header icons (Edit when available, LinkedIn) sit side by side in one row above the logo from 1024px; below 1024px there are no header icons (the closing band links the update form).
 * 1.5.0-pilot.1: Record action buttons sit in one row or stack full width (no 2 + 1); Learn more links in normal weight; filter (i) dialogs list the group definition and each option with its vocabulary definition, as on main; the record share icon is a LinkedIn button (same share link).
 * 1.5.0-pilot.1: Learn more shows only the three question links (record page and overview); record actions in two groups (outbound buttons; Ask FIDES with the likes, also below 1024px), each wrapping as a whole; the listing (i) opens the shared glossary dialog instead of an inline text.
 * 1.5.0-pilot.1: Learn more on the record page lists three questions with a short description (three columns from 1024px, stacked below), on the same Learn base as the existing link; below 1024px the header keeps the earlier layout (Share icon top right, no Edit icon; the closing band links the update form); Last updated with less space above and more below.
