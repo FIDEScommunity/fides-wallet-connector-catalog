@@ -3,8 +3,8 @@
   "orgId": "org:didit",
   "connectors": [
     {
-      "id": "didit-didit-eid-verification-eudi-aangekondigd",
-      "name": "Didit eID Verification – EUDI aangekondigd",
+      "id": "didit-eid-verification",
+      "name": "Didit eID Verification",
       "description": "Configure digital identity providers for verification in Didit. EUDI Wallet availability is listed as coming soon in the referenced integration information.",
       "website": "https://didit.me/solutions/eid-verification/",
       "connectorFunctions": [
