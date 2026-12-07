@@ -636,11 +636,40 @@ final class Fides_Connector_Design {
     }
 
     public static function update_url(array $item): string {
-        if (! is_user_logged_in()) {
+        if (! self::can_edit($item)) {
             return '';
         }
         $form = self::update_form_url();
         return $form !== '' ? add_query_arg('connector', rawurlencode((string) $item['id']), $form) : '';
+    }
+
+    /**
+     * Who may open the update form, same rule as userCanEditCatalogItem() in the shared fides-catalog-ui.js (the
+     * modal's "Suggest an update" on main): signed in; catalog admins always; Community listings any signed-in user;
+     * Official (Pro) listings only a user linked to the organization.
+     */
+    public static function can_edit(array $item): bool {
+        if (! is_user_logged_in()) {
+            return false;
+        }
+        $access = class_exists('Fides_Catalog_Org_Tier') && method_exists('Fides_Catalog_Org_Tier', 'edit_access_for_user')
+            ? (array) Fides_Catalog_Org_Tier::edit_access_for_user(get_current_user_id())
+            : array('isAdmin' => current_user_can('manage_options'));
+        if (! empty($access['isAdmin'])) {
+            return true;
+        }
+        $org = trim((string) ($item['orgId'] ?? ''));
+        if (strpos($org, 'org:') !== 0) {
+            return true;
+        }
+        $pro = self::is_official($item)
+            || (trim((string) ($item['catalogTier'] ?? '')) === '' && in_array($org, (array) ($access['proOrgIds'] ?? array()), true));
+        return ! $pro || in_array($org, (array) ($access['ownedOrgIds'] ?? array()), true);
+    }
+
+    /** Organization catalog overview (same option and default as main's organizationCatalogUrl). */
+    public static function organization_catalog_url(): string {
+        return self::http_url((string) get_option('fides_wallet_connector_organization_url', 'https://fides.community/ecosystem-explorer/organization-catalog/'));
     }
 
     /** Update form page, '' when this site has no published page with [fides_wallet_connector_update_form]. */
@@ -989,7 +1018,8 @@ final class Fides_Connector_Design {
         }
         // Only reliable figures. firstSeenAt is the crawler's first sighting (the launch import for most records) and
         // updatedAt follows bulk file changes, so "new" and "updated" stay hidden (null) until the data supports them.
-        return array('total' => count($items), 'new' => null, 'updated' => null, 'countries' => count($countries));
+        $eudi = count(array_filter($items, array(__CLASS__, 'is_eudi')));
+        return array('total' => count($items), 'new' => null, 'updated' => null, 'countries' => count($countries), 'eudi' => $eudi);
     }
 
     /**

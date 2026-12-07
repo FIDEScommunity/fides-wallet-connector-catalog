@@ -41,6 +41,9 @@ final class Fides_Connector_Detail_Page {
             return '';
         }
         Fides_Connector_Design::enqueue();
+        if (has_action('fides_assistant_enqueue_headless') !== false) {
+            do_action('fides_assistant_enqueue_headless');
+        }
         $listing = trim((string) $atts['listing_url']);
         $listing = $listing !== '' && $listing[0] === '/' ? home_url($listing) : $listing;
         if ($listing === '') {
@@ -108,11 +111,6 @@ final class Fides_Connector_Detail_Page {
             echo Fides_Connector_Design::provider_line_html($provider, $country, $org_url, 'fides-cx-hero__org'); // phpcs:ignore WordPress.Security.EscapeOutput
           ?></p>
         <?php endif; ?>
-        <?php if (Fides_Connector_Design::is_eudi($item)) : ?>
-          <p class="fides-cx-hero__meta">
-            <?php if (Fides_Connector_Design::is_eudi($item)) : ?><span class="fides-cx-tag">EUDI Wallet Connector</span><?php echo self::info_button('EUDI Wallet Connector', 'EUDI Wallet Connector'); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php endif; ?>
-          </p>
-        <?php endif; ?>
       </div>
       <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
       <div class="fides-cx-hero__tools">
@@ -129,6 +127,9 @@ final class Fides_Connector_Detail_Page {
     </div>
     <div class="fides-cx-actionsrow">
       <?php echo self::actions_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      <?php if (has_action('fides_assistant_enqueue_headless') !== false) : ?>
+        <button type="button" class="fides-cx-btn fides-cx-btn--outline fides-cx-ask" data-cx-ask-fides="record" data-cx-ask-prefill="<?php echo esc_attr($name); ?>" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>"><span>Ask FIDES</span><span class="fides-ds-visually-hidden"> about this wallet connector</span></button>
+      <?php endif; ?>
       <?php echo self::likes_html($id, $likes, 'fides-cx-wide-only', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     </div>
     <?php echo self::summary_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -284,17 +285,27 @@ final class Fides_Connector_Detail_Page {
         $deploy   = trim((string) ($item['deploymentModel'] ?? ''));
         $rows     = array(
             array('Capabilities', 'connectorFunctions', self::values_html($item, 'connectorFunctions', ' · ')),
+            array('EUDI Wallet Connector', 'EUDI Wallet Connector', self::eudi_value($item)),
             array('Deployment', 'deploymentModel', Fides_Connector_Design::deployment_label($deploy)),
             array('Interoperability', 'interopProfile', implode(' · ', $profiles)),
         );
         $html = '';
         foreach ($rows as $row) {
             list($label, $key, $value) = $row;
-            // Capabilities is already HTML (Issuer and Verifier open their own definitions, as in the old modal).
-            $value_html = $key === 'connectorFunctions' ? $value : esc_html($value);
+            // Capabilities and EUDI are already HTML (Issuer and Verifier open their own definitions, as in the old modal).
+            $value_html = in_array($key, array('connectorFunctions', 'EUDI Wallet Connector'), true) ? $value : esc_html($value);
             $html .= '<div><dt>' . self::term($label, $key) . '</dt><dd>' . ($value !== '' ? $value_html : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>') . '</dd></div>';
         }
         return '<dl class="fides-cx-summary">' . $html . '</dl>';
+    }
+
+    /**
+     * ✓ Yes when the record is an EUDI Wallet Connector by the catalog's rule (isEudiWalletConnector true or the
+     * EUDI Wallet ARF profile, as the EUDI filter and the old pill); otherwise '' ("Not provided"): an explicit false
+     * is not shown as "No", because the flag is often missing or stale for records that never claimed it.
+     */
+    private static function eudi_value(array $item): string {
+        return Fides_Connector_Design::is_eudi($item) ? self::yes('Yes') : '';
     }
 
     /** Full option lists per integration field (Paper), keyed by the schema values. */
@@ -346,6 +357,8 @@ final class Fides_Connector_Detail_Page {
                 self::term('Interoperability profiles', 'interopProfile')   => self::values_html($item, 'interoperabilityProfiles'),
             )),
             array('Product information', '', array(
+                self::term('Capabilities', 'connectorFunctions') => self::values_html($item, 'connectorFunctions'),
+                self::term('EUDI Wallet Connector', 'EUDI Wallet Connector') => self::eudi_value($item),
                 self::term('Deployment model', 'deploymentModel') => esc_html(Fides_Connector_Design::deployment_label($deploy)),
                 self::term('Managed service', 'managedService')   => self::boolean($item['managedService'] ?? null),
                 self::term('Open source', 'openSource') => self::boolean($item['openSource'] ?? null),
@@ -353,7 +366,7 @@ final class Fides_Connector_Detail_Page {
                 'Repository'       => $repo !== '' ? self::external_link($repo, (string) preg_replace('~^https?://(www\.)?~i', '', $repo), '', Fides_Connector_Design::sales_track_attrs($item, 'code_repository')) : '',
                 'Provider'         => self::provider_html($item),
                 'Country'          => esc_html($country),
-                'Wallet product'   => $wallet,
+                self::term('Wallet product', 'walletProduct', self::WALLET_PRODUCT_NOTE) => $wallet,
             )),
             array('eIDAS roles', 'eidasRoles', null),
             array('Pricing', '', array(
@@ -403,6 +416,9 @@ final class Fides_Connector_Detail_Page {
         return $org_url !== '' ? '<a href="' . esc_url($org_url) . '">' . esc_html($provider) . '</a>' : esc_html($provider);
     }
 
+    /** Explanation of the business wallet link, the same note as the old modal (fides-catalog-ui.js). */
+    private const WALLET_PRODUCT_NOTE = array('description' => 'This connector is part of the named business wallet suite. It is the issuer or verifier function of that wallet, not a separate product. The link opens the wallet in the catalog.');
+
     private const OPTION_VOCAB = array('RP intermediary' => 'Intermediary', 'EAA provider' => 'EAA Provider', 'QEAA provider' => 'QEAA Provider');
 
     private static function option_label(string $label): string {
@@ -423,25 +439,27 @@ final class Fides_Connector_Detail_Page {
         return implode($separator, $out);
     }
 
-    /** Only the (i) button, for a term that is shown as a tag or value. '' when the vocabulary has no definition. */
-    private static function info_button(string $label, string $key): string {
-        $html = self::term($label, $key);
-        $pos  = strpos($html, '<button');
-        return $pos === false ? '' : substr($html, $pos, strrpos($html, '</span>') - $pos);
-    }
-
     /**
      * Plain heading text plus a separate small (i) button that opens the shared glossary definition. No button when
      * the vocabulary has no description for the term.
      */
-    private static function term(string $label, string $key): string {
-        $entry = Fides_Connector_Design::vocabulary($key);
+    private static function term(string $label, string $key, ?array $entry = null): string {
+        $entry = $entry ?? Fides_Connector_Design::vocabulary($key);
+        $info  = self::info_html($label, $key, $entry);
+        return $info === '' ? esc_html($label) : '<span class="fides-cx-termhead"><span>' . esc_html($label) . '</span>' . $info . '</span>';
+    }
+
+    /**
+     * The small (i) button alone; it opens the shared glossary dialog. '' without a description. $name is the accessible
+     * name (default "Definition of <label>"), translated through TranslatePress like the label.
+     */
+    public static function info_html(string $label, string $key, array $entry, string $name = ''): string {
         if (! $entry || strpos(Fides_DS_Glossary::term($label, $key, $entry), '<button') !== 0) {
-            return esc_html($label);
+            return '';
         }
-        return '<span class="fides-cx-termhead"><span>' . esc_html($label) . '</span>'
-            . '<button type="button" class="fides-cx-info" data-fides-ds-term="' . esc_attr(Fides_DS_Glossary::template_id($key)) . '" aria-haspopup="dialog" aria-label="' . esc_attr(Fides_Connector_Design::translated('Definition of ' . (strlen($label) > 1 && ctype_upper($label[1]) ? $label : lcfirst($label)))) . '">'
-            . '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></span>';
+        $name = $name !== '' ? $name : 'Definition of ' . (strlen($label) > 1 && ctype_upper($label[1]) ? $label : lcfirst($label));
+        return '<button type="button" class="fides-cx-info" data-fides-ds-term="' . esc_attr(Fides_DS_Glossary::template_id($key)) . '" aria-haspopup="dialog" aria-label="' . esc_attr(Fides_Connector_Design::translated($name)) . '">'
+            . '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
     }
 
     /** @return list<array{id:string, name:string, provider:string, logo:string}> */

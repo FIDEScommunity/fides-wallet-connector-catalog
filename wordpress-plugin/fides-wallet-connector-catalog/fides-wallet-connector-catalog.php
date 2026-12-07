@@ -67,7 +67,7 @@ function fides_wallet_connector_catalog_learn_url(): string {
     return is_string($filtered) ? $filtered : $url;
 }
 
-function fides_wallet_connector_catalog_shortcode($atts): string {
+function fides_wallet_connector_catalog_shortcode($atts, $content = ''): string {
     $atts = shortcode_atts(array(
         'title'      => '',
         'intro'      => '',
@@ -83,6 +83,8 @@ function fides_wallet_connector_catalog_shortcode($atts): string {
     if (has_action('fides_assistant_enqueue_headless') !== false) {
         do_action('fides_assistant_enqueue_headless');
     }
+    // Enclosed content ([fides_wallet_connector_catalog]…[/fides_wallet_connector_catalog]) replaces the built-in intro.
+    $atts['content'] = is_string($content) ? $content : '';
     return Fides_Connector_Overview::render($atts);
 }
 add_shortcode('fides_wallet_connector_catalog', 'fides_wallet_connector_catalog_shortcode');

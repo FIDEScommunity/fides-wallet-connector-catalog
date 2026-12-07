@@ -30,7 +30,7 @@ final class Fides_Connector_Overview {
     private const ICON_CHECK   = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
     /**
-     * @param array<string, string> $atts title, intro, add_url, update_url
+     * @param array<string, string> $atts title, intro, add_url, update_url, content (enclosed shortcode content)
      */
     public static function render(array $atts): string {
         $items = Fides_Connector_Design::items();
@@ -38,8 +38,13 @@ final class Fides_Connector_Overview {
         $base  = self::base_url();
         $title = trim((string) ($atts['title'] ?? '')) ?: 'Wallet Connectors';
         $intro = trim((string) ($atts['intro'] ?? ''));
-        $add   = Fides_Connector_Design::form_url(self::local((string) ($atts['add_url'] ?? '')), 'fides_wallet_connector_submit_form');
-        $upd   = Fides_Connector_Design::form_url(self::local((string) ($atts['update_url'] ?? '')), 'fides_wallet_connector_update_form');
+        $body  = trim((string) ($atts['content'] ?? ''));
+        $add_attr = trim((string) ($atts['add_url'] ?? ''));
+        $upd_attr = trim((string) ($atts['update_url'] ?? ''));
+        // Without an attribute: the submit page path and the update form setting of main.
+        $add   = $add_attr !== '' ? Fides_Connector_Design::form_url(self::local($add_attr), 'fides_wallet_connector_submit_form') : Fides_Connector_Design::submit_url();
+        $upd   = $upd_attr !== '' ? Fides_Connector_Design::form_url(self::local($upd_attr), 'fides_wallet_connector_update_form') : Fides_Connector_Design::update_form_url();
+        $orgs  = Fides_Connector_Design::organization_catalog_url();
         $learn = Fides_Connector_Design::learn_url();
 
         $filtered    = Fides_Connector_Design::sort_items(Fides_Connector_Design::filter_items($items, $state), $state);
@@ -80,8 +85,12 @@ final class Fides_Connector_Overview {
       <div class="fides-cx-intro__row">
       <div class="fides-cx-intro__text">
         <div class="fides-cx-intro__full fides-cx-wide-only">
+          <?php if ($body !== '') : ?>
+            <?php echo wp_kses_post(wpautop(do_shortcode(shortcode_unautop($body)))); ?>
+          <?php else : ?>
           <p>The Wallet Connector Catalog provides an overview of commercial and open-source offerings that help organizations integrate digital wallets, including European Digital Identity (EUDI) Wallets, into their websites, apps and existing systems. With a connector, an organization can request information from a wallet and verify the verifiable credentials people choose to share. Some wallet connectors also let organizations issue their own data as verifiable credentials to digital wallets.</p>
           <p>Use this catalog to compare what different providers offer and find a connector that fits your needs.</p>
+          <?php endif; ?>
           <details class="fides-cx-tiers">
             <summary><span>What is the difference between Community and Official Listings?</span><?php echo self::ICON_CHEVRON; // phpcs:ignore WordPress.Security.EscapeOutput ?></summary>
             <p>Official listings are managed by the provider through a linked FIDES account. Only the provider can update them.</p>
@@ -152,7 +161,7 @@ final class Fides_Connector_Overview {
           </div>
           <?php if ($ask_fides) : ?>
             <span class="fides-cx-or fides-cx-wide-only" aria-hidden="true">or</span>
-            <button class="fides-cx-btn fides-cx-btn--primary fides-cx-wide-only" id="fides-ask-fides-trigger" type="button">Ask FIDES</button>
+            <button class="fides-cx-btn fides-cx-btn--primary fides-cx-wide-only" id="fides-ask-fides-trigger" type="button" data-cx-ask-fides="search" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>">Ask FIDES</button>
           <?php endif; ?>
           <label class="fides-cx-sort fides-cx-wide-only" for="fides-cx-sort-select">
             <span>Sort by:</span>
@@ -190,16 +199,17 @@ final class Fides_Connector_Overview {
         </h2>
         </div>
 
-        <ul class="fides-cx-kpis fides-cx-wide-only" aria-label="Catalog statistics" data-cx-swap="kpis" data-no-dynamic-translation>
-          <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['total']); ?></span><span class="fides-cx-kpis__label">Wallet Connectors</span></li>
-          <?php if ($metrics['new'] !== null) : ?>
-            <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['new']); ?></span><span class="fides-cx-kpis__label">New in the last 30 days</span></li>
-          <?php endif; ?>
+        <div class="fides-cx-kpiblock fides-cx-wide-only">
+        <p class="fides-cx-kpis__scope" id="fides-cx-kpis-scope">Figures for the current results</p>
+        <ul class="fides-cx-kpis" aria-labelledby="fides-cx-kpis-scope" data-cx-swap="kpis" data-no-dynamic-translation>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="total"><?php echo esc_html((string) $metrics['total']); ?></span><span class="fides-cx-kpis__label">Wallet Connectors</span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="countries"><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label">Countries</span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="eudi"><?php echo esc_html((string) $metrics['eudi']); ?></span><span class="fides-cx-kpis__label">EUDI Connectors</span></li>
           <?php if ($metrics['updated'] !== null) : ?>
-            <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['updated']); ?></span><span class="fides-cx-kpis__label">Updated in the last 30 days</span></li>
+            <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="updated"><?php echo esc_html((string) $metrics['updated']); ?></span><span class="fides-cx-kpis__label">Updated in the last 30 days</span></li>
           <?php endif; ?>
-          <li><span class="fides-cx-kpis__value" data-no-translation><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label">Countries</span></li>
         </ul>
+        </div>
 
         <div class="fides-cx-list" data-cx-swap="list" data-no-dynamic-translation>
         <?php if ($visible) : ?>
@@ -264,6 +274,7 @@ final class Fides_Connector_Overview {
         <div class="fides-cx-contribute__actions">
           <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($add); ?>"><span>Add a wallet connector</span> <span aria-hidden="true">→</span></a><?php endif; ?>
           <?php if ($upd !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($upd); ?>"><span>Update a wallet connector</span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($orgs !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($orgs); ?>"><span>Organizations catalog</span> <span aria-hidden="true">→</span></a><?php endif; ?>
         </div>
       </section>
     <?php endif; ?>
@@ -274,6 +285,7 @@ final class Fides_Connector_Overview {
     <script type="application/json" data-cx-index data-cx-swap="index" data-no-dynamic-translation><?php echo wp_json_encode($index); // phpcs:ignore WordPress.Security.EscapeOutput ?></script>
     <?php echo self::client_templates($index); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     <?php endif; ?>
+    <?php echo class_exists('Fides_DS_Glossary') ? Fides_DS_Glossary::templates() : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>
   </div>
 </div>
         <?php
@@ -365,7 +377,13 @@ final class Fides_Connector_Overview {
             $empty    = ! array_filter($facets[ $group ], static function ($option) {
                 return ! $option['hidden'];
             });
-            $html    .= '<details class="fides-cx-group"' . ($open ? ' open' : '') . ($empty ? ' hidden' : '') . ' data-cx-group="' . esc_attr($group) . '">'
+            $vocab    = Fides_Connector_Design::vocabulary((string) $def['vocab']);
+            $info     = class_exists('Fides_DS_Glossary') && trim((string) ($vocab['description'] ?? '')) !== ''
+                ? Fides_Connector_Detail_Page::info_html((string) $def['label'], (string) $def['vocab'], $vocab, 'Explain filter: ' . $def['label'])
+                : '';
+            // The (i) sits next to the summary, not inside it: a button inside <summary> is not keyboard-reliable.
+            $html    .= '<div class="fides-cx-grouphead' . ($info !== '' ? ' has-info' : '') . '">' . $info
+                . '<details class="fides-cx-group"' . ($open ? ' open' : '') . ($empty ? ' hidden' : '') . ' data-cx-group="' . esc_attr($group) . '">'
                 . '<summary class="fides-cx-group__title"><span>' . esc_html($def['label']) . '</span>'
                 . '<span class="fides-cx-group__dot"' . ($selected ? '' : ' hidden') . ' aria-hidden="true"></span>' . self::ICON_CHEVRON . '</summary>'
                 . '<fieldset class="fides-cx-group__options"><legend class="fides-ds-visually-hidden">' . esc_html($def['label']) . '</legend>';
@@ -381,7 +399,7 @@ final class Fides_Connector_Overview {
                     . '<span class="fides-cx-option__count" data-cx-option-count><span data-no-translation>' . esc_html((string) $option['count']) . '</span></span>'
                     . '</label>';
             }
-            $html .= '</fieldset></details>';
+            $html .= '</fieldset></details></div>';
         }
         return $html;
     }

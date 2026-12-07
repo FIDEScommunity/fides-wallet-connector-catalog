@@ -209,7 +209,7 @@ final class Fides_Connector_Settings {
         <table class="widefat" style="max-width: 800px;">
             <thead><tr><th>Shortcode</th><th>Attributes</th><th>Description</th></tr></thead>
             <tbody>
-                <tr><td><code>[fides_wallet_connector_catalog]</code></td><td><code>title</code>, <code>intro</code>, <code>add_url</code>, <code>update_url</code></td><td>Connector overview</td></tr>
+                <tr><td><code>[fides_wallet_connector_catalog]</code></td><td><code>title</code>, <code>intro</code> (short phone intro), <code>add_url</code>, <code>update_url</code> (default: the submit page and the update form setting)</td><td>Connector overview. Text between <code>[fides_wallet_connector_catalog]</code> and <code>[/fides_wallet_connector_catalog]</code> in the page editor replaces the built-in desktop intro.</td></tr>
                 <tr><td><code>[fides_connector_detail]</code></td><td><code>id</code> (record shown on the template page itself), <code>listing_url</code></td><td>Detail template page (one page for all records)</td></tr>
                 <tr><td><code>[fides_wallet_connector_submit_form]</code></td><td>none</td><td>Form to add a new connector (signed-in users)</td></tr>
                 <tr><td><code>[fides_wallet_connector_update_form]</code></td><td><code>connector</code> (optional connector id; also read from <code>?connector=</code>)</td><td>Form to suggest an update to an existing connector (signed-in users)</td></tr>

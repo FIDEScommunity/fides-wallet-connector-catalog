@@ -326,7 +326,7 @@
 }
 
 /* Summary bar: label over value in each column, the same top line in every column, room above the divider. */
-.fides-cx .fides-cx-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px 22px; margin: 0 0 4px; padding: 26px 0; border-bottom: 1px solid #DBE5F0; }
+.fides-cx .fides-cx-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 16px 22px; margin: 0 0 4px; padding: 26px 0; border-bottom: 1px solid #DBE5F0; }
 .fides-cx-summary > div { min-width: 0; }
 .fides-cx-summary dt { display: flex; align-items: center; min-height: 20px; color: var(--cx-label); font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
 .fides-cx-summary dd { margin: 4px 0 0; color: var(--cx-ink); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 650; overflow-wrap: anywhere; }
@@ -589,3 +589,18 @@
 .fides-cx-like[aria-pressed="true"] .fides-cx-likes__count { color: #075DCC; }
 .fides-cx-like[aria-busy="true"] { opacity: 0.6; cursor: progress; }
 .fides-cx-like:focus-visible { outline: 2px solid #075DCC; outline-offset: 2px; }
+
+/* KPI scope line: the figures follow the active search and filters */
+.fides-cx .fides-cx-kpis__scope { margin: 0 0 6px; color: var(--cx-label); font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+/* Filter group (i): beside the summary (not inside it), over the right end of the title row */
+.fides-cx-grouphead { position: relative; }
+.fides-cx-grouphead:has(> details[hidden]) { display: none; }
+.fides-cx .fides-cx-grouphead > .fides-cx-info { position: absolute; z-index: 1; top: 6px; right: 36px; margin: 0; }
+@media (max-width: 1023.98px) {
+  .fides-cx .fides-cx-grouphead > .fides-cx-info { top: 10px; right: 38px; }
+}
+
+/* Provider name links: recognisable as links without hover */
+.fides-cx .fides-cx-hero__org, .fides-cx .fides-cx-spec__rows dd a:not(.fides-ds-term) { color: var(--cx-link) !important; text-decoration: underline; text-underline-offset: 2px; }
+.fides-cx .fides-cx-hero__org:hover { text-decoration-thickness: 2px; }

@@ -401,15 +401,18 @@
       }
       swap("list", list, false);
 
-      /* Count, KPIs (only total and countries are shown, see Fides_Connector_Design::metrics) */
+      /* Count and KPIs of the current results (same rules as Fides_Connector_Design::metrics) */
       swap("count", '<span data-no-translation>' + total + '</span> <span>' + esc(part(total === 1 ? "one" : "many").textContent) + "</span>", false);
-      var kpis = root.querySelectorAll('[data-cx-swap="kpis"] .fides-cx-kpis__value');
-      if (kpis.length) {
-        var countries = {};
-        rows.forEach(function (values) { (values.country || []).forEach(function (c) { countries[c] = true; }); });
-        kpis[0].textContent = String(total);
-        kpis[kpis.length - 1].textContent = String(Object.keys(countries).length);
-      }
+      var countries = {}, eudiCount = 0;
+      rows.forEach(function (values) {
+        (values.country || []).forEach(function (c) { countries[c] = true; });
+        if ((values.eudi || []).indexOf("eudi") !== -1) eudiCount++;
+      });
+      var kpiValues = { total: total, countries: Object.keys(countries).length, eudi: eudiCount };
+      Array.prototype.forEach.call(root.querySelectorAll("[data-cx-kpi]"), function (el) {
+        var key = el.getAttribute("data-cx-kpi");
+        if (Object.prototype.hasOwnProperty.call(kpiValues, key)) el.textContent = String(kpiValues[key]);
+      });
 
       /* Sidebar: option counts and visibility, group dots, badge, Clear */
       var badgeLabel = form.querySelector("[data-cx-active-badge] .fides-ds-visually-hidden");
@@ -898,8 +901,22 @@
     });
   }
 
+  // ---------- Ask FIDES (FIDES Assistant, same call as the listing script on main) ----------
+  function initAskFides() {
+    document.addEventListener("click", function (event) {
+      var btn = event.target && event.target.closest && event.target.closest(".fides-cx [data-cx-ask-fides]");
+      if (!btn || !window.FidesAssistant || typeof window.FidesAssistant.open !== "function") return;
+      var input = btn.getAttribute("data-cx-ask-fides") === "search" && document.getElementById("fides-cx-search-input");
+      window.FidesAssistant.open({
+        prefill: input ? String(input.value || "").trim() : (btn.getAttribute("data-cx-ask-prefill") || ""),
+        placeholder: btn.getAttribute("data-cx-ask-placeholder") || ""
+      });
+    });
+  }
+
   onReady(function () {
     initTracking();
+    initAskFides();
     Array.prototype.forEach.call(document.querySelectorAll(".fides-cx"), function (root) {
       logoFallbacks(root);
       if (root.hasAttribute("data-cx-overview")) initOverview(root);
