@@ -17,9 +17,6 @@
       "vcFormat": [
         "mdoc"
       ],
-      "backendIntegrations": [
-        "other"
-      ],
       "managedService": false,
       "presentationProtocols": [
         "OpenID4VP"
