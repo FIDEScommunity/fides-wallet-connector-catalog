@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-07T14:08:58.434Z",
+  "lastImportAt": "2026-12-07T15:08:59.011Z",
   "managedConnectors": [
     {
       "slug": "idnow-trust-services",
@@ -10,6 +10,10 @@
     {
       "slug": "impierce",
       "connectorId": "unicore"
+    },
+    {
+      "slug": "lf-decentralized-trust",
+      "connectorId": "eudiplo"
     },
     {
       "slug": "waltid",

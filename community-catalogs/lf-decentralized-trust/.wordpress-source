@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "lf-decentralized-trust",
+  "connectors": {
+    "eudiplo": {
+      "itemId": "eudiplo",
+      "publishedAt": "2026-12-07 15:08:42"
+    }
+  },
+  "importedAt": "2026-12-07T15:08:58.924Z"
+}
