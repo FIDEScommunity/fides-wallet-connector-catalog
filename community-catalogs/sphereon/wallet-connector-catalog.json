@@ -68,14 +68,17 @@
         "sd_jwt_vc",
         "mdoc",
         "jwt_vc",
+        "vcdm_1_1",
         "vcdm_2_0"
       ],
       "issuanceProtocols": [
-        "OpenID4VCI"
+        "OpenID4VCI",
+        "ISO 18013-5 (Device Retrieval)"
       ],
       "presentationProtocols": [
         "OpenID4VP",
-        "ISO 18013-5"
+        "ISO 18013-5",
+        "SIOPv2"
       ],
       "interoperabilityProfiles": [
         "DIIP v5",
@@ -90,9 +93,27 @@
       ],
       "backendIntegrations": [
         "oidc_oauth2",
-        "rest_api"
+        "rest_api",
+        "webhooks",
+        "server_sdk",
+        "other"
       ],
-      "managedService": true
+      "managedService": true,
+      "walletCompatibility": [
+        "paradym-wallet",
+        "unime-wallet",
+        "credenco-wallet",
+        "yivi",
+        "digidentity-wallet"
+      ],
+      "frontendIntegrations": [
+        "headless_api",
+        "frontend_sdk",
+        "web_component",
+        "other"
+      ],
+      "catalogTier": "Pro"
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-08T07:24:47+00:00"
 }

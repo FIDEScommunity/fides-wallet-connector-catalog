@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "sphereon",
+  "connectors": {
+    "sphereon-vdx-platform-connector": {
+      "itemId": "sphereon-vdx-platform-connector",
+      "publishedAt": "2026-12-08 07:24:47"
+    }
+  },
+  "importedAt": "2026-12-08T07:25:01.367Z"
+}

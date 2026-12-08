@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-07T15:08:59.011Z",
+  "lastImportAt": "2026-12-08T07:25:01.539Z",
   "managedConnectors": [
     {
       "slug": "idnow-trust-services",
@@ -14,6 +14,10 @@
     {
       "slug": "lf-decentralized-trust",
       "connectorId": "eudiplo"
+    },
+    {
+      "slug": "sphereon",
+      "connectorId": "sphereon-vdx-platform-connector"
     },
     {
       "slug": "waltid",
