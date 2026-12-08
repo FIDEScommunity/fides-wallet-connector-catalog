@@ -33,7 +33,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
         const FIELD_HELP = array(
             'orgSearch'                => 'Search the organization catalog and select the provider of this connector.',
             'connectorSearch'          => 'Search by connector name or id, then select the correct entry.',
-            'id'                       => 'Stable catalog id (lowercase, hyphens). Unique across all connectors. Used in deep links (?connector=…).',
+            'id'                       => 'Stable catalog id (lowercase, hyphens). Unique across all connectors.',
             'name'                     => 'Display name of the connector product.',
             'description'              => 'Short description of the connector: what it connects and which credential flows it supports.',
             'connectorFunctions'       => 'Whether the connector lets applications issue credentials, verify credentials, or both.',
@@ -179,6 +179,12 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
                     'limits'                => Fides_Wallet_Connector_Catalog_V1_Normalizer::limits_for_form(),
                     'wallets'               => Fides_Wallet_Connector_Catalog_Submission_Adapter::wallet_options(),
                     'preselectConnectorId'  => '',
+                    'explorerUrl'           => class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/ecosystem-explorer/') : home_url('/ecosystem-explorer/'),
+                    'overviewUrl'           => class_exists('Fides_Connector_Design') ? Fides_Connector_Design::overview_url() : '',
+                    // Record links only while the record route is on (Settings → Detail page URL).
+                    'listingUrlBase'        => class_exists('Fides_Connector_Design') && Fides_Connector_Design::detail_page_id() > 0
+                        ? home_url(Fides_Connector_Design::DETAIL_PATH)
+                        : '',
                     'planTier'              => class_exists('Fides_Catalog_Org_Tier')
                         ? Fides_Catalog_Org_Tier::form_config(self::plan_org_id_for_form($mode, $extra))
                         : array(

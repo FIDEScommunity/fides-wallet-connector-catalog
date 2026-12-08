@@ -32,6 +32,7 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 == Changelog ==
 
 = Unreleased (design pilot) =
+* 1.5.0-pilot.1: Desktop Add and Update forms use Overview (always open) plus closed accordions for Capabilities, Integrations, Specifications, Media and Compatible wallets. Success screens follow the Paper confirmation. The Business wallet field is hidden when the organization has none. The record header no longer has Edit or LinkedIn icons; Edit is a button to the left of Ask FIDES from 1024px, with the same visibility rules.
 * 1.5.0-pilot.1: Explore sort matches main: Official first includes a record with no catalogTier whose organization is on the official-org list (and only while the tier UI is on). The overview remembers the last sort in the browser (same storage key as main) when the URL has no sort.
 * 1.5.0-pilot.1: Record header icons (Edit when available, LinkedIn) sit side by side in one row above the logo from 1024px; below 1024px there are no header icons (the closing band links the update form).
 * 1.5.0-pilot.1: Record action buttons sit in one row or stack full width (no 2 + 1); Learn more links in normal weight; filter (i) dialogs list the group definition and each option with its vocabulary definition, as on main; the record share icon is a LinkedIn button (same share link).

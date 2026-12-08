@@ -25,7 +25,6 @@ final class Fides_Connector_Detail_Page {
     private const NOT_PROVIDED = 'Not provided';
     private const MEDIA_TILES  = 3;
     private const ICON_IMAGE = '<svg class="fides-cx-media__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
-    private const ICON_LINKEDIN = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>';
     private const ICON_EDIT    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
     public static function bootstrap(): void {
@@ -114,17 +113,14 @@ final class Fides_Connector_Detail_Page {
         <?php echo self::tier_html($item, 'fides-cx-hero__tier'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       </div>
       <div class="fides-cx-hero__side">
-        <div class="fides-cx-hero__tools">
-          <?php if ($update_url !== '') : ?>
-            <a class="fides-cx-icon-link" href="<?php echo esc_url($update_url); ?>" data-cx-edit><?php echo self::ICON_EDIT; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Edit listing</span></a>
-          <?php endif; ?>
-          <a class="fides-cx-icon-link" href="<?php echo esc_url('https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($page_url)); ?>" rel="noopener" target="_blank" data-cx-linkedin><?php echo self::ICON_LINKEDIN; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="fides-ds-visually-hidden">Share on LinkedIn (opens in a new tab)</span></a>
-        </div>
         <div class="fides-cx-hero__logo"><?php echo Fides_Connector_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
       </div>
     </header>
     <div class="fides-cx-actionsrow">
       <?php echo self::actions_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      <?php if ($update_url !== '') : ?>
+        <a class="fides-cx-btn fides-cx-btn--outline fides-cx-edit" href="<?php echo esc_url($update_url); ?>" data-cx-edit><?php echo self::ICON_EDIT; // phpcs:ignore WordPress.Security.EscapeOutput ?><span>Edit</span><span class="fides-ds-visually-hidden"> this listing</span></a>
+      <?php endif; ?>
       <div class="fides-cx-actionsrow__end">
       <?php if (has_action('fides_assistant_enqueue_headless') !== false) : ?>
         <button type="button" class="fides-cx-btn fides-cx-btn--primary fides-cx-ask" data-cx-ask-fides="record" data-cx-ask-prefill="<?php echo esc_attr(sprintf(Fides_Connector_Design::translated('What is %s and which wallets and protocols does it support?'), $name)); ?>" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>"><span>Ask FIDES</span><span class="fides-ds-visually-hidden"> about this wallet connector</span></button>

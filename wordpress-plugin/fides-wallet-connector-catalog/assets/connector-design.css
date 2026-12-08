@@ -686,3 +686,9 @@
   .fides-cx-spec--eidas { grid-area: eidas; }
   .fides-cx-spec--pricing { grid-area: pricing; }
 }
+
+/* Edit sits with the action buttons, directly left of Ask FIDES; desktop only (mobile uses "Suggest an update"). */
+.fides-cx .fides-cx-actionsrow > .fides-cx-edit { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.fides-cx .fides-cx-actionsrow > .fides-cx-edit svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.fides-cx .fides-cx-actionsrow > .fides-cx-edit + .fides-cx-actionsrow__end { margin-left: 0; }
+@media (max-width: 1023.98px) { .fides-cx .fides-cx-actionsrow > .fides-cx-edit { display: none; } }
