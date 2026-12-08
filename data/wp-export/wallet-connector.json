@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-07T15:08:42+00:00",
+    "generatedAt": "2026-12-08T07:24:47+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -63,6 +63,87 @@
             },
             "publishedAt": "2026-12-07 15:08:42",
             "updatedAt": "2026-12-07 15:08:42"
+        },
+        {
+            "itemId": "sphereon-vdx-platform-connector",
+            "slug": "sphereon",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:sphereon",
+                "connectors": [
+                    {
+                        "id": "sphereon-vdx-platform-connector",
+                        "name": "Sphereon VDX platform",
+                        "description": "Sphereon VDX is a verifiable data layer for policy-driven trust and audit-ready decisions. It is a deployable verifiable data exchange platform that verifies evidence, resolves trust, applies policy, and returns auditable decisions to your existing business systems.\n\nIt is an omni-channel enterprise developer platform supporting management of organizational wallets, mobile wallets and identity integrations, providing holder, issuer, and verifier capabilities with DIIP v5, HAIP and OID4VCI/VP 1.0, ISO-18013-5/7 compliance.\n\nWhere our open-source Sphereon Identity Development Kit (IDK) provides low-level cryptographic control and our Sphereon Enterprise development Kit (EDK) provides production-grade building blocks, the Sphereon Verifiable data Exchange (VDX) platform provides the deployable verifiable data layer with APIs, management tooling, workflow support, and reusable solution patterns for enterprise operations.\n\nSee our developer documentation for all details or contact us for a free consultation",
+                        "walletRef": {
+                            "walletCatalogId": "sphereon-vdx-platform"
+                        },
+                        "website": "https://sphereon.com/sphereon-vdx-verifiable-data-exchange/",
+                        "documentation": "https://docs.sphereon.com",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc",
+                            "jwt_vc",
+                            "vcdm_1_1",
+                            "vcdm_2_0"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5",
+                            "SIOPv2"
+                        ],
+                        "interoperabilityProfiles": [
+                            "DIIP v5",
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "OCSP",
+                            "CRL",
+                            "IETF Token Status List",
+                            "Bitstring Status List"
+                        ],
+                        "walletCompatibility": [
+                            "paradym-wallet",
+                            "unime-wallet",
+                            "credenco-wallet",
+                            "yivi",
+                            "digidentity-wallet"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks",
+                            "server_sdk",
+                            "other"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api",
+                            "frontend_sdk",
+                            "web_component",
+                            "other"
+                        ],
+                        "managedService": true,
+                        "catalogTier": "Pro"
+                    }
+                ],
+                "lastUpdated": "2026-12-08T07:24:47+00:00"
+            },
+            "publishedAt": "2026-12-08 07:24:47",
+            "updatedAt": "2026-12-08 07:24:47"
         },
         {
             "itemId": "trust-platform-eudi-wallet-v2",
