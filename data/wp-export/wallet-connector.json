@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-08T10:26:24+00:00",
+    "generatedAt": "2026-12-08T14:54:52+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -70,6 +70,77 @@
             },
             "publishedAt": "2026-12-08 09:36:44",
             "updatedAt": "2026-12-08 09:36:44"
+        },
+        {
+            "itemId": "nect-eudi-connector",
+            "slug": "nect",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:nect",
+                "connectors": [
+                    {
+                        "id": "nect-eudi-connector",
+                        "name": "Nect EUDI Connector",
+                        "description": "The Nect EUDI Connector is a single integration layer that connects an organization's applications and services to certified EUDI wallets. Unlike a protocol library, it is operated by Nect as a managed service and combines wallet acceptance with eID, ePass and automated video identification, so that organizations do not have to run protocol infrastructure themselves. It orchestrates the credentials needed for a use case, even if they are spread across several wallets or partially missing: the Connector detects what is missing, requests it specifically and guides users through the best flow. Users with no wallet, or who do not know their PIN, can still complete the process through an automatic fallback to eID, ePass or automated video identification. Users are guided from a reusable jump page into their wallet, review the requested data, share it with consent and return to the application. Identities and credentials are verified in a single process, with transparency across all process statuses. Identity verification via Nect Ident is certified under eIDAS by datenschutz cert GmbH. Services: (1) EUDI Acceptance Connector: enables all certified EUDI wallets as an additional identification method. (2) Relying Party as a Service (optional): Nect takes over certificates, relying party infrastructure, wallet connection, updates, monitoring and support, so that customers do not need to register as relying party themselves. (3) Issuing Platform (optional): customers issue their own credentials into the EUDI wallet, e.g. insurance, bank or employee credentials. Hosted in German data centers. The German federal state Schleswig-Holstein, together with Dataport, will use the Connector from 2027; Nect provides the identity infrastructure for several d-you launch partners.",
+                        "pricing": "Free for citizens. Enterprises on demand.",
+                        "media": {
+                            "images": [
+                                "https://fides.community/app/uploads/2026/12/eudi-wallet-mobile-screen.png",
+                                "https://fides.community/app/uploads/2026/12/jump-page-eudi-02-en.png",
+                                "https://fides.community/app/uploads/2026/12/Nect-EUDI-x-Ecosystem.png"
+                            ]
+                        },
+                        "logo": "https://nect.com/en/newsroom/#images",
+                        "website": "https://nect.com/en/products/eudi-wallet/",
+                        "documentation": "https://github.com/NectGmbH",
+                        "repository": "https://github.com/EUDIPLO/eudiplo",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "saas",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "national-eudi-wallet-germany"
+                        ],
+                        "backendIntegrations": [
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect"
+                        ],
+                        "managedService": true,
+                        "eidasRoles": [
+                            "rp_intermediary",
+                            "eaa_provider"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-08T14:54:52+00:00"
+            },
+            "publishedAt": "2026-12-08 14:54:52",
+            "updatedAt": "2026-12-08 14:54:52"
         },
         {
             "itemId": "sphereon-vdx-platform-connector",
