@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-08T09:37:00.366Z",
+  "lastImportAt": "2026-12-08T10:26:50.042Z",
   "managedConnectors": [
     {
       "slug": "idnow-trust-services",
@@ -18,6 +18,10 @@
     {
       "slug": "sphereon",
       "connectorId": "sphereon-vdx-platform-connector"
+    },
+    {
+      "slug": "talao",
+      "connectorId": "wallet-connectors"
     },
     {
       "slug": "ver-id",
