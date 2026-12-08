@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "nect",
+  "connectors": {
+    "nect-eudi-connector": {
+      "itemId": "nect-eudi-connector",
+      "publishedAt": "2026-12-08 14:54:52"
+    }
+  },
+  "importedAt": "2026-12-08T14:55:20.189Z"
+}
