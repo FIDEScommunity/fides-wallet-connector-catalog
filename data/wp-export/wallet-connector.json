@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-08T09:36:44+00:00",
+    "generatedAt": "2026-12-08T10:26:24+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -303,6 +303,66 @@
             },
             "publishedAt": "2026-12-08 07:45:33",
             "updatedAt": "2026-12-08 07:45:33"
+        },
+        {
+            "itemId": "wallet-connectors",
+            "slug": "talao",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:talao",
+                "connectors": [
+                    {
+                        "id": "wallet-connectors",
+                        "name": "Wallet Connectors",
+                        "description": "Wallet Connectors by Talao connects existing applications to European Digital Identity Wallets, enabling organisations to verify user information and issue digital credentials.\n\nThe service supports identity verification, proof of age and the issuance of non-qualified Electronic Attestations of Attributes (EAAs), such as diplomas, qualifications and access rights. Users can register with their wallet and, where enabled, return using a passkey.\n\nOrganisations can integrate through plugins for platforms such as WordPress and Moodle, OpenID Connect connections for applications and Keycloak, or custom APIs for verification and issuance.\n\nWallet Connectors also provides infrastructure for digital identity providers and intermediaries, allowing them to retain their brand and customer relationships while adding wallet capabilities to their services.",
+                        "pricing": "0,05 euro per verification\n0,05 euro per issuance EAA",
+                        "logo": "https://www.talao.io/assets/talao-mark.webp",
+                        "website": "https://wallet-conenctors.com",
+                        "documentation": "https://wallet-connectors.com/api/docs/guide.html",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "saas",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api",
+                            "frontend_sdk"
+                        ],
+                        "managedService": true,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-08T10:26:24+00:00"
+            },
+            "publishedAt": "2026-12-08 10:26:24",
+            "updatedAt": "2026-12-08 10:26:24"
         },
         {
             "itemId": "walt-id-issuer2",
