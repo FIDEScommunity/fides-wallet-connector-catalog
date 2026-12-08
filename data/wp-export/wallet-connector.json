@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-08T07:45:33+00:00",
+    "generatedAt": "2026-12-08T09:36:44+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -16,12 +16,14 @@
                         "id": "eudiplo",
                         "name": "EUDIPLO",
                         "description": "Open-source middleware that a backend calls to issue and verify EUDI Wallet attestations. It implements OpenID4VCI 1.0 and OpenID4VP 1.0 with DCQL, SD-JWT VC and ISO/IEC 18013-5 mdoc, publishes a Token Status List, and returns the result by webhook, server-sent events or polling. Operators run it themselves as a container, with optional PostgreSQL, S3-compatible storage and an external key store. One instance can serve many tenants. It is an LF Decentralized Trust project, previously hosted by the OpenWallet Foundation.",
+                        "pricing": "EUDIPLO is a software that can be used for free. There are providers that will offer hosting solutions or service level agreements, prices are chosen by them.",
                         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNXGhSvdCvApqAMcrcZI_FRvc9EU4BH4_W2iajuhctrg&s",
                         "website": "https://eudiplo.dev/",
-                        "documentation": "https://docs.eudiplo.dev/reference/protocols",
+                        "documentation": "https://docs.eudiplo.dev",
                         "repository": "https://github.com/EUDIPLO/eudiplo",
                         "playgroundUrls": [
-                            "https://conformance.eudiplo.dev"
+                            "https://conformance.eudiplo.dev",
+                            "http://playground.eudi-wallet.org"
                         ],
                         "connectorFunctions": [
                             "issuer",
@@ -41,28 +43,33 @@
                             "OpenID4VP"
                         ],
                         "interoperabilityProfiles": [
-                            "EUDI Wallet ARF"
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
                         ],
                         "credentialStatusMethods": [
+                            "CRL",
                             "IETF Token Status List"
                         ],
                         "backendIntegrations": [
                             "oidc_oauth2",
                             "rest_api",
                             "webhooks",
-                            "server_sdk"
+                            "server_sdk",
+                            "other"
                         ],
                         "frontendIntegrations": [
-                            "headless_api"
+                            "hosted_ui_redirect",
+                            "headless_api",
+                            "frontend_sdk"
                         ],
                         "managedService": false,
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-12-07T15:08:42+00:00"
+                "lastUpdated": "2026-12-08T09:36:44+00:00"
             },
-            "publishedAt": "2026-12-07 15:08:42",
-            "updatedAt": "2026-12-07 15:08:42"
+            "publishedAt": "2026-12-08 09:36:44",
+            "updatedAt": "2026-12-08 09:36:44"
         },
         {
             "itemId": "sphereon-vdx-platform-connector",
