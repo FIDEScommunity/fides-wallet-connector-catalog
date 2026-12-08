@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "ver-id",
+  "connectors": {
+    "ver-id-platform": {
+      "itemId": "ver-id-platform",
+      "publishedAt": "2026-12-08 07:45:33"
+    }
+  },
+  "importedAt": "2026-12-08T07:45:56.965Z"
+}

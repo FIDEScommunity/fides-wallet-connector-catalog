@@ -5,7 +5,7 @@
     {
       "id": "ver-id-platform",
       "name": "Ver.iD Platform",
-      "description": "Hosted platform to sign in with a digital identity wallet, request verified data (disclosure) and issue digital credentials. Flows are configured in Ver.iD Studio and run through the Ver.iD Gateway (hosted or embedded), with TypeScript SDKs and OAuth 2.0 / OpenID Connect integration. Supported wallets include Yivi, Datakeeper, Digidentity and NL Wallet (testing).",
+      "description": "Hosted platform to sign in with a digital identity wallet, request verified data (disclosure) and issue digital credentials. Flows are configured in Ver.iD Studio and run through the Ver.iD Gateway (hosted or embedded), with TypeScript SDKs and OAuth 2.0 / OpenID Connect integration.",
       "website": "https://ver.id/",
       "documentation": "https://docs.ver.id/getting-started/introduction",
       "connectorFunctions": [
@@ -29,9 +29,10 @@
       ],
       "walletCompatibility": [
         "yivi",
-        "paradym-wallet",
-        "sphereon-wallet",
-        "hovi-wallet"
+        "national-eudi-wallet-germany",
+        "digidentity-wallet",
+        "national-eudi-wallet-netherlands",
+        "france-identite"
       ],
       "backendIntegrations": [
         "oidc_oauth2",
@@ -45,7 +46,9 @@
       "managedService": false,
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ]
+      ],
+      "catalogTier": "Community"
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-08T07:45:33+00:00"
 }
