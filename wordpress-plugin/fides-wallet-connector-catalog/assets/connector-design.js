@@ -174,6 +174,21 @@
     /* An old link with a sort that is no longer offered renders the fallback sort; drop the stale value from the URL. */
     var sortParam = new URLSearchParams(location.search).get("sort");
     var sortField = form.querySelector("[data-cx-sort]");
+    /* Same key as the listing script on main, so a returning visitor keeps the last sort. */
+    var SORT_KEY = "fidesWalletConnectorCatalogSortByV1";
+
+    function rememberSort(value) {
+      try { window.localStorage.setItem(SORT_KEY, value); } catch (e) { /* private mode */ }
+    }
+
+    function savedSort() {
+      try {
+        var value = window.localStorage.getItem(SORT_KEY) || "";
+        return sortField && value && sortField.querySelector('option[value="' + value.replace(/"/g, "") + '"]') ? value : "";
+      } catch (e) {
+        return "";
+      }
+    }
     if (sortParam !== null && sortField && sortParam !== sortField.value && window.history.replaceState) {
       var fixed = new URLSearchParams(location.search);
       if (sortField.value === "explore") fixed.delete("sort"); else fixed.set("sort", sortField.value);
@@ -271,7 +286,10 @@
         window.location.assign(url);
         return;
       }
-      if (url !== location.pathname + location.search && url !== location.href) window.history.pushState({ cx: 1 }, "", url);
+      if (url !== location.pathname + location.search && url !== location.href) {
+        if (opts.replace && window.history.replaceState) window.history.replaceState({ cx: 1 }, "", url);
+        else window.history.pushState({ cx: 1 }, "", url);
+      }
       if (canRenderLocal(st)) renderLocal(st, opts);
       else if (window.fetch && window.DOMParser) load(url, opts);
       else window.location.assign(url);
@@ -594,9 +612,19 @@
         }
         if (WIDE.matches) update({});
       } else if (target.matches("[data-cx-sort]")) {
+        rememberSort(target.value);
         update({});
       }
     });
+
+    /* No sort in the URL: use the sort this browser last chose, as the listing on main does. */
+    if (sortParam === null && sortField) {
+      var stored = savedSort();
+      if (stored && stored !== sortField.value) {
+        sortField.value = stored;
+        update({ replace: true });
+      }
+    }
 
     Array.prototype.forEach.call(form.querySelectorAll("[data-cx-view]"), function (button) {
       button.addEventListener("click", function () {
@@ -640,7 +668,9 @@
         resetFilters(el.hasAttribute("data-cx-reset"));
         update({ page: "1", focus: function () { return form.querySelector("input[data-cx-filter]"); } });
       } else if (el.hasAttribute("data-cx-sort-option")) {
-        form.querySelector("[data-cx-sort]").value = el.getAttribute("data-cx-sort-option");
+        var chosen = el.getAttribute("data-cx-sort-option");
+        form.querySelector("[data-cx-sort]").value = chosen;
+        rememberSort(chosen);
         closeSheet();
         update({ focus: sortBtn });
       } else {

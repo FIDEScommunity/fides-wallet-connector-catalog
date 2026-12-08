@@ -589,6 +589,41 @@ final class Fides_Connector_Design {
         return $tier !== '' && $tier !== 'gratis' && $tier !== 'community';
     }
 
+    /**
+     * Explore band, same as tierIsPro() in the listing script on main: 0 = Official first.
+     * With the tier UI off, every record is band 1. An empty catalogTier still counts as
+     * Official when the provider organization is in the official-org list.
+     */
+    private static function explore_band(array $item): int {
+        if (! self::tier_ui_enabled()) {
+            return 1;
+        }
+        if (self::is_official($item)) {
+            return 0;
+        }
+        if (trim((string) ($item['catalogTier'] ?? '')) !== '') {
+            return 1;
+        }
+        $org = trim((string) ($item['orgId'] ?? ''));
+        if (strpos($org, 'org:') !== 0) {
+            return 1;
+        }
+        return in_array($org, self::pro_org_ids(), true) ? 0 : 1;
+    }
+
+    /** @return list<string> */
+    private static function pro_org_ids(): array {
+        static $ids = null;
+        if ($ids !== null) {
+            return $ids;
+        }
+        $listed = class_exists('Fides_Catalog_Org_Entitlement') && method_exists('Fides_Catalog_Org_Entitlement', 'list_official_org_ids')
+            ? Fides_Catalog_Org_Entitlement::list_official_org_ids()
+            : array();
+        $ids = is_array($listed) ? array_values(array_filter($listed, 'is_string')) : array();
+        return $ids;
+    }
+
     public static function tier_ui_enabled(): bool {
         return function_exists('fides_catalog_tier_ui_enabled') && fides_catalog_tier_ui_enabled();
     }
@@ -1025,7 +1060,7 @@ final class Fides_Connector_Design {
                     return $logo;
                 }
             }
-            $band = (self::is_official($a) ? 0 : 1) - (self::is_official($b) ? 0 : 1);
+            $band = self::explore_band($a) - self::explore_band($b);
             if ($band !== 0) {
                 return $band;
             }
