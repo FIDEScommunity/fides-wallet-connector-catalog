@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-08T14:54:52+00:00",
+    "generatedAt": "2026-12-09T16:02:31+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -70,6 +70,72 @@
             },
             "publishedAt": "2026-12-08 09:36:44",
             "updatedAt": "2026-12-08 09:36:44"
+        },
+        {
+            "itemId": "idakto-verifier",
+            "slug": "idakto",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:idakto",
+                "connectors": [
+                    {
+                        "id": "idakto-verifier",
+                        "name": "iDAKTO Wallet Connector",
+                        "description": "iDAKTO Wallet Connector connects your existing information systems to the European Digital Identity Wallet ecosystem. As a relying party, you can request and verify identity data and attestations (PID, EAA). As an issuer, you can deliver your own attestations into users' wallets. It has two modules:\n\n- Verifier: requests and checks credentials from any compliant wallet, remotely or in proximity. It supports OpenID4VP, SD-JWT VC and ISO 18013 mdoc, so you can onboard, run KYC and authenticate users from a wallet.\n- Issuer: issues attestations into wallets using OpenID4VCI and manages their full lifecycle, including status and revocation through Token Status List.\n\nTrust is handled by the Trust Model Manager, which keeps up with registrars and trusted lists as the ecosystem changes. New regulatory requirements arrive as product updates rather than custom configuration. The connector plugs into your current customer journeys thanks to its REST APIs. You can deploy it on-premise or as SaaS (SecNumCloud), and it is available in a white-label model for partners.",
+                        "website": "https://playground.france-identite.gouv.fr/doc/marketplace/verifiers/idakto/",
+                        "playgroundUrls": [
+                            "https://api.playground.france-identite.gouv.fr/v2/idakto/verifier/"
+                        ],
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "CRL",
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "france-identite",
+                            "national-eudi-wallet-germany"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect",
+                            "headless_api"
+                        ],
+                        "managedService": false,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-09T16:02:31+00:00"
+            },
+            "publishedAt": "2026-12-09 16:02:31",
+            "updatedAt": "2026-12-09 16:02:31"
         },
         {
             "itemId": "nect-eudi-connector",
