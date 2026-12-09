@@ -1,8 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-08T14:55:20.245Z",
+  "lastImportAt": "2026-12-09T16:02:44.470Z",
   "managedConnectors": [
+    {
+      "slug": "idakto",
+      "connectorId": "idakto-verifier"
+    },
     {
       "slug": "idnow-trust-services",
       "connectorId": "trust-platform-eudi-wallet-v2"

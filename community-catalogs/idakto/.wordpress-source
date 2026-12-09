@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "idakto",
+  "connectors": {
+    "idakto-verifier": {
+      "itemId": "idakto-verifier",
+      "publishedAt": "2026-12-09 16:02:31"
+    }
+  },
+  "importedAt": "2026-12-09T16:02:44.339Z"
+}
