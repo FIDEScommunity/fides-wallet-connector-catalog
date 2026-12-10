@@ -214,14 +214,7 @@ final class Fides_Connector_Design {
      * row when the same English text needs another translation here (the menu label "Wallet connectors" vs this title part).
      */
     public static function translated(string $text, string $source = ''): string {
-        global $TRP_LANGUAGE;
-        $settings = get_option('trp_settings');
-        if (! function_exists('trp_translate') || empty($TRP_LANGUAGE) || ! is_array($settings) || ($settings['default-language'] ?? '') === $TRP_LANGUAGE) {
-            return $text;
-        }
-        $key = $source !== '' ? $source : $text;
-        $out = trim(html_entity_decode(wp_strip_all_tags((string) trp_translate('<span>' . esc_html($key) . '</span>', null, false)), ENT_QUOTES, 'UTF-8'));
-        return $out !== '' && $out !== $key ? $out : $text;
+        return class_exists('Fides_CX_Shell') ? Fides_CX_Shell::translated($text, $source) : $text;
     }
 
     /** @param array<string, bool|string> $robots */
@@ -243,22 +236,28 @@ final class Fides_Connector_Design {
 
     /** True when the shared design system is loaded (tiles with the DS classes). */
     public static function available(): bool {
-        return class_exists('Fides_DS_Detail_Top') && class_exists('Fides_DS_Gallery');
+        return class_exists('Fides_DS_Detail_Top') && class_exists('Fides_DS_Gallery') && class_exists('Fides_CX_Shell');
     }
 
     public static function register_assets(): void {
         $css = FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'assets/connector-design.css';
         $js  = FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'assets/connector-design.js';
+        // The shared "fides-cx" shell (fides-community-tools-tiles) carries the common styles and scripts.
+        if (class_exists('Fides_CX_Shell')) {
+            Fides_CX_Shell::register();
+        }
+        $style_deps  = wp_style_is('fides-cx-shell', 'registered') ? array('fides-cx-shell') : array();
+        $script_deps = wp_script_is('fides-cx-shell', 'registered') ? array('fides-cx-shell') : array();
         wp_register_style(
             self::STYLE_HANDLE,
             FIDES_WALLET_CONNECTOR_CATALOG_URL . 'assets/connector-design.css',
-            wp_style_is('fides-design-system', 'registered') ? array('fides-design-system') : array(),
+            $style_deps,
             file_exists($css) ? (string) filemtime($css) : FIDES_WALLET_CONNECTOR_CATALOG_VERSION
         );
         wp_register_script(
             self::SCRIPT_HANDLE,
             FIDES_WALLET_CONNECTOR_CATALOG_URL . 'assets/connector-design.js',
-            wp_script_is('fides-design-system', 'registered') ? array('fides-design-system') : array(),
+            $script_deps,
             file_exists($js) ? (string) filemtime($js) : FIDES_WALLET_CONNECTOR_CATALOG_VERSION,
             true
         );
@@ -284,17 +283,13 @@ final class Fides_Connector_Design {
             self::register_assets();
         }
         wp_enqueue_style('fides-design-system');
-        wp_enqueue_style(self::STYLE_HANDLE);
         wp_enqueue_script('fides-design-system');
-        wp_enqueue_script(self::SCRIPT_HANDLE);
-        static $localized = false;
-        if (! $localized) {
-            $localized = true;
-            wp_localize_script(self::SCRIPT_HANDLE, 'fidesConnectorRatings', array(
-                'api'   => rest_url('fides-catalog/v1/'),
-                'nonce' => wp_create_nonce('wp_rest'),
-            ));
+        // Shared shell first (its script also carries the REST config for likes), then the connector files.
+        if (class_exists('Fides_CX_Shell')) {
+            Fides_CX_Shell::enqueue();
         }
+        wp_enqueue_style(self::STYLE_HANDLE);
+        wp_enqueue_script(self::SCRIPT_HANDLE);
     }
 
     // ---------- Routing ----------
@@ -677,17 +672,14 @@ final class Fides_Connector_Design {
      * replaced by "-". connector-design.js sends "Provider Outbound" on click and "Detail Open" on the record page.
      */
     public static function analytics_attrs(array $item): string {
-        $safe     = static function ($v): string {
-            return (string) preg_replace('/\s+/', '-', str_replace('|', '-', strtolower(trim((string) $v))));
-        };
-        $org      = is_array($item['organization'] ?? null) ? $item['organization'] : array();
-        $provider = $safe(preg_replace('/^org:/i', '', (string) ($item['orgId'] ?? ($org['orgId'] ?? ($org['id'] ?? '')))));
-        $entity   = $safe($item['id'] ?? '');
-        if ($provider === '' || $entity === '') {
-            return '';
-        }
-        return ' data-provider-id="' . esc_attr($provider) . '" data-provider-name="' . esc_attr(trim((string) ($org['name'] ?? ''))) . '"'
-            . ' data-entity-type="connector" data-entity-id="' . esc_attr($entity) . '" data-entity-name="' . esc_attr(trim((string) ($item['name'] ?? ''))) . '"';
+        $org = is_array($item['organization'] ?? null) ? $item['organization'] : array();
+        return Fides_CX_Shell::analytics_attrs(
+            'connector',
+            (string) ($item['orgId'] ?? ($org['orgId'] ?? ($org['id'] ?? ''))),
+            (string) ($org['name'] ?? ''),
+            (string) ($item['id'] ?? ''),
+            (string) ($item['name'] ?? '')
+        );
     }
 
     /** @param string $link_type product | documentation | demo | code_repository (main's provider outbound link types). */

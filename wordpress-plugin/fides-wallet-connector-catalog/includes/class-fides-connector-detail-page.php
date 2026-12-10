@@ -266,7 +266,7 @@ final class Fides_Connector_Detail_Page {
     private static function likes_html(string $id, int $likes, string $class, string $page_url): string {
         $count = '<span class="fides-cx-likes__count"><span aria-hidden="true" data-cx-like-star>☆</span> <span data-no-translation data-cx-like-count>'
             . esc_html((string) $likes) . '</span> <span data-cx-like-word>' . ($likes === 1 ? 'like' : 'likes') . '</span></span>';
-        $html  = '<div class="fides-cx-likes' . ($class !== '' ? ' ' . $class : '') . '" data-cx-like="' . esc_attr($id) . '">';
+        $html  = '<div class="fides-cx-likes' . ($class !== '' ? ' ' . $class : '') . '" data-cx-like="' . esc_attr($id) . '" data-cx-like-type="connector">';
         if (is_user_logged_in()) {
             $html .= '<button type="button" class="fides-cx-like" aria-pressed="false" data-cx-like-toggle>' . $count
                 . '<span class="fides-ds-visually-hidden"> Like this wallet connector</span></button>';
