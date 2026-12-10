@@ -6,9 +6,6 @@
       "id": "inji-certifier-connector",
       "name": "Inji Certifier",
       "description": "An open-source issuing component by MOSIP enabling governments and organizations to issue verifiable credentials at scale.",
-      "walletRef": {
-        "walletCatalogId": "inji-certifier"
-      },
       "website": "https://www.mosip.io",
       "documentation": "https://docs.mosip.io",
       "repository": "https://github.com/mosip",
@@ -36,9 +33,6 @@
       "id": "inji-verifier-connector",
       "name": "Inji Verifier",
       "description": "An open-source verification component by MOSIP enabling organizations and relying parties to verify verifiable credentials using OpenID4VP.",
-      "walletRef": {
-        "walletCatalogId": "inji-verifier"
-      },
       "website": "https://www.mosip.io",
       "documentation": "https://docs.mosip.io",
       "repository": "https://github.com/mosip",
