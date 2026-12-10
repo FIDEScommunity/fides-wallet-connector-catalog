@@ -197,9 +197,6 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_SSR')) {
                     $deployment = (string) $item['deploymentModel'];
                     $rows[]     = array('label' => __('Deployment', $td), 'html' => esc_html($deployment_labels[ $deployment ] ?? $this->value_label($deployment)));
                 }
-                if (array_key_exists('managedService', $item)) {
-                    $rows[] = array('label' => __('Managed service', $td), 'html' => esc_html(! empty($item['managedService']) ? __('Yes', $td) : __('No', $td)));
-                }
                 if (! empty($item['license']) && is_string($item['license'])) {
                     $license = $this->value_label($item['license'], 'license');
                     if ($item['license'] === 'other' && ! empty($item['licenseOther']) && is_string($item['licenseOther'])) {

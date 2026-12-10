@@ -4616,9 +4616,6 @@
       : '';
     const operations = buildTechnicalKvSection('Product & deployment', 'operations', [
       deploymentChecks ? renderTechnicalKvRow('Deployment', deploymentChecks) : '',
-      typeof connector.managedService === 'boolean'
-        ? renderTechnicalKvRow('Managed service', escapeHtml(connector.managedService ? 'Yes' : 'No'))
-        : '',
       renderTechnicalKvRow('License', escapeHtml(walletLicenseKvDisplay(connector)))
     ]);
 
