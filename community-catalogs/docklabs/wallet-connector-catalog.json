@@ -6,9 +6,6 @@
       "id": "truvera-platform-connector",
       "name": "Truvera Platform",
       "description": "A blockchain-based verifiable credentials platform enabling organizations to issue and verify tamper-proof digital credentials.",
-      "walletRef": {
-        "walletCatalogId": "truvera-platform"
-      },
       "website": "https://www.dock.io",
       "connectorFunctions": [
         "issuer",
