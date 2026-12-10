@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-10T13:38:42.702Z",
+  "lastImportAt": "2026-12-10T14:13:56.152Z",
   "managedConnectors": [
     {
       "slug": "idakto",
