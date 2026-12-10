@@ -6,9 +6,6 @@
       "id": "paradym-platform-connector",
       "name": "Paradym Platform",
       "description": "An enterprise platform for issuing and verifying verifiable credentials, built on the open-source Credo framework.",
-      "walletRef": {
-        "walletCatalogId": "paradym-platform"
-      },
       "website": "https://paradym.id",
       "documentation": "https://docs.paradym.id",
       "connectorFunctions": [
