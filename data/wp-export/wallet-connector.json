@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-10T10:38:05+00:00",
+    "generatedAt": "2026-12-10T13:38:28+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -349,6 +349,77 @@
             },
             "publishedAt": "2026-12-08 07:24:47",
             "updatedAt": "2026-12-08 07:24:47"
+        },
+        {
+            "itemId": "spherity-business-wallet-connector",
+            "slug": "spherity",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:spherity",
+                "connectors": [
+                    {
+                        "id": "spherity-business-wallet-connector",
+                        "name": "Spherity's Business Wallet",
+                        "description": "Spherity’s European Business Wallet (EBW) enables the seamless exchange of verifiable credentials across organisations, from banking, insurance and beyond. As part of the EBW framework and fully eIDAS",
+                        "walletRef": {
+                            "walletCatalogId": "spherity-business-wallet"
+                        },
+                        "media": {
+                            "images": [
+                                "https://fides.community/app/uploads/2026/12/image-12.png",
+                                "https://fides.community/app/uploads/2026/12/image-11.png"
+                            ]
+                        },
+                        "website": "https://www.spherity.com/eida",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "jwt_vc",
+                            "vcdm_2_0"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "DIDComm Issue Credential v2"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "DIDComm Present Proof v2"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List",
+                            "Bitstring Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect",
+                            "headless_api"
+                        ],
+                        "eidasRoles": [
+                            "eaa_provider"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-10T13:38:27+00:00"
+            },
+            "publishedAt": "2026-12-10 13:38:27",
+            "updatedAt": "2026-12-10 13:38:27"
         },
         {
             "itemId": "trust-platform-eudi-wallet-v2",
