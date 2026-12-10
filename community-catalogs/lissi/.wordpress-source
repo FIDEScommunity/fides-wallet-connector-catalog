@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "lissi",
+  "connectors": {
+    "lissi-eudi-wallet-connector": {
+      "itemId": "lissi-eudi-wallet-connector",
+      "publishedAt": "2026-12-10 10:38:04"
+    }
+  },
+  "importedAt": "2026-12-10T10:38:17.431Z"
+}
