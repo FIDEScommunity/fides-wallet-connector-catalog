@@ -4,7 +4,7 @@
   "connectors": [
     {
       "id": "spherity-business-wallet-connector",
-      "name": "Spherity's European Business Wallet",
+      "name": "Spherity's Business Wallet",
       "description": "Spherity’s European Business Wallet (EBW) enables the seamless exchange of verifiable credentials across organisations, from banking, insurance and beyond. As part of the EBW framework and fully eIDAS",
       "walletRef": {
         "walletCatalogId": "spherity-business-wallet"
@@ -40,9 +40,26 @@
         "Bitstring Status List"
       ],
       "backendIntegrations": [
-        "oidc_oauth2"
+        "oidc_oauth2",
+        "rest_api",
+        "webhooks"
       ],
-      "managedService": true
+      "managedService": true,
+      "media": {
+        "images": [
+          "https://fides.community/app/uploads/2026/12/image-12.png",
+          "https://fides.community/app/uploads/2026/12/image-11.png"
+        ]
+      },
+      "frontendIntegrations": [
+        "hosted_ui_redirect",
+        "headless_api"
+      ],
+      "eidasRoles": [
+        "eaa_provider"
+      ],
+      "catalogTier": "Community"
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-10T13:38:27+00:00"
 }
