@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: Apache-2.0
 
 Searchable wallet connector catalog with shared modal, SSR, SEO, sitemap, query deeplinks, and pretty detail URLs.
@@ -18,6 +18,10 @@ Supported deeplinks:
 * `/connector/<id>/`
 
 == Changelog ==
+
+= 1.3.1 =
+* Remove the Managed service filter and the form checkbox. Existing records keep the managedService field, and the connector modal still shows it.
+* eIDAS roles (rp_intermediary, eaa_provider, qeaa_provider) now require a hosted deployment (SaaS or hybrid) instead of a managed service. On-premises only cannot take those roles.
 
 = 1.3.0 =
 * Data model simplification. Deployment is now two checkboxes (Hosted (SaaS) and On-premises; both means hybrid, stored in the same deploymentModel field as before).

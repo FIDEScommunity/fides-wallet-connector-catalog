@@ -34,7 +34,6 @@
   const FORM_FIELD_TO_VOCAB = {
     connectorFunctions: "capabilities",
     deploymentModels: "deploymentModel",
-    managedService: "managedService",
     license: "license",
     vcFormat: "vcFormat",
     issuanceProtocols: "issuanceProtocol",
@@ -427,25 +426,6 @@
             <input id="fides-connector-id" name="id" type="text" required maxlength="80" pattern="[a-z0-9-]+" ${mode === "update" ? "readonly aria-readonly=\"true\"" : ""} />
           </div>
         </div>
-        <div class="fides-form-grid fides-form-grid-pair fides-form-grid-pair--aligned">
-          <div class="fides-form-row" data-row="deploymentModel" data-vocab-field="deploymentModels">
-            <span class="fides-form-label" id="fides-connector-deploymentModels-label">Deployment model *</span>
-            ${helpHtml("deploymentModels")}
-            <div class="fides-form-choices" role="group" aria-labelledby="fides-connector-deploymentModels-label">
-              ${checkboxGroupHtml("deploymentModels", ["saas", "on_premises"], { saas: "Hosted (SaaS)", on_premises: "On-premises" })}
-            </div>
-          </div>
-          <div class="fides-form-row" data-row="managedService" data-vocab-field="managedService" id="fides-connector-managed-service-row" hidden>
-            <span class="fides-form-label" id="fides-connector-managedService-label">Managed service</span>
-            ${helpHtml("managedService")}
-            <div class="fides-form-choices fides-form-choices--single" role="group" aria-labelledby="fides-connector-managedService-label">
-              <label class="fides-form-choice">
-                <input type="checkbox" name="managedService" value="1" data-field="managedService" />
-                <span>The provider runs issuance and/or verification on behalf of the customer</span>
-              </label>
-            </div>
-          </div>
-        </div>
         <div class="fides-form-row" data-row="description">
           <label for="fides-connector-description" id="fides-connector-description-label">Description *</label>
           ${helpHtml("description")}
@@ -455,8 +435,15 @@
             <p class="fides-description-counter" id="fides-connector-description-counter" aria-live="polite"></p>
           </div>
         </div>
-        <div class="fides-form-grid fides-form-grid-pair fides-form-grid-pair--aligned">
+        <div class="fides-form-grid fides-form-grid-pair">
           ${choiceRowHtml("connectorFunctions", "connectorFunctions", "Connector functions *")}
+          <div class="fides-form-row" data-row="deploymentModel" data-vocab-field="deploymentModels">
+            <span class="fides-form-label" id="fides-connector-deploymentModels-label">Deployment model *</span>
+            ${helpHtml("deploymentModels")}
+            <div class="fides-form-choices" role="group" aria-labelledby="fides-connector-deploymentModels-label">
+              ${checkboxGroupHtml("deploymentModels", ["saas", "on_premises"], { saas: "Hosted (SaaS)", on_premises: "On-premises" })}
+            </div>
+          </div>
         </div>
         <div class="fides-form-grid fides-form-grid-pair">
           <div class="fides-form-row" data-row="logo">
@@ -703,30 +690,10 @@
     });
   }
 
-  /** Managed service only counts when the connector can be vendor-hosted. */
-  function managedServiceChecked() {
-    const box = form.querySelector('input[name="managedService"]');
-    const picks = getCheckedValues("deploymentModels");
-    const hosted = picks.indexOf("saas") !== -1;
-    return !!(box && box.checked && hosted);
-  }
-
-  function updateManagedServiceVisibility() {
-    const row = form.querySelector("#fides-connector-managed-service-row");
-    if (!row) return;
-    const hosted = getCheckedValues("deploymentModels").indexOf("saas") !== -1;
-    row.hidden = !hosted;
-    if (!hosted) {
-      const box = row.querySelector('input[name="managedService"]');
-      if (box) box.checked = false;
-    }
-  }
-
   function currentRuleState() {
     return {
       orgId: selectedOrgId,
       connectorFunctions: getCheckedValues("connectorFunctions"),
-      managedService: managedServiceChecked(),
       interoperabilityProfiles: getCheckedValues("interoperabilityProfiles"),
       eidasRoles: getCheckedValues("eidasRoles"),
       license: licenseEl ? String(licenseEl.value || "") : "",
@@ -1413,9 +1380,6 @@
       "deploymentModels",
       data.deploymentModel === "hybrid" ? ["saas", "on_premises"] : data.deploymentModel ? [data.deploymentModel] : []
     );
-    const managedBox = form.querySelector('input[name="managedService"]');
-    if (managedBox) managedBox.checked = data.managedService === true;
-    updateManagedServiceVisibility();
     if (descriptionEl) {
       descriptionEl.value = data.description || "";
       updateDescriptionCounter();
@@ -1456,7 +1420,6 @@
       description: descriptionEl ? String(descriptionEl.value || "").trim() : "",
       deploymentModel: state.deploymentModel,
       connectorFunctions: state.connectorFunctions,
-      managedService: state.managedService,
       license: state.license,
       vcFormat: state.vcFormat,
       backendIntegrations: state.backendIntegrations,
@@ -1750,7 +1713,7 @@
     }
   }
 
-  // Conditional rules: functions, deployment, managed service, interop profiles and license drive dependent fields.
+  // Conditional rules: functions, deployment, interop profiles and license drive dependent fields.
   form.addEventListener("change", (event) => {
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
@@ -1760,8 +1723,7 @@
     } else if (name === "connectorFunctions") {
       updateProtocolRows();
       renderEidasRoles();
-    } else if (name === "deploymentModels" || name === "managedService") {
-      updateManagedServiceVisibility();
+    } else if (name === "deploymentModels") {
       renderEidasRoles();
     } else if (name === "interoperabilityProfiles") {
       renderEidasRoles();

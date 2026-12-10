@@ -38,7 +38,6 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
             'description'              => 'Short description of the connector: what it connects and which credential flows it supports.',
             'connectorFunctions'       => 'Whether the connector lets applications issue credentials, verify credentials, or both.',
             'deploymentModels'         => 'Where the connector runs: vendor-hosted (Hosted SaaS), on infrastructure the customer controls (On-premises), or both.',
-            'managedService'           => 'Check this when the provider runs issuance and/or verification on behalf of the customer. Leave unchecked when the customer runs the flow themselves. Not available for on-premises only connectors.',
             'logo'                     => 'Direct URL to a logo image (PNG, SVG, or JPG) shown on catalog cards and the connector detail page. Leave empty to use the organization logo.',
             'website'                  => 'Official product page. Leave empty to use the organization website.',
             'documentation'            => 'Link to technical or product documentation — API references and integration guides.',
@@ -58,7 +57,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
             'credentialStatusMethods'  => 'Credential status / revocation methods the connector supports.',
             'backendIntegrations'      => 'How your customers\' backend systems integrate with the connector.',
             'frontendIntegrations'     => 'How the user-facing flow is embedded in customer applications.',
-            'eidasRoles'               => 'Optional eIDAS roles the provider fulfils with this connector. Each role has prerequisites (functions, managed service, interop profile).',
+            'eidasRoles'               => 'Optional eIDAS roles the provider fulfils with this connector. Each role requires a hosted deployment (SaaS), plus the matching function and, for the intermediary role, the EUDI Wallet ARF profile.',
             'contactEmail'             => 'Taken from your FIDES account; used for submission review only, not published as the connector contact.',
         );
 

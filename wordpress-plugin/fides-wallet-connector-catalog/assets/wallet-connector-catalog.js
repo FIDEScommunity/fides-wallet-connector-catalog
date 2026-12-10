@@ -120,7 +120,6 @@
     country: 'country',
     license: 'license',
     deploymentModel: 'deploymentModel',
-    managedService: 'managedService',
     backendIntegrations: 'backendIntegrations',
     frontendIntegrations: 'frontendIntegrations'
   };
@@ -132,7 +131,6 @@
     },
     license: { 'true': 'openSource', 'false': 'proprietary' },
     deploymentModel: { saas: 'SaaS', on_premises: 'On-premises' },
-    managedService: { managed: 'Managed service' },
     backendIntegrations: { oidc_oauth2: 'OIDC / OAuth 2.0', saml2: 'SAML 2.0', rest_api: 'REST API', webhooks: 'Webhooks', server_sdk: 'Server SDK', other: '' },
     frontendIntegrations: { hosted_ui_redirect: 'Hosted UI (redirect)', headless_api: 'Headless API', frontend_sdk: 'Frontend SDK', web_component: 'Web component', other: '' },
     eidasRoles: { rp_intermediary: 'Intermediary', eaa_provider: 'EAA Provider', qeaa_provider: 'QEAA Provider' }
@@ -167,7 +165,6 @@
     ids: [],
     connectorFunctions: [],
     deploymentModel: [],
-    managedService: [],
     backendIntegrations: [],
     frontendIntegrations: [],
     countries: []
@@ -178,7 +175,6 @@
     eudiWallet: true,
     connectorFunctions: true,
     deploymentModel: true,
-    managedService: true,
     backendIntegrations: false,
     frontendIntegrations: false,
     country: false,
@@ -452,15 +448,6 @@
         if (model === 'saas' || model === 'on_premises') return [model];
         return [];
       }
-    },
-    {
-      key: 'managedService',
-      domKey: 'managedService',
-      label: 'Service',
-      options: ['managed'],
-      optionLabels: { managed: 'Managed service' },
-      // The provider runs issuance or verification on behalf of the customer.
-      values: function (c) { return c.managedService === true ? ['managed'] : []; }
     },
     { key: 'backendIntegrations', domKey: 'backendIntegrations', label: 'Backend Integration', values: function (c) { return arr(c.backendIntegrations); } },
     { key: 'frontendIntegrations', domKey: 'frontendIntegrations', label: 'Frontend Integration', values: function (c) { return arr(c.frontendIntegrations); } },

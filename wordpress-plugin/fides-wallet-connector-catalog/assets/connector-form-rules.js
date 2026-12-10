@@ -43,8 +43,8 @@
     return "";
   }
 
-  /** The managed service question only applies when the connector can be vendor-hosted. */
-  function managedServiceApplies(deploymentModel) {
+  /** eIDAS roles are only offered for a vendor-hosted deployment (SaaS or hybrid). */
+  function hostedDeployment(deploymentModel) {
     return deploymentModel === "saas" || deploymentModel === "hybrid";
   }
 
@@ -71,15 +71,15 @@
    */
   function eidasRoleAvailability(state, orgHasQeaa) {
     var functions = list(state.connectorFunctions);
-    var managed = !!state.managedService && managedServiceApplies(state.deploymentModel);
+    var hosted = hostedDeployment(state.deploymentModel);
     var profiles = list(state.interoperabilityProfiles);
 
     var rp = [];
-    if (!managed) rp.push("Managed service");
+    if (!hosted) rp.push("Hosted (SaaS) deployment");
     if (!has(profiles, ARF_PROFILE)) rp.push(ARF_PROFILE + " interop profile");
 
     var eaa = [];
-    if (!managed) eaa.push("Managed service");
+    if (!hosted) eaa.push("Hosted (SaaS) deployment");
 
     var qeaa = eaa.slice();
     if (orgHasQeaa !== true) qeaa.push("QTSP with QEAA in the Organization Catalog");
@@ -176,7 +176,7 @@
     ARF_PROFILE: ARF_PROFILE,
     protocolGroups: protocolGroups,
     deploymentFromChecks: deploymentFromChecks,
-    managedServiceApplies: managedServiceApplies,
+    hostedDeployment: hostedDeployment,
     licenseOtherApplies: licenseOtherApplies,
     deriveOpenSource: deriveOpenSource,
     eidasRoleAvailability: eidasRoleAvailability,
