@@ -219,8 +219,16 @@ final class Fides_Connector_Design {
 
     /** @param array<string, bool|string> $robots */
     public static function filter_robots($robots) {
-        if (self::on_detail_route() && self::routed_record() === null && is_array($robots)) {
+        if (! is_array($robots)) {
+            return $robots;
+        }
+        if (self::on_detail_route() && self::routed_record() === null) {
             $robots['noindex'] = true;
+        } elseif (is_singular() && ! self::on_detail_route() && class_exists('Fides_CX_Shell')) {
+            $post = get_post();
+            if ($post instanceof WP_Post && has_shortcode((string) $post->post_content, 'fides_wallet_connector_catalog')) {
+                $robots = Fides_CX_Shell::robots_for_overview($robots);
+            }
         }
         return $robots;
     }
@@ -390,6 +398,11 @@ final class Fides_Connector_Design {
             $id = $m[1];
         }
         if ($id === '' || self::find($id) === null) {
+            if ($from_query && $id !== '') {
+                // An unknown record in an old ?connector= link answers 404 (no redirect to an address that answers 404).
+                status_header(404);
+                nocache_headers();
+            }
             return;
         }
         wp_safe_redirect(self::detail_url($id), 301);
