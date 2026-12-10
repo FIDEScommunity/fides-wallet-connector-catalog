@@ -945,13 +945,109 @@
     });
   }
 
+  function fallbackCopy(url) {
+    var area = document.createElement("textarea");
+    area.value = url;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); } catch (e) { /* clipboard blocked */ }
+    document.body.removeChild(area);
+  }
+
+  function initWallets(root) {
+    var list = root.querySelector("[data-cx-wallets]");
+    var button = root.querySelector("[data-cx-wallets-more]");
+    if (!list || !button) return;
+    var moreLabel = button.querySelector("[data-cx-wallets-more-label]");
+    var lessLabel = button.querySelector("[data-cx-wallets-less-label]");
+
+    function setExpanded(expanded) {
+      list.classList.toggle("is-collapsed", !expanded);
+      list.classList.toggle("is-expanded", expanded);
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (moreLabel) moreLabel.hidden = expanded;
+      if (lessLabel) lessLabel.hidden = !expanded;
+    }
+
+    function fit() {
+      if (list.classList.contains("is-expanded")) return;
+      list.classList.add("is-collapsed");
+      var overflow = false;
+      Array.prototype.forEach.call(list.children, function (item) {
+        if (window.getComputedStyle(item).display === "none") overflow = true;
+      });
+      button.hidden = !overflow;
+    }
+
+    fit();
+    window.addEventListener("resize", fit);
+    button.addEventListener("click", function () {
+      if (list.classList.contains("is-expanded")) {
+        setExpanded(false);
+        fit();
+        button.focus();
+        return;
+      }
+      var first = null;
+      Array.prototype.forEach.call(list.children, function (item) {
+        if (!first && window.getComputedStyle(item).display === "none") first = item;
+      });
+      setExpanded(true);
+      var link = first && first.querySelector("a");
+      if (link) link.focus();
+    });
+  }
+
+  function initShare(root) {
+    var box = root.querySelector("[data-cx-share]");
+    if (!box) return;
+    var btn = box.querySelector(".fides-cx-share__btn");
+    var menu = box.querySelector(".fides-cx-share__menu");
+    var copyBtn = box.querySelector("[data-cx-share-copy]");
+    var copyText = box.querySelector("[data-cx-share-copy-text]");
+    var copyLabel = copyBtn ? (copyBtn.getAttribute("data-cx-share-copy-label") || "Copy link") : "Copy link";
+    if (!btn || !menu) return;
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.hidden = !open;
+    }
+    btn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      setOpen(menu.hidden);
+    });
+    document.addEventListener("click", function (event) {
+      if (!box.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setOpen(false);
+    });
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var url = btn.getAttribute("data-cx-share-url") || location.href;
+        var done = function () {
+          if (copyText) copyText.textContent = "Link copied";
+          window.setTimeout(function () { if (copyText) copyText.textContent = copyLabel; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done(); });
+        } else {
+          fallbackCopy(url);
+          done();
+        }
+      });
+    }
+  }
+
   onReady(function () {
     initTracking();
     initAskFides();
     Array.prototype.forEach.call(document.querySelectorAll(".fides-cx"), function (root) {
       logoFallbacks(root);
       if (root.hasAttribute("data-cx-overview")) initOverview(root);
-      else { initTabs(root); initDescription(root); initLikes(root); }
+      else { initTabs(root); initDescription(root); initLikes(root); initShare(root); initWallets(root); }
     });
   });
 })();

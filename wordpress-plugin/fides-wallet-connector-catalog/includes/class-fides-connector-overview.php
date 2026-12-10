@@ -374,7 +374,7 @@ final class Fides_Connector_Overview {
                 continue;
             }
             $selected = $state['filters'][ $group ];
-            $open     = $selected || in_array($group, array('eudi', 'capability', 'deployment', 'service'), true);
+            $open     = $selected || in_array($group, array('eudi', 'capability', 'deployment'), true);
             $empty    = ! array_filter($facets[ $group ], static function ($option) {
                 return ! $option['hidden'];
             });
@@ -409,7 +409,6 @@ final class Fides_Connector_Overview {
     private const OPTION_VOCAB = array(
         'eudi'     => array('eudi' => 'EUDI Wallet Connector', 'intermediary' => 'Intermediary'),
         'deployment' => array('saas' => 'SaaS', 'on_premises' => 'On-premises'),
-        'service'  => array('managed' => 'Managed service'),
         'license'  => array('open' => 'openSource', 'proprietary' => 'proprietary'),
         'backend'  => array('other' => ''),
         'frontend' => array('other' => ''),
@@ -426,8 +425,12 @@ final class Fides_Connector_Overview {
             $keys  = isset(self::OPTION_VOCAB[ $group ][ $value ]) ? array(self::OPTION_VOCAB[ $group ][ $value ]) : array($value, (string) $option['label']);
             foreach (array_filter($keys, 'strlen') as $key) {
                 $entry = Fides_Connector_Design::vocabulary($key);
-                if (trim((string) ($entry['description'] ?? '')) !== '') {
-                    $items .= '<li><strong>' . esc_html($option['label']) . '</strong>: ' . esc_html(trim((string) $entry['description'])) . '</li>';
+                $description = trim((string) ($entry['description'] ?? ''));
+                if ($key === 'Intermediary' && $description !== '' && ! str_contains($description, '(intended)')) {
+                    $description .= ' (intended)';
+                }
+                if ($description !== '') {
+                    $items .= '<li><strong>' . esc_html($option['label']) . '</strong>: ' . esc_html($description) . '</li>';
                     break;
                 }
             }

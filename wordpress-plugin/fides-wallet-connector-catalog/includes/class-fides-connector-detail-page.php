@@ -3,11 +3,11 @@
  * [fides_connector_detail] — server-rendered wallet connector record (design pilot, styleguide v3).
  *
  * Served at /connector/{id}/ (the core detail SEO adds title, description, canonical, Open Graph and JSON-LD for
- * that path). Order: top row (Back, breadcrumb from 1024px, Share), identity, actions, section bar, Overview
- * (description, media, integrations, Learn), Compatible wallets, Specifications, closing block.
+ * that path). Order: top row (Back, breadcrumb from 1024px), identity, actions (share sits to the right of
+ * likes), section bar, Overview (description, media, integrations, Learn), Compatible wallets, Specifications.
  *
- * Supported / not supported / unknown: ✕ only where the record explicitly says "no" (openSource, managedService
- * false). Anything missing or empty reads "Not provided".
+ * Supported / not supported / unknown: ✕ only where the record explicitly says "no" (openSource false).
+ * Anything missing or empty reads "Not provided". Managed service is not shown.
  *
  * Attributes:
  *  - id           Default connector id (used when the page is opened without a record id).
@@ -25,7 +25,10 @@ final class Fides_Connector_Detail_Page {
     private const NOT_PROVIDED = 'Not provided';
     private const MEDIA_TILES  = 3;
     private const ICON_IMAGE = '<svg class="fides-cx-media__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
-    private const ICON_EDIT    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+    private const ICON_EDIT     = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+    private const ICON_SHARE    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>';
+    private const ICON_LINKEDIN = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 1 1 0 4.12zM7.11 20.45H3.56V9h3.55v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>';
+    private const ICON_LINK     = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 
     public static function bootstrap(): void {
         add_shortcode('fides_connector_detail', array(__CLASS__, 'shortcode'));
@@ -126,6 +129,7 @@ final class Fides_Connector_Detail_Page {
         <button type="button" class="fides-cx-btn fides-cx-btn--primary fides-cx-ask" data-cx-ask-fides="record" data-cx-ask-prefill="<?php echo esc_attr(sprintf(Fides_Connector_Design::translated('What is %s and which wallets and protocols does it support?'), $name)); ?>" data-cx-ask-placeholder="<?php echo esc_attr(Fides_Connector_Design::translated('Ask anything about wallet connectors…')); ?>"><span>Ask FIDES</span><span class="fides-ds-visually-hidden"> about this wallet connector</span></button>
       <?php endif; ?>
       <?php echo self::likes_html($id, $likes, '', $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      <?php echo self::share_html($page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       </div>
     </div>
     <?php echo self::summary_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -172,19 +176,28 @@ final class Fides_Connector_Detail_Page {
         <?php endif; ?>
       </section>
 
+      <?php if ($wallets) : ?>
       <section class="fides-cx-section" id="wallets" aria-labelledby="wallets-title">
-        <h2 class="fides-cx-h2 fides-cx-h2--sub" id="wallets-title"><span>Compatible wallets</span><?php if ($wallets) : ?> <span aria-hidden="true">·</span> <span data-no-translation><?php echo esc_html((string) count($wallets)); ?></span><?php endif; ?></h2>
-        <?php if ($wallets) : ?>
-          <p class="fides-cx-muted fides-cx-lede">Wallets the provider lists as working with this connector.</p>
-          <ul class="fides-cx-wallets">
-            <?php foreach ($wallets as $wallet) : ?>
-              <li><?php echo self::wallet_row($wallet); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
-            <?php endforeach; ?>
-          </ul>
-        <?php else : ?>
-          <p class="fides-cx-muted fides-cx-lede"><?php echo esc_html(self::NOT_PROVIDED); ?></p>
+        <h2 class="fides-cx-h2 fides-cx-h2--sub" id="wallets-title"><span>Compatible wallets</span> <span aria-hidden="true">·</span> <span data-no-translation><?php echo esc_html((string) count($wallets)); ?></span></h2>
+        <p class="fides-cx-muted fides-cx-lede">Wallets the provider lists as working with this connector.</p>
+        <ul class="fides-cx-wallets" data-cx-wallets>
+          <?php foreach ($wallets as $wallet) : ?>
+            <li><?php echo self::wallet_row($wallet); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
+          <?php endforeach; ?>
+        </ul>
+        <?php if (count($wallets) > 2) : ?>
+          <button type="button" class="fides-cx-wallets-more" data-cx-wallets-more hidden aria-expanded="false">
+            <span data-cx-wallets-more-label>View all&nbsp;<span data-no-translation><?php echo esc_html((string) count($wallets)); ?></span>&nbsp;compatible wallets&nbsp;<span aria-hidden="true">→</span></span>
+            <span data-cx-wallets-less-label hidden>View less</span>
+          </button>
         <?php endif; ?>
       </section>
+      <?php else : ?>
+      <section class="fides-cx-section" id="wallets" aria-labelledby="wallets-title">
+        <h2 class="fides-cx-h2" id="wallets-title">Compatible wallets</h2>
+        <p class="fides-cx-wallets-empty">No compatible wallets have been listed yet.</p>
+      </section>
+      <?php endif; ?>
 
       <section class="fides-cx-section" id="specifications" aria-labelledby="specifications-title">
         <h2 class="fides-cx-h2" id="specifications-title">Specifications</h2>
@@ -193,21 +206,6 @@ final class Fides_Connector_Detail_Page {
         </div>
       </section>
 
-      <section class="fides-cx-closing" id="listing" aria-labelledby="listing-title">
-        <div>
-          <h2 class="fides-cx-closing__title" id="listing-title">Help keep this listing current.</h2>
-        </div>
-        <p class="fides-cx-closing__actions">
-          <?php if ($update_url !== '') : ?>
-            <a class="fides-ds-button fides-ds-button--secondary" href="<?php echo esc_url($update_url); ?>"><span>Suggest an update</span> <span aria-hidden="true">→</span></a>
-          <?php elseif (! is_user_logged_in() && Fides_Connector_Design::update_form_url() !== '') : ?>
-            <a class="fides-ds-button fides-ds-button--secondary" href="<?php echo esc_url(wp_login_url(Fides_Connector_Design::update_form_url_for($item))); ?>"><span>Sign in to suggest an update</span> <span aria-hidden="true">→</span></a>
-          <?php else : ?>
-            <?php // No update form for this viewer (no form page, or an Official listing of another organization): the public data stays the way to report a change. ?>
-            <?php echo self::external_link('https://github.com/FIDEScommunity/fides-wallet-connector-catalog', 'Catalog data on GitHub', 'fides-ds-action-link'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-          <?php endif; ?>
-        </p>
-      </section>
       <?php $updated = Fides_Connector_Design::updated_date($item); ?>
       <?php if ($updated !== '') : ?>
         <p class="fides-cx-updated"><span>Last updated</span> <time datetime="<?php echo esc_attr(gmdate('Y-m-d', Fides_Connector_Design::updated_ts($item))); ?>" data-no-translation><?php echo esc_html($updated); ?></time></p>
@@ -243,6 +241,28 @@ final class Fides_Connector_Detail_Page {
      * old modal). The button state (aria-pressed) and the count are filled in by connector-design.js from
      * ratings/batch, so a cached page stays correct; signed-out visitors get a sign-in link.
      */
+    /** Share control: LinkedIn and copy link, same menu as the catalog modal. */
+    private static function share_html(string $page_url): string {
+        $shared = add_query_arg(
+            array(
+                'utm_source'   => 'linkedin',
+                'utm_medium'   => 'social',
+                'utm_campaign' => 'connector_share',
+            ),
+            $page_url
+        );
+        $linkedin = 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($shared);
+        return '<div class="fides-cx-share" data-cx-share>'
+            . '<button type="button" class="fides-cx-share__btn" aria-haspopup="menu" aria-expanded="false" aria-controls="fides-cx-share-menu" data-cx-share-url="' . esc_url($page_url) . '">'
+            . self::ICON_SHARE
+            . '<span class="fides-ds-visually-hidden">Share</span></button>'
+            . '<div class="fides-cx-share__menu" id="fides-cx-share-menu" role="menu" hidden>'
+            . '<p class="fides-cx-share__title">Share this connector</p>'
+            . '<a class="fides-cx-share__option" role="menuitem" href="' . esc_url($linkedin) . '" target="_blank" rel="noopener noreferrer">' . self::ICON_LINKEDIN . '<span>Share on LinkedIn</span></a>'
+            . '<button type="button" class="fides-cx-share__option" role="menuitem" data-cx-share-copy data-cx-share-copy-label="Copy link">' . self::ICON_LINK . '<span data-cx-share-copy-text>Copy link</span></button>'
+            . '</div></div>';
+    }
+
     private static function likes_html(string $id, int $likes, string $class, string $page_url): string {
         $count = '<span class="fides-cx-likes__count"><span aria-hidden="true" data-cx-like-star>☆</span> <span data-no-translation data-cx-like-count>'
             . esc_html((string) $likes) . '</span> <span data-cx-like-word>' . ($likes === 1 ? 'like' : 'likes') . '</span></span>';
@@ -352,6 +372,15 @@ final class Fides_Connector_Detail_Page {
         $deploy   = trim((string) ($item['deploymentModel'] ?? ''));
         $country  = Fides_Connector_Design::country_label(Fides_Connector_Design::country_code($item));
         $pricing  = trim((string) ($item['pricing'] ?? ''));
+        $product  = array(
+            self::term('Deployment model', 'deploymentModel') => esc_html(Fides_Connector_Design::deployment_label($deploy)),
+            self::term('Open source', 'openSource')           => self::boolean($item['openSource'] ?? null),
+        );
+        $product[ self::term('License', 'license') ]        = esc_html(Fides_Connector_Design::license_label($item));
+        $product['Repository'] = $repo !== '' ? self::external_link($repo, (string) preg_replace('~^https?://(www\.)?~i', '', $repo), '', Fides_Connector_Design::sales_track_attrs($item, 'code_repository')) : '';
+        $product['Provider']   = self::provider_html($item);
+        $product['Country']    = esc_html($country);
+        $product[ self::term('Wallet product', 'walletProduct', self::WALLET_PRODUCT_NOTE) ] = $wallet;
 
         $groups = array(
             array('Key capabilities', '', array(
@@ -365,20 +394,9 @@ final class Fides_Connector_Detail_Page {
                 self::term('Credential status methods', 'credentialStatus') => self::values_html($item, 'credentialStatusMethods'),
                 self::term('Interoperability profiles', 'interopProfile')   => self::values_html($item, 'interoperabilityProfiles'),
             ), 'formats'),
-            array('Product information', '', array(
-                self::term('Deployment model', 'deploymentModel') => esc_html(Fides_Connector_Design::deployment_label($deploy)),
-                self::term('Managed service', 'managedService')   => self::boolean($item['managedService'] ?? null),
-                self::term('Open source', 'openSource') => self::boolean($item['openSource'] ?? null),
-                self::term('License', 'license') => esc_html(Fides_Connector_Design::license_label($item)),
-                'Repository'       => $repo !== '' ? self::external_link($repo, (string) preg_replace('~^https?://(www\.)?~i', '', $repo), '', Fides_Connector_Design::sales_track_attrs($item, 'code_repository')) : '',
-                'Provider'         => self::provider_html($item),
-                'Country'          => esc_html($country),
-                self::term('Wallet product', 'walletProduct', self::WALLET_PRODUCT_NOTE) => $wallet,
-            ), 'product'),
+            array('Product information', '', $product, 'product'),
             array('eIDAS roles', 'eidasRoles', null, 'eidas'),
-            array('Pricing', '', array(
-                'Pricing' => $pricing !== '' ? esc_html($pricing) : '',
-            ), 'pricing'),
+            array('Pricing', '', $pricing, 'pricing'),
         );
 
         // From 1024px a grid (connector-design.css): left Key capabilities, Formats and protocols, eIDAS roles; right
@@ -388,6 +406,13 @@ final class Fides_Connector_Detail_Page {
             list($title, $key, $rows, $col) = $group;
             $html = '';
             $heading = '<h3 class="fides-cx-spec__title">' . ($key !== '' ? self::term($title, $key) : esc_html($title)) . '</h3>';
+            if ($col === 'pricing') {
+                $body = is_string($rows) && $rows !== ''
+                    ? esc_html($rows)
+                    : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>';
+                $out .= '<section class="fides-cx-spec fides-cx-spec--pricing">' . $heading . '<p class="fides-cx-spec__prose">' . $body . '</p></section>';
+                continue;
+            }
             if ($rows === null) {
                 $out .= '<section class="fides-cx-spec fides-cx-spec--' . $col . '">' . $heading . self::option_list($key, $item) . '</section>';
                 continue;
@@ -438,8 +463,20 @@ final class Fides_Connector_Detail_Page {
 
     private static function option_label(string $label): string {
         $key   = self::OPTION_VOCAB[ $label ] ?? $label;
-        $entry = Fides_Connector_Design::vocabulary($key);
+        $entry = self::mark_intended($key, Fides_Connector_Design::vocabulary($key));
         return $entry ? Fides_DS_Glossary::term($label, $key, $entry) : esc_html($label);
+    }
+
+    /** Intermediary is shown as an intention. The glossary definition itself stays unchanged. */
+    private static function mark_intended(string $key, array $entry): array {
+        if ($key !== 'Intermediary' || $entry === array()) {
+            return $entry;
+        }
+        $description = trim((string) ($entry['description'] ?? ''));
+        if ($description !== '' && ! str_contains($description, '(intended)')) {
+            $entry['description'] = $description . ' (intended)';
+        }
+        return $entry;
     }
 
     /** Comma-separated values; a value with a vocabulary definition becomes a glossary button (as in the old modal). */
@@ -447,9 +484,8 @@ final class Fides_Connector_Detail_Page {
         $out = array();
         foreach (Fides_Connector_Design::strings($item, $field) as $raw) {
             $label = Fides_Connector_Design::value_label($raw);
-            $entry = Fides_Connector_Design::vocabulary($raw) ?: Fides_Connector_Design::vocabulary($label);
-            $key   = Fides_Connector_Design::vocabulary($raw) ? $raw : $label;
-            $out[ $label ] = $entry ? Fides_DS_Glossary::term($label, $key, $entry) : esc_html($label);
+            $match = Fides_Connector_Design::vocabulary_match($raw) ?: Fides_Connector_Design::vocabulary_match($label);
+            $out[ $label ] = $match ? Fides_DS_Glossary::term($label, $match['key'], self::mark_intended($match['key'], $match['entry'])) : esc_html($label);
         }
         return implode($separator, $out);
     }

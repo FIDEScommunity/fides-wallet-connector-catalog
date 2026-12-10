@@ -164,7 +164,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
         public static function enum_labels(): array {
             return array(
                 'connectorFunctions' => array('issuer' => 'Issuer', 'verifier' => 'Verifier'),
-                'deploymentModel'    => array('saas' => 'SaaS', 'on_premises' => 'On-premises', 'hybrid' => 'Hybrid'),
+                'deploymentModel'    => array('saas' => 'Hosted (SaaS)', 'on_premises' => 'On-premises', 'hybrid' => 'Hybrid'),
                 'status'             => array(
                     'development' => 'In Development',
                     'beta'        => 'Beta',
@@ -468,7 +468,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
                 $out['credentialStatusMethods'] = $status_methods;
             }
 
-            // Integrations and service models.
+            // Integrations.
             $backend = self::enum_list($input['backendIntegrations'] ?? array(), self::BACKEND_INTEGRATIONS, $errors, 'Backend integrations');
             if (! $backend) {
                 $errors[] = 'Select at least one backend integration.';
@@ -479,26 +479,11 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
             if ($frontend) {
                 $out['frontendIntegrations'] = $frontend;
             }
-            // Managed service: the provider runs issuance or verification on behalf of the customer.
-            // On-premises connectors are always software only.
-            // Submissions stored before managedService existed carry the old serviceModels list.
-            if (array_key_exists('managedService', $input)) {
-                $managed_input = self::truthy($input['managedService']);
-            } else {
-                $legacy_models = array();
-                foreach (self::as_list($input['serviceModels'] ?? array()) as $legacy) {
-                    $legacy_models[] = self::text($legacy);
-                }
-                $managed_input = (bool) array_intersect($legacy_models, array('managed_verification', 'managed_issuance'));
-            }
-            $managed_service = $managed_input && $deployment !== 'on_premises';
-            $out['managedService'] = $managed_service;
-
-            // eIDAS roles.
+            // eIDAS roles. New submissions do not store managedService; existing catalog records keep the field.
             $roles = self::enum_list($input['eidasRoles'] ?? array(), self::EIDAS_ROLES, $errors, 'eIDAS roles');
             if ($roles) {
                 $out['eidasRoles'] = $roles;
-                array_push($errors, ...self::eidas_role_errors($roles, $functions, $managed_service, $profiles, $org_id, $context));
+                array_push($errors, ...self::eidas_role_errors($roles, $functions, $deployment, $profiles, $org_id, $context));
             }
 
             // Wallet references.
@@ -559,22 +544,23 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
         /**
          * Conditional eIDAS role rules from the schema and the crawler.
          *
-         * @param string[]             $roles          Selected roles.
-         * @param string[]             $functions      Selected functions.
-         * @param bool                 $managed_service Whether the provider runs the service on behalf of the customer.
-         * @param string[]             $profiles       Selected interop profiles.
-         * @param string               $org_id         Owning organization id.
-         * @param array<string, mixed> $context        Lookups.
+         * @param string[]             $roles      Selected roles.
+         * @param string[]             $functions  Selected functions.
+         * @param string               $deployment Deployment model (saas, hybrid or on_premises).
+         * @param string[]             $profiles   Selected interop profiles.
+         * @param string               $org_id     Owning organization id.
+         * @param array<string, mixed> $context    Lookups.
          * @return string[]
          */
-        public static function eidas_role_errors(array $roles, array $functions, bool $managed_service, array $profiles, string $org_id, array $context = array()): array {
-            $errors = array();
+        public static function eidas_role_errors(array $roles, array $functions, string $deployment, array $profiles, string $org_id, array $context = array()): array {
+            $errors  = array();
+            $hosted  = in_array($deployment, array('saas', 'hybrid'), true);
             if (in_array('rp_intermediary', $roles, true)) {
                 if (! in_array('verifier', $functions, true)) {
                     $errors[] = 'The RP intermediary role requires the verifier function.';
                 }
-                if (! $managed_service) {
-                    $errors[] = 'The RP intermediary role requires a managed service.';
+                if (! $hosted) {
+                    $errors[] = 'The RP intermediary role requires a hosted deployment (SaaS).';
                 }
                 if (! in_array('EUDI Wallet ARF', $profiles, true)) {
                     $errors[] = 'The RP intermediary role requires the "EUDI Wallet ARF" interop profile.';
@@ -585,8 +571,8 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
                 if (! in_array('issuer', $functions, true)) {
                     $errors[] = 'The EAA and QEAA provider roles require the issuer function.';
                 }
-                if (! $managed_service) {
-                    $errors[] = 'The EAA and QEAA provider roles require a managed service.';
+                if (! $hosted) {
+                    $errors[] = 'The EAA and QEAA provider roles require a hosted deployment (SaaS).';
                 }
             }
             if (in_array('qeaa_provider', $roles, true)) {
@@ -778,16 +764,6 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
                 return explode(',', $raw);
             }
             return array();
-        }
-
-        /**
-         * @param mixed $value
-         */
-        private static function truthy($value): bool {
-            if (is_bool($value)) {
-                return $value;
-            }
-            return in_array(strtolower(trim((string) $value)), array('1', 'true', 'yes', 'on'), true);
         }
 
         private static function text($value): string {

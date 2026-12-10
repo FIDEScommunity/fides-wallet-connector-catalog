@@ -69,6 +69,7 @@
 .fides-cx-intro__full { max-width: 915px; }
 .fides-cx-intro__full > p { margin: 14px 0 0; font-size: 0.9375rem; line-height: 1.375rem; }
 .fides-cx-intro__lead { margin: 9px 0 0; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-ds .fides-cx-intro__lead { margin: 9px 0 0; }
 .fides-cx-intro__more { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: 2px; color: var(--cx-text) !important; font-size: 0.875rem; font-weight: 650; text-decoration: none; }
 .fides-cx-intro__more:hover { text-decoration: underline; }
 /* The buttons start level with the first intro paragraph (its top margin), not with the title. */
@@ -243,6 +244,7 @@
 .fides-cx-state--error { border-style: solid; border-color: var(--cx-no); }
 .fides-cx-state--missing { margin-top: 24px; border: 0; padding-left: 16px; background: transparent; }
 .fides-cx-state__title { margin: 0 0 6px; color: var(--cx-ink); font-size: 1.125rem; line-height: 1.5rem; font-weight: 750; }
+.fides-ds .fides-cx-state__title { margin: 0 0 6px; }
 .fides-cx-state p { margin: 6px 0 0; }
 
 /* Sort sheet */
@@ -266,11 +268,13 @@
 .fides-cx .fides-cx-learn__list .fides-cx-learn__link:hover { text-decoration-thickness: 2px; }
 /* Filter explanation dialog: options with their definitions */
 .fides-cx-dialog-list { margin: 12px 0 0; padding-left: 1.25em; }
+.fides-ds .fides-cx-dialog-list { margin: 12px 0 0; }
 .fides-cx-dialog-list li { margin: 6px 0 0; }
 
 .fides-cx-learn__link { font-size: 1.0625rem; font-weight: 650; }
 .fides-cx-contribute { margin: 24px 0 40px; padding: 22px; border: 1px solid var(--cx-line); border-radius: 8px; background: #fff; }
 .fides-cx-contribute__title { margin: 0 0 8px; color: var(--cx-ink); font-size: 1.5rem; line-height: 1.9375rem; font-weight: 750; }
+.fides-ds .fides-cx-contribute__title { margin: 0 0 8px; }
 .fides-cx-contribute p { max-width: 915px; margin: 0 0 16px; font-size: 0.9375rem; line-height: 1.375rem; }
 .fides-cx-contribute__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 1023.98px) { .fides-cx-contribute__title { font-size: 1.3125rem; line-height: 1.75rem; } }
@@ -360,10 +364,22 @@
   .fides-cx-tabs a[aria-current="true"] { border-bottom-color: var(--cx-blue); color: var(--cx-blue-dark) !important; font-weight: 650; }
 }
 
-.fides-cx-section { padding: 22px 0; border-bottom: 1px solid #DBE5F0; scroll-margin-top: 72px; }
+/* Paper: 24px above the heading and 24px under the block, with a 1px detail divider between sections. */
+.fides-cx-section { padding: var(--fides-ds-space-5) 0; border-bottom: 0; scroll-margin-top: 72px; }
+.fides-cx-section + .fides-cx-section { border-top: 1px solid var(--fides-ds-detail-divider); }
 .fides-cx-h2 { margin: 0 0 12px; color: var(--cx-ink); font-size: 1.5rem; line-height: 1.875rem; font-weight: 750; }
 .fides-cx-h2--sub { font-size: 1.25rem; line-height: 1.625rem; }
+/* Paper connector detail (Wallet Connector · Minimal detail): 24px / 140% / 750, 12px to the block. */
+.fides-ds .fides-cx-detail .fides-cx-h2 {
+  margin: 0 0 12px;
+  color: var(--cx-ink);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 750;
+  letter-spacing: 0;
+}
 .fides-cx-h3 { margin: 0 0 10px; color: var(--cx-ink); font-size: 1rem; line-height: 1.25rem; font-weight: 750; }
+.fides-ds .fides-cx-detail .fides-cx-h3 { margin: 0 0 10px; }
 @media (max-width: 1023.98px) { .fides-cx-h2 { font-size: 1.3125rem; line-height: 1.75rem; } .fides-cx-h2--sub { font-size: 1.1875rem; } }
 .fides-cx-about__text .fides-ds-prose, .fides-cx-about__text .fides-ds-prose p { color: var(--fides-ds-body, #2a2a2a); font-size: 1rem; line-height: 1.5625rem; }
 .fides-cx-media { margin-top: 24px; }
@@ -381,6 +397,7 @@
 .fides-cx .fides-cx-info:hover { color: var(--cx-blue); }
 .fides-cx .fides-cx-info:focus-visible { outline: 2px solid var(--cx-blue); outline-offset: -4px; }
 .fides-cx-integration__title { margin: 0 0 4px; color: var(--cx-ink); font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; }
+.fides-ds .fides-cx-integration__title { margin: 0 0 4px; }
 .fides-cx-integration p { margin: 0; font-size: 0.8125rem; line-height: 1.25rem; }
 .fides-cx-checks { margin: 0; padding: 0; list-style: none; }
 .fides-cx-checks li { display: flex; align-items: center; gap: 7px; min-height: 20px; color: var(--cx-ink); font-size: 0.8125rem; line-height: 1.25rem; overflow-wrap: anywhere; }
@@ -397,9 +414,48 @@
   .fides-cx-about .fides-cx-media { margin-top: 0; }
 }
 
+/* Paper empty state: one line in a 14×16 bar, not a titled module. */
+.fides-ds .fides-cx-wallets-empty {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #DCE5F0;
+  border-radius: 8px;
+  background: #F7F9FC;
+  color: #465C7A;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 450;
+}
 .fides-cx-wallets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 10px 0 0; padding: 0; list-style: none; }
+.fides-ds .fides-cx-wallets { margin: 10px 0 0; }
 @media (min-width: 600px) { .fides-cx-wallets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .fides-cx-wallets { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Two rows until Show more. Columns follow the grid: 2, 4, then 8. */
+.fides-cx-wallets.is-collapsed > li:nth-child(n + 3) { display: none; }
+@media (min-width: 600px) {
+  .fides-cx-wallets.is-collapsed > li:nth-child(n + 3):nth-child(-n + 4) { display: block; }
+}
+@media (min-width: 1024px) {
+  .fides-cx-wallets.is-collapsed > li:nth-child(n + 5):nth-child(-n + 8) { display: block; }
+}
+/* Inline, not flex: a flex button trims the spaces around the count and the arrow. */
+.fides-cx-wallets-more {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cx-tab);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.125rem;
+  cursor: pointer;
+  text-align: left;
+}
+.fides-cx-wallets-more[hidden] { display: none; }
+.fides-cx-wallets-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fides-cx-wallets-more:focus-visible { outline: 2px solid var(--cx-blue); outline-offset: 2px; }
 .fides-cx-wallet { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px; border: 1px solid var(--cx-line); border-radius: 8px; background: #fff; color: var(--cx-ink) !important; text-decoration: none; }
 .fides-cx-wallet__logo { width: 36px; height: 36px; border-radius: 6px; }
 .fides-cx-wallet__logo .fides-cx-logo-fallback { font-size: 0.9375rem; }
@@ -407,6 +463,29 @@
 .fides-cx-wallet__name { font-size: 0.875rem; font-weight: 650; line-height: 1.125rem; overflow-wrap: anywhere; }
 .fides-cx-wallet__provider { color: var(--cx-text); font-size: 0.8125rem; line-height: 1.125rem; }
 .fides-cx-wallet__arrow { margin-left: auto; }
+/* Paper cards are a fixed 72px row. A name alone may use two lines; with a provider the name stays on one line so the card cannot grow. */
+.fides-ds .fides-cx-wallets { align-items: start; }
+.fides-ds .fides-cx-wallets > li { min-width: 0; }
+.fides-ds .fides-cx-wallets .fides-cx-wallet {
+  box-sizing: border-box;
+  height: 72px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.fides-ds .fides-cx-wallets .fides-cx-wallet__text { overflow: hidden; }
+.fides-ds .fides-cx-wallets .fides-cx-wallet__name,
+.fides-ds .fides-cx-wallets .fides-cx-wallet__provider {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fides-ds .fides-cx-wallets .fides-cx-wallet__name:only-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+.fides-ds .fides-cx-wallets .fides-cx-wallet__arrow { flex: 0 0 auto; }
 
 /*
  * Relation card: one link per related record, same hover as the Learn rows (soft fill, underlined title, arrow box
@@ -466,7 +545,10 @@
 /* Specifications per Paper: equal-height blocks per row on desktop, dividers between rows, values wrap on the right. */
 @media (min-width: 1024px) { .fides-cx .fides-cx-specs { align-items: stretch; } }
 .fides-cx .fides-cx-spec { padding: 15px 16px; }
+.fides-cx .fides-cx-spec--pricing { padding: 16px; }
 .fides-cx .fides-cx-spec__title { margin: 0 0 8px; font-size: 0.9375rem; line-height: 1.25rem; font-weight: 700; }
+/* Pricing is free text (Paper): title, then the paragraph, not a label/value row. */
+.fides-ds .fides-cx-spec__prose { margin: 0; color: var(--cx-text); font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
 .fides-cx .fides-cx-spec__row { padding: 8px 0; font-size: 0.875rem; line-height: 1.25rem; }
 .fides-cx .fides-cx-spec__row dt { flex: 0 1 auto; max-width: 48%; color: var(--cx-text); }
 .fides-cx .fides-cx-spec__row dd { flex: 1 1 0; font-weight: 600; }
@@ -664,7 +746,7 @@
 /* Record actions: Ask FIDES and likes together on the right */
 /* Two groups: the outbound action buttons, and Ask FIDES with the likes. Each group wraps as a whole; the second stays
    right-aligned on its own row when both do not fit. */
-.fides-cx-actionsrow__end { display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; margin-left: auto; }
+.fides-cx-actionsrow__end { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-left: auto; }
 .fides-cx .fides-cx-actionsrow { flex-wrap: wrap; }
 .fides-cx .fides-cx-actionsrow > .fides-cx-hero__actions { flex: 0 1 auto; }
 @media (max-width: 1023.98px) {
@@ -672,10 +754,58 @@
      (no 2 + 1). The basis is hugely negative above the threshold and hugely positive below it. */
   .fides-cx .fides-cx-actionsrow > .fides-cx-hero__actions { flex: 1 1 100%; display: flex; flex-wrap: wrap; }
   .fides-cx .fides-cx-actionsrow > .fides-cx-hero__actions > .fides-cx-btn { flex: 1 1 calc((720px - 100%) * 999); min-width: 0; }
-  .fides-cx .fides-cx-actionsrow__end { gap: 16px; }
+  .fides-cx .fides-cx-actionsrow__end { gap: 12px; }
 }
 .fides-cx .fides-cx-actionsrow__end .fides-cx-ask { flex: 0 0 auto; white-space: nowrap; }
 .fides-cx .fides-cx-actionsrow__end .fides-cx-likes { margin-left: 0; padding-top: 0; }
+/* Same box as Edit and Ask FIDES: 40px tall from 1024px, 16px of side padding, the row gap on both sides. */
+.fides-cx .fides-cx-actionsrow .fides-cx-like {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+.fides-cx .fides-cx-actionsrow .fides-cx-like .fides-cx-likes__count {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+@media (min-width: 1024px) {
+  .fides-cx .fides-cx-actionsrow .fides-cx-like { min-height: 40px; }
+}
+
+/* Share sits immediately to the right of likes. The menu matches the catalog modal. */
+.fides-cx-share { position: relative; flex: 0 0 auto; }
+.fides-cx .fides-cx-share__btn {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 40px; height: 40px; padding: 0; margin: 0;
+  border: 1px solid var(--cx-field, #0e0e0e); border-radius: 0;
+  background: #fff; color: var(--cx-ink, #0e0e0e); cursor: pointer;
+}
+.fides-cx .fides-cx-share__btn:hover { background: var(--cx-soft, #f6f9fc); }
+.fides-cx .fides-cx-share__btn[aria-expanded="true"] { background: var(--cx-soft, #f6f9fc); }
+.fides-cx .fides-cx-share__btn:focus-visible { outline: 2px solid var(--cx-blue, #0a6ef3); outline-offset: 2px; }
+.fides-cx .fides-cx-share__btn svg { width: 18px; height: 18px; }
+.fides-cx-share__menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 20;
+  min-width: 13.75rem; padding: 0.4rem;
+  border-radius: 10px; background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+}
+.fides-cx-share__title { margin: 0; padding: 0.35rem 0.55rem 0.25rem; font-size: 0.72rem; font-weight: 600; line-height: 1.3; color: #6b7280; }
+.fides-cx .fides-cx-share__option {
+  display: flex; width: 100%; align-items: center; gap: 0.55rem; box-sizing: border-box;
+  margin: 0; padding: 0.5rem 0.55rem; border: 0; border-radius: 8px;
+  background: transparent; color: #111827; font: inherit; font-size: 0.875rem;
+  line-height: 1.3; text-align: left; text-decoration: none; cursor: pointer;
+}
+.fides-cx .fides-cx-share__option:hover,
+.fides-cx .fides-cx-share__option:focus-visible { background: rgba(10, 110, 243, 0.08); color: #0a6ef3; outline: none; }
+.fides-cx .fides-cx-share__option svg { width: 16px; height: 16px; flex: 0 0 auto; }
 
 /* Specifications grid from 1024px: Product information spans Key capabilities + Formats and protocols */
 @media (min-width: 1024px) {
@@ -687,8 +817,12 @@
   .fides-cx-spec--pricing { grid-area: pricing; }
 }
 
-/* Edit sits with the action buttons, directly left of Ask FIDES; desktop only (mobile uses "Suggest an update"). */
+/* Edit sits with the action buttons, directly left of Ask FIDES; desktop only. */
 .fides-cx .fides-cx-actionsrow > .fides-cx-edit { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
 .fides-cx .fides-cx-actionsrow > .fides-cx-edit svg { width: 16px; height: 16px; flex: 0 0 auto; }
-.fides-cx .fides-cx-actionsrow > .fides-cx-edit + .fides-cx-actionsrow__end { margin-left: 0; }
+/* Only while Edit is shown. A display:none Edit is still in the DOM, and this selector would otherwise
+   cancel the right alignment of Ask FIDES on narrow screens for signed-in editors. */
+@media (min-width: 1024px) {
+  .fides-cx .fides-cx-actionsrow > .fides-cx-edit + .fides-cx-actionsrow__end { margin-left: 0; }
+}
 @media (max-width: 1023.98px) { .fides-cx .fides-cx-actionsrow > .fides-cx-edit { display: none; } }

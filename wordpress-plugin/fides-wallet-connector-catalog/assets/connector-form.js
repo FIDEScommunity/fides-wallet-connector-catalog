@@ -34,7 +34,6 @@
   const FORM_FIELD_TO_VOCAB = {
     connectorFunctions: "capabilities",
     deploymentModels: "deploymentModel",
-    managedService: "managedService",
     license: "license",
     vcFormat: "vcFormat",
     issuanceProtocols: "issuanceProtocol",
@@ -49,21 +48,13 @@
   /** Map form option values to vocabulary.json term keys (when they differ). */
   const FORM_OPTION_TO_VOCAB = {
     capabilities: { issuer: "issuer", verifier: "verifier" },
-    issuanceProtocol: {
-      OpenID4VCI: "OpenID4VCI",
-      "DIDComm Issue Credential v2": "DIDComm v2",
-      "DIDComm Issue Credential v1": "DIDComm v1",
-    },
-    presentationProtocol: {
-      "DIDComm Present Proof v2": "DIDComm v2",
-    },
     credentialStatus: {
       "JWT Validity": "jwtValidity",
       "IETF Token Status List": "ietfTokenStatusList",
       "PKI Cert Validity": "pkiCertValidity",
     },
     deploymentModel: {
-      saas: "SaaS",
+      saas: "Hosted (SaaS)",
       on_premises: "On-premises",
       hybrid: "Hybrid deployment",
     },
@@ -136,9 +127,9 @@
     return `<a href="${escapeHtml(url)}" class="fides-pro-plan-badge" target="_blank" rel="noopener">Pro plan</a>`;
   }
 
-  function labelWithProIfNeeded(labelText, isProField) {
-    if (!tierUiEnabled() || !isProField) return labelText;
-    return `${labelText} ${proBadgeHtml()}`;
+  function labelWithProIfNeeded(labelText) {
+    // Field pills stay off while every connector listing is a full listing.
+    return labelText;
   }
 
   function updateProFieldLabels() {
@@ -214,6 +205,13 @@
     updateDescriptionCounter();
   }
 
+  /** Public listing tier. A linked account can make isPro true while the catalog still says Community. */
+  function listingTierLabel() {
+    const published = String(planTier.listingTier || "");
+    if (published === "Pro" || published === "Community") return published;
+    return planTier.isPro || planTier.tier === "Pro" ? "Pro" : "Community";
+  }
+
   function updatePlanTierBadgeEl(badge, visible) {
     if (!badge) return;
     if (!tierUiEnabled() || !visible) {
@@ -221,16 +219,13 @@
       badge.textContent = "";
       return;
     }
-    const isPro = !!planTier.isPro;
-    const hasFullListing = fullListingFieldsEnabled();
+    const isPro = listingTierLabel() === "Pro";
     badge.hidden = false;
-    badge.textContent = isPro ? "Pro plan" : hasFullListing ? "Full Community listing" : "Community plan";
+    badge.textContent = isPro ? "Pro plan" : "Community plan";
     badge.className = `fides-update-banner-plan ${isPro ? "fides-pro-plan-badge" : "fides-free-plan-badge"}`;
     badge.title = isPro
-      ? "This organization has a linked Pro account. Extended connector catalog fields are enabled."
-      : hasFullListing
-        ? "This Community listing includes all connector catalog fields."
-        : "Community plan limits apply to fields published in the catalog.";
+      ? "This organization's published catalog listing is Pro."
+      : "This organization's published catalog listing is Community.";
   }
 
   function updatePlanTierBanner() {
@@ -422,7 +417,6 @@
     return `
         <section class="fides-form-section fides-form-section--pro-tier fides-connector-media-section" aria-labelledby="fides-connector-media-section-title">
           <h3 id="fides-connector-media-section-title" class="fides-cxf-visually-hidden">Media</h3>
-          <p class="fides-form-section-intro">Visuals shown on your public connector listing — add cover images and optional demo videos.</p>
           <div class="fides-form-section-body fides-media-section-body">
             <div class="fides-form-grid fides-media-grid">
               <div class="fides-media-col">
@@ -467,6 +461,16 @@
           </div>
         </div>
         <div class="fides-form-grid fides-form-grid-pair">
+          ${choiceRowHtml("connectorFunctions", "connectorFunctions", "Connector functions *")}
+          <div class="fides-form-row" data-row="deploymentModel" data-vocab-field="deploymentModels">
+            <span class="fides-form-label" id="fides-connector-deploymentModels-label">Deployment model *</span>
+            ${helpHtml("deploymentModels")}
+            <div class="fides-form-choices" role="group" aria-labelledby="fides-connector-deploymentModels-label">
+              ${checkboxGroupHtml("deploymentModels", ["saas", "on_premises"], { saas: "Hosted (SaaS)", on_premises: "On-premises" })}
+            </div>
+          </div>
+        </div>
+        <div class="fides-form-grid fides-form-grid-pair">
           <div class="fides-form-row" data-row="logo">
             <label for="fides-connector-logo">Logo URL</label>
             ${helpHtml("logo")}
@@ -506,12 +510,11 @@
         ${formSection(
           "capabilities",
           "Capabilities",
-          "Issuer, verifier and eIDAS roles",
+          "Optional roles for the selected functions",
           `
           <div class="fides-form-section-body">
-            ${choiceRowHtml("connectorFunctions", "connectorFunctions", "Connector functions *")}
+            <p class="fides-cxf-empty" id="fides-connector-eidas-empty">Choose issuer and/or verifier under Connector functions. The eIDAS roles for those functions appear here.</p>
             <div class="fides-connector-eidas-section">
-              <p class="fides-form-section-intro">Optional roles the provider fulfils with this connector. Roles appear for the selected functions and need their prerequisites.</p>
               <div class="fides-form-row" data-row="eidasRoles" data-vocab-field="eidasRoles">
                 <span class="fides-form-label" id="fides-connector-eidasRoles-label">eIDAS roles</span>
                 ${helpHtml("eidasRoles")}
@@ -525,7 +528,6 @@
           "Integrations",
           "Backend and frontend integration options",
           `
-          <p class="fides-form-section-intro">How applications integrate with the connector.</p>
           <div class="fides-form-section-body fides-cxf-columns">
             ${choiceRowHtml("backendIntegrations", "backendIntegrations", "Backend integrations *")}
             ${choiceRowHtml("frontendIntegrations", "frontendIntegrations", "Frontend integrations")}
@@ -534,34 +536,14 @@
         ${formSection(
           "specifications",
           "Specifications",
-          "Formats, protocols, deployment, license and pricing",
+          "Formats, protocols, license and pricing",
           `
-          <p class="fides-form-section-intro">Credential formats and protocols. Issuance protocols apply to issuer connectors, presentation protocols to verifier connectors.</p>
           <div class="fides-form-section-body">
             ${choiceRowHtml("vcFormat", "vcFormat", "VC formats *")}
             ${choiceRowHtml("issuanceProtocols", "issuanceProtocols", "Issuance protocols *", ' data-protocol-group="issuance"')}
             ${choiceRowHtml("presentationProtocols", "presentationProtocols", "Presentation protocols *", ' data-protocol-group="presentation"')}
             ${choiceRowHtml("interoperabilityProfiles", "interoperabilityProfiles", "Interop profiles")}
             ${choiceRowHtml("credentialStatusMethods", "credentialStatusMethods", "Credential status")}
-            <div class="fides-form-grid fides-form-grid-pair fides-form-grid-pair--aligned">
-              <div class="fides-form-row" data-row="deploymentModel" data-vocab-field="deploymentModels">
-                <span class="fides-form-label" id="fides-connector-deploymentModels-label">Deployment model *</span>
-                ${helpHtml("deploymentModels")}
-                <div class="fides-form-choices" role="group" aria-labelledby="fides-connector-deploymentModels-label">
-                  ${checkboxGroupHtml("deploymentModels", ["saas", "on_premises"], { saas: "Hosted (SaaS)", on_premises: "On-premises" })}
-                </div>
-              </div>
-              <div class="fides-form-row" data-row="managedService" data-vocab-field="managedService" id="fides-connector-managed-service-row" hidden>
-                <span class="fides-form-label" id="fides-connector-managedService-label">Managed service</span>
-                ${helpHtml("managedService")}
-                <div class="fides-form-choices fides-form-choices--single" role="group" aria-labelledby="fides-connector-managedService-label">
-                  <label class="fides-form-choice">
-                    <input type="checkbox" name="managedService" value="1" data-field="managedService" />
-                    <span>The provider runs issuance and/or verification on behalf of the customer</span>
-                  </label>
-                </div>
-              </div>
-            </div>
             <div class="fides-form-grid fides-form-grid-pair">
               <div class="fides-form-row" data-row="license" data-vocab-field="license">
                 <label for="fides-connector-license">License *</label>
@@ -775,30 +757,10 @@
     });
   }
 
-  /** Managed service only counts when the connector can be vendor-hosted. */
-  function managedServiceChecked() {
-    const box = form.querySelector('input[name="managedService"]');
-    const picks = getCheckedValues("deploymentModels");
-    const hosted = picks.indexOf("saas") !== -1;
-    return !!(box && box.checked && hosted);
-  }
-
-  function updateManagedServiceVisibility() {
-    const row = form.querySelector("#fides-connector-managed-service-row");
-    if (!row) return;
-    const hosted = getCheckedValues("deploymentModels").indexOf("saas") !== -1;
-    row.hidden = !hosted;
-    if (!hosted) {
-      const box = row.querySelector('input[name="managedService"]');
-      if (box) box.checked = false;
-    }
-  }
-
   function currentRuleState() {
     return {
       orgId: selectedOrgId,
       connectorFunctions: getCheckedValues("connectorFunctions"),
-      managedService: managedServiceChecked(),
       interoperabilityProfiles: getCheckedValues("interoperabilityProfiles"),
       eidasRoles: getCheckedValues("eidasRoles"),
       license: licenseEl ? String(licenseEl.value || "") : "",
@@ -1292,6 +1254,7 @@
     const labels = enumLabelList("eidasRoles");
     const sectionVisible = Rules.eidasSectionVisible(state);
     setHidden(section, !sectionVisible);
+    setHidden(root.querySelector("#fides-connector-eidas-empty"), sectionVisible);
     container.innerHTML = enumList("eidasRoles")
       .filter((role) => availability[role] && availability[role].visible)
       .map((role) => {
@@ -1490,9 +1453,6 @@
       "deploymentModels",
       data.deploymentModel === "hybrid" ? ["saas", "on_premises"] : data.deploymentModel ? [data.deploymentModel] : []
     );
-    const managedBox = form.querySelector('input[name="managedService"]');
-    if (managedBox) managedBox.checked = data.managedService === true;
-    updateManagedServiceVisibility();
     if (descriptionEl) {
       descriptionEl.value = data.description || "";
       updateDescriptionCounter();
@@ -1533,7 +1493,6 @@
       description: descriptionEl ? String(descriptionEl.value || "").trim() : "",
       deploymentModel: state.deploymentModel,
       connectorFunctions: state.connectorFunctions,
-      managedService: state.managedService,
       license: state.license,
       vcFormat: state.vcFormat,
       backendIntegrations: state.backendIntegrations,
@@ -1910,7 +1869,7 @@
     });
   }
 
-  // Conditional rules: functions, deployment, managed service, interop profiles and license drive dependent fields.
+  // Conditional rules: functions, deployment, interop profiles and license drive dependent fields.
   form.addEventListener("change", (event) => {
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
@@ -1920,8 +1879,7 @@
     } else if (name === "connectorFunctions") {
       updateProtocolRows();
       renderEidasRoles();
-    } else if (name === "deploymentModels" || name === "managedService") {
-      updateManagedServiceVisibility();
+    } else if (name === "deploymentModels") {
       renderEidasRoles();
     } else if (name === "interoperabilityProfiles") {
       renderEidasRoles();
@@ -2098,11 +2056,16 @@
     return null;
   }
 
+  let vocabOpener = null;
+
   function hideVocabularyPopup() {
     const overlay = document.querySelector(".fides-vocab-overlay");
     const popup = document.querySelector(".fides-vocab-popup");
     if (overlay) overlay.remove();
     if (popup) popup.remove();
+    const opener = vocabOpener;
+    vocabOpener = null;
+    if (opener && document.body.contains(opener)) opener.focus({ preventScroll: true });
   }
 
   function formChoiceLabelText(label) {
@@ -2119,6 +2082,9 @@
     return value;
   }
 
+  const INFO_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const CLOSE_ICON = '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
   function showFormVocabularyPopup(button, groupEl, fieldKey, vocabKey) {
     hideVocabularyPopup();
     if (!vocabulary) return;
@@ -2128,11 +2094,8 @@
     );
     const categoryName = labelEl ? labelEl.textContent.replace(/\s*\*$/, "").trim() : "";
     let html = "";
-    if (categoryName) {
-      html += '<p class="fides-vocab-popup-title"><strong>' + escapeHtml(categoryName) + "</strong></p>";
-    }
     if (groupTerm && groupTerm.description) {
-      html += '<p class="fides-vocab-popup-intro">' + escapeHtml(groupTerm.description) + "</p>";
+      html += '<h3 class="fides-vocab-popup__label">Description</h3><p>' + escapeHtml(groupTerm.description) + "</p>";
     }
     const listItems = [];
     const choicesEl = groupEl.querySelector(".fides-form-choices");
@@ -2146,7 +2109,7 @@
         }
         const optionVocabKey = resolveFormOptionVocabKey(fieldKey, value);
         const term = optionVocabKey ? vocabulary[optionVocabKey] : null;
-        const desc = term && term.description ? escapeHtml(term.description) : "";
+        const desc = term && term.description ? escapeHtml(term.description) + (optionVocabKey === "Intermediary" ? " (intended)" : "") : "";
         if (desc) listItems.push({ labelText, desc });
       });
     }
@@ -2163,51 +2126,43 @@
       });
     }
     if (listItems.length > 0) {
-      html += '<ul class="fides-vocab-popup-list">';
+      html += '<h3 class="fides-vocab-popup__label">Options</h3>';
       listItems.forEach((item) => {
-        html += "<li><strong>" + escapeHtml(item.labelText) + "</strong>: " + item.desc + "</li>";
+        html += "<p><strong>" + escapeHtml(item.labelText) + ".</strong> " + item.desc + "</p>";
       });
-      html += "</ul>";
     }
     if (!html) html = "<p>No description available.</p>";
 
+    const titleId = "fides-vocab-popup-title";
     const popup = document.createElement("div");
     popup.className = "fides-vocab-popup";
     popup.setAttribute("role", "dialog");
-    popup.setAttribute("aria-label", "Field explanation");
-    popup.innerHTML = html;
+    popup.setAttribute("aria-modal", "true");
+    popup.setAttribute("aria-labelledby", titleId);
+    popup.innerHTML =
+      '<div class="fides-vocab-popup__head">' +
+      '<h2 class="fides-vocab-popup__title" id="' + titleId + '">' + escapeHtml(categoryName || "Definition") + "</h2>" +
+      '<button type="button" class="fides-vocab-popup__close" data-fides-vocab-close aria-label="Close definition">' + CLOSE_ICON + "</button>" +
+      '</div><div class="fides-vocab-popup__body">' + html + "</div>";
     const overlay = document.createElement("div");
     overlay.className = "fides-vocab-overlay";
     document.body.appendChild(overlay);
     document.body.appendChild(popup);
-
-    const margin = 20;
-    const rect = button.getBoundingClientRect();
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const pw = popup.offsetWidth;
-    const ph = popup.offsetHeight;
-    const left = Math.max(margin, Math.min(rect.right + 40, w - pw - margin));
-    const top = Math.max(margin, Math.min((h - ph) / 2, h - ph - margin));
-    popup.style.left = left + "px";
-    popup.style.top = top + "px";
-
-    setTimeout(() => {
-      overlay.classList.add("visible");
-      popup.classList.add("visible");
-    }, 10);
+    vocabOpener = button;
 
     const close = (e) => {
-      if (e && e.target.closest && e.target.closest(".fides-vocab-popup")) return;
+      if (e && e.type === "click" && e.target.closest && e.target.closest(".fides-vocab-popup") && !e.target.closest("[data-fides-vocab-close]")) return;
       hideVocabularyPopup();
       document.removeEventListener("click", close, true);
       document.removeEventListener("keydown", onKeydown);
     };
     function onKeydown(e) {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") close(e);
     }
     document.addEventListener("keydown", onKeydown);
     setTimeout(() => document.addEventListener("click", close, true), 0);
+    const closeBtn = popup.querySelector("[data-fides-vocab-close]");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
   function initFormVocabularyInfo(containerEl) {
@@ -2225,9 +2180,11 @@
       infoBtn.type = "button";
       infoBtn.className = "fides-vocab-info";
       infoBtn.dataset.group = vocabKey;
-      infoBtn.setAttribute("aria-label", "Show help for this field");
-      infoBtn.setAttribute("title", "Show help");
-      infoBtn.textContent = "i";
+      infoBtn.setAttribute("aria-haspopup", "dialog");
+      const fieldName = (labelEl.textContent || "this field").replace(/\s*\*$/, "").trim();
+      const spoken = fieldName.length > 1 && fieldName[1] === fieldName[1].toUpperCase() ? fieldName : fieldName.charAt(0).toLowerCase() + fieldName.slice(1);
+      infoBtn.setAttribute("aria-label", "Definition of " + spoken);
+      infoBtn.innerHTML = INFO_ICON;
       infoBtn.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();

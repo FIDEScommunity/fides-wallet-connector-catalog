@@ -55,15 +55,15 @@ final class V1NormalizerTest extends TestCase {
         }
     }
 
-    public function test_deployment_checkboxes_map_to_one_value_and_managed_service_follows_deployment(): void {
+    public function test_deployment_checkboxes_map_to_one_value_and_managed_service_is_not_stored(): void {
         $both = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($this->issuer(array('deploymentModel' => '', 'deploymentModels' => array('saas', 'on_premises'), 'managedService' => '1')), $this->context());
         $this->assertSame(array(), $both['errors']);
         $this->assertSame('hybrid', $both['connector']['deploymentModel']);
-        $this->assertTrue($both['connector']['managedService']);
+        $this->assertArrayNotHasKey('managedService', $both['connector']);
 
         $prem = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($this->issuer(array('deploymentModels' => array('on_premises'), 'managedService' => true)), $this->context());
         $this->assertSame('on_premises', $prem['connector']['deploymentModel']);
-        $this->assertFalse($prem['connector']['managedService']);
+        $this->assertArrayNotHasKey('managedService', $prem['connector']);
         $this->assertArrayNotHasKey('status', $prem['connector']);
     }
 
@@ -178,7 +178,11 @@ final class V1NormalizerTest extends TestCase {
 
         $eaa = $this->issuer(array('eidasRoles' => array('eaa_provider')));
         $result = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($eaa, $this->context());
-        $this->assertStringContainsString('managed service', implode(' ', $result['errors']));
+        $this->assertSame(array(), $result['errors']);
+
+        $on_prem = $this->issuer(array('deploymentModel' => 'on_premises', 'eidasRoles' => array('eaa_provider')));
+        $blocked = Fides_Wallet_Connector_Catalog_V1_Normalizer::validate($on_prem, $this->context());
+        $this->assertStringContainsString('hosted deployment', implode(' ', $blocked['errors']));
     }
 
     public function test_qeaa_check_fails_closed_when_lookup_unknown(): void {

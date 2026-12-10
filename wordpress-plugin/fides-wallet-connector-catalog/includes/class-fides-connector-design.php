@@ -52,7 +52,6 @@ final class Fides_Connector_Design {
         'eudi'       => array('label' => 'EUDI Wallet', 'kind' => 'flags', 'vocab' => 'EUDI Wallet'),
         'capability' => array('label' => 'Capabilities', 'kind' => 'list', 'vocab' => 'connectorFunctions'),
         'deployment' => array('label' => 'Deployment Model', 'kind' => 'list', 'vocab' => 'deploymentModel'),
-        'service'    => array('label' => 'Service', 'kind' => 'list', 'vocab' => 'managedService'),
         'backend'    => array('label' => 'Backend Integration', 'kind' => 'list', 'vocab' => 'backendIntegrations'),
         'frontend'   => array('label' => 'Frontend Integration', 'kind' => 'list', 'vocab' => 'frontendIntegrations'),
         'country'    => array('label' => 'Country', 'kind' => 'list', 'vocab' => 'country'),
@@ -63,7 +62,7 @@ final class Fides_Connector_Design {
     private const VALUE_LABELS = array(
         'issuer'               => 'Issuer',
         'verifier'             => 'Verifier',
-        'saas'                 => 'SaaS',
+        'saas'                 => 'Hosted (SaaS)',
         'on_premises'          => 'On-premises',
         'hybrid'               => 'Hybrid',
         'oidc_oauth2'          => 'OIDC / OAuth 2.0',
@@ -99,7 +98,6 @@ final class Fides_Connector_Design {
     private const OPTION_LABELS = array(
         'eudi'       => array('eudi' => 'EUDI Wallet Connector', 'intermediary' => 'eIDAS Intermediary'),
         'deployment' => array('saas' => 'Hosted (SaaS)', 'on_premises' => 'On-premises'),
-        'service'    => array('managed' => 'Managed service'),
         'license'    => array('open' => 'Open Source', 'proprietary' => 'Proprietary'),
     );
 
@@ -132,6 +130,8 @@ final class Fides_Connector_Design {
     private static ?string $overview_url = null;
     /** @var array<string, mixed>|null */
     private static ?array $vocabulary = null;
+    /** @var array{lower: array<string, array{key: string, entry: array<string, mixed>}>, fold: array<string, array{key: string, entry: array<string, mixed>}>}|null */
+    private static ?array $vocabulary_match_index = null;
 
     public static function bootstrap(): void {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'register_assets'), 24);
@@ -233,10 +233,12 @@ final class Fides_Connector_Design {
     }
 
     public static function flush_cache(): void {
-        self::$items          = null;
-        self::$likes          = null;
-        self::$detail_page_id = null;
-        self::$overview_url   = null;
+        self::$items                    = null;
+        self::$likes                    = null;
+        self::$detail_page_id           = null;
+        self::$overview_url             = null;
+        self::$vocabulary               = null;
+        self::$vocabulary_match_index   = null;
     }
 
     /** True when the shared design system is loaded (tiles with the DS classes). */
@@ -450,15 +452,135 @@ final class Fides_Connector_Design {
         return (int) (self::$likes[ $id ] ?? 0);
     }
 
-    /** Vocabulary entry for a glossary key (bundled copy of the interop-profiles vocabulary). */
+    /** Vocabulary entry for an exact glossary key (bundled copy of the interop-profiles vocabulary). */
     public static function vocabulary(string $key): array {
-        if (self::$vocabulary === null) {
-            $path             = FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'assets/vocabulary.json';
-            $data             = file_exists($path) ? json_decode((string) file_get_contents($path), true) : null;
-            self::$vocabulary = is_array($data) && isset($data['terms']) && is_array($data['terms']) ? $data['terms'] : array();
-        }
+        self::load_vocabulary();
         $entry = self::$vocabulary[ $key ] ?? null;
         return is_array($entry) ? $entry : array();
+    }
+
+    /**
+     * Glossary entry for a catalog value that may not use the vocabulary key.
+     *
+     * Order: exact key, then a case-insensitive key or alias, then a
+     * separator-insensitive match (letters and digits only) when that match is
+     * unique. duplicateOf is followed until an entry has a description.
+     * An ambiguous fold is skipped, so a longer name is not attached to a
+     * shorter term. Definitions are never invented here.
+     *
+     * @return array{key: string, entry: array<string, mixed>}
+     */
+    public static function vocabulary_match(string $value): array {
+        $value = trim($value);
+        if ($value === '') {
+            return array();
+        }
+        self::load_vocabulary();
+        if (isset(self::$vocabulary[ $value ]) && is_array(self::$vocabulary[ $value ])) {
+            $resolved = self::vocabulary_with_description($value);
+            if ($resolved !== array()) {
+                return $resolved;
+            }
+        }
+        $index = self::vocabulary_match_index();
+        $lower = strtolower($value);
+        if (isset($index['lower'][ $lower ])) {
+            return $index['lower'][ $lower ];
+        }
+        $fold = self::vocabulary_fold($value);
+        if ($fold !== '' && isset($index['fold'][ $fold ])) {
+            return $index['fold'][ $fold ];
+        }
+        return array();
+    }
+
+    private static function load_vocabulary(): void {
+        if (self::$vocabulary !== null) {
+            return;
+        }
+        $path             = FIDES_WALLET_CONNECTOR_CATALOG_DIR . 'assets/vocabulary.json';
+        $data             = file_exists($path) ? json_decode((string) file_get_contents($path), true) : null;
+        self::$vocabulary = is_array($data) && isset($data['terms']) && is_array($data['terms']) ? $data['terms'] : array();
+    }
+
+    /**
+     * @return array{key: string, entry: array<string, mixed>}
+     */
+    private static function vocabulary_with_description(string $key): array {
+        $seen = array();
+        while ($key !== '' && ! isset($seen[ $key ])) {
+            $seen[ $key ] = true;
+            $entry        = self::$vocabulary[ $key ] ?? null;
+            if (! is_array($entry)) {
+                return array();
+            }
+            if (trim((string) ($entry['description'] ?? '')) !== '') {
+                return array('key' => $key, 'entry' => $entry);
+            }
+            $next = trim((string) ($entry['duplicateOf'] ?? ''));
+            if ($next === '' || $next === $key) {
+                return array();
+            }
+            $key = $next;
+        }
+        return array();
+    }
+
+    /**
+     * @return array{lower: array<string, array{key: string, entry: array<string, mixed>}>, fold: array<string, array{key: string, entry: array<string, mixed>}>}
+     */
+    private static function vocabulary_match_index(): array {
+        if (self::$vocabulary_match_index !== null) {
+            return self::$vocabulary_match_index;
+        }
+        self::load_vocabulary();
+        $lower = array();
+        $fold  = array();
+        foreach (self::$vocabulary as $key => $entry) {
+            if (! is_string($key) || ! is_array($entry)) {
+                continue;
+            }
+            $resolved = self::vocabulary_with_description($key);
+            if ($resolved === array()) {
+                continue;
+            }
+            $labels = array($key);
+            foreach ((array) ($entry['aliases'] ?? array()) as $alias) {
+                if (is_string($alias) && trim($alias) !== '') {
+                    $labels[] = trim($alias);
+                }
+            }
+            foreach ($labels as $label) {
+                self::vocabulary_index_put($lower, strtolower($label), $resolved);
+                self::vocabulary_index_put($fold, self::vocabulary_fold($label), $resolved);
+            }
+        }
+        self::$vocabulary_match_index = array(
+            'lower' => array_filter($lower),
+            'fold'  => array_filter($fold),
+        );
+        return self::$vocabulary_match_index;
+    }
+
+    /**
+     * @param array<string, array{key: string, entry: array<string, mixed>}|null> $map
+     * @param array{key: string, entry: array<string, mixed>}                     $resolved
+     */
+    private static function vocabulary_index_put(array &$map, string $label, array $resolved): void {
+        if ($label === '') {
+            return;
+        }
+        if (! array_key_exists($label, $map)) {
+            $map[ $label ] = $resolved;
+            return;
+        }
+        if (is_array($map[ $label ]) && $map[ $label ]['key'] !== $resolved['key']) {
+            $map[ $label ] = null;
+        }
+    }
+
+    private static function vocabulary_fold(string $value): string {
+        return (string) preg_replace('/[^a-z0-9]+/', '', strtolower($value));
     }
 
     // ---------- Field helpers ----------
@@ -799,7 +921,7 @@ final class Fides_Connector_Design {
     // ---------- Filters ----------
 
     /**
-     * Values of one filter group for a record (deployment "hybrid" matches both options; service only knows "managed").
+     * Values of one filter group for a record (deployment "hybrid" matches both options).
      *
      * @return list<string>
      */
@@ -815,8 +937,6 @@ final class Fides_Connector_Design {
             case 'deployment':
                 $model = strtolower(trim((string) ($item['deploymentModel'] ?? '')));
                 return $model === 'hybrid' ? array('saas', 'on_premises') : (in_array($model, array('saas', 'on_premises'), true) ? array($model) : array());
-            case 'service':
-                return ($item['managedService'] ?? null) === true ? array('managed') : array();
             case 'backend':
                 return self::strings($item, 'backendIntegrations');
             case 'frontend':
