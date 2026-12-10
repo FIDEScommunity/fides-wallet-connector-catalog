@@ -6,9 +6,6 @@
       "id": "gataca-studio-connector",
       "name": "Gataca Studio",
       "description": "Gataca Studio is a cloud-based digital identity platform enabling organizations to interact with ID wallets. From an intuitive dashboard, companies can manage credential issuance and verification to support simple, private, and compliant identity verification and authentication across digital services. Gataca Studio currently works with the Gataca Wallet and other ID wallets aligned with the EU Digital Identity Wallet and European Business Wallet requirements. Built on open standards, the platform supports multiple trust frameworks and integrates easily with existing systems through open APIs without dependence on a specific infrastructure.",
-      "walletRef": {
-        "walletCatalogId": "gataca-studio"
-      },
       "website": "https://gataca.io/products/gataca-studio",
       "documentation": "https://docs.gataca.io/studio/platform-tutorials/gataca-studio-overview",
       "connectorFunctions": [
