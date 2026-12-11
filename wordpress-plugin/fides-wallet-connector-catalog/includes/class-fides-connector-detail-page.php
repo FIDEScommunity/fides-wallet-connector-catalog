@@ -85,7 +85,7 @@ final class Fides_Connector_Detail_Page {
 
         $sections = array(
             'overview'       => array('Overview', false),
-            'wallets'        => array('Compatible wallets' . ($wallets ? ' · ' . count($wallets) : ''), (bool) $wallets),
+            'wallets'        => array('Compatible wallets', false),
             'specifications' => array('Specifications', false),
         );
 
@@ -132,7 +132,6 @@ final class Fides_Connector_Detail_Page {
       <?php echo self::share_html($page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       </div>
     </div>
-    <?php echo self::summary_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
     <nav class="fides-cx-tabs" aria-label="On this page" data-cx-tabs>
       <ul>
@@ -306,26 +305,6 @@ final class Fides_Connector_Detail_Page {
                 . '<span>' . esc_html($target[0]) . '</span> <span aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
         }
         return $html !== '' ? '<p class="fides-cx-hero__actions">' . $html . '</p>' : '';
-    }
-
-    /** Summary row under the actions: capabilities, deployment and interoperability, as recorded. */
-    private static function summary_html(array $item): string {
-        $profiles = Fides_Connector_Design::strings($item, 'interoperabilityProfiles');
-        $deploy   = trim((string) ($item['deploymentModel'] ?? ''));
-        $rows     = array(
-            array('Capabilities', 'connectorFunctions', self::values_html($item, 'connectorFunctions', ' · ')),
-            array('EUDI Wallet Connector', 'EUDI Wallet Connector', self::eudi_value($item)),
-            array('Deployment', 'deploymentModel', Fides_Connector_Design::deployment_label($deploy)),
-            array('Interoperability', 'interopProfile', implode(' · ', $profiles)),
-        );
-        $html = '';
-        foreach ($rows as $row) {
-            list($label, $key, $value) = $row;
-            // Capabilities and EUDI are already HTML (Issuer and Verifier open their own definitions, as in the old modal).
-            $value_html = in_array($key, array('connectorFunctions', 'EUDI Wallet Connector'), true) ? $value : esc_html($value);
-            $html .= '<div><dt>' . self::term($label, $key) . '</dt><dd>' . ($value !== '' ? $value_html : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>') . '</dd></div>';
-        }
-        return '<dl class="fides-cx-summary">' . $html . '</dl>';
     }
 
     /** ✓ Yes / No by the catalog's rule (isEudiWalletConnector true or the EUDI Wallet ARF profile), as the EUDI filter. */
