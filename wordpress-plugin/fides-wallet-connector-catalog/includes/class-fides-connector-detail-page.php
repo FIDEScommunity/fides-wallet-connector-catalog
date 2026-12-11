@@ -24,6 +24,8 @@ final class Fides_Connector_Detail_Page {
 
     private const NOT_PROVIDED = 'Not provided';
     private const MEDIA_TILES  = 3;
+    private const ICON_GLOBE = '<svg class="fides-cx-btn__icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+    private const ICON_BOOK  = '<svg class="fides-cx-btn__icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>';
     private const ICON_IMAGE = '<svg class="fides-cx-media__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
     private const ICON_EDIT     = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
     private const ICON_SHARE    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>';
@@ -293,16 +295,17 @@ final class Fides_Connector_Detail_Page {
         }
         $site = Fides_Connector_Design::http_url($item['website'] ?? '');
         if ($site !== '') {
-            $targets[] = array('Visit product page', $site, 'product');
+            $targets[] = array('Visit product page', $site, 'product', self::ICON_GLOBE);
         }
         $docs = Fides_Connector_Design::http_url($item['documentation'] ?? '');
         if ($docs !== '') {
-            $targets[] = array('View documentation', $docs, 'documentation');
+            $targets[] = array('View documentation', $docs, 'documentation', self::ICON_BOOK);
         }
         $html = '';
         foreach ($targets as $i => $target) {
             $html .= '<a class="fides-cx-btn ' . ($i === 0 ? 'fides-cx-btn--primary' : 'fides-cx-btn--outline') . '" href="' . esc_url(Fides_Connector_Design::outbound_url($target[1])) . '"' . Fides_Connector_Design::sales_track_attrs($item, $target[2]) . ' rel="noopener" target="_blank">'
-                . '<span>' . esc_html($target[0]) . '</span> <span aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
+                . ($i > 0 && isset($target[3]) ? $target[3] : '')
+                . '<span class="fides-cx-btn__label">' . esc_html($target[0]) . ' <span aria-hidden="true">↗</span></span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
         }
         return $html !== '' ? '<p class="fides-cx-hero__actions">' . $html . '</p>' : '';
     }
