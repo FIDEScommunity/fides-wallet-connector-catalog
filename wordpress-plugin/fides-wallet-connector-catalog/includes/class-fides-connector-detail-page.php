@@ -552,7 +552,7 @@ final class Fides_Connector_Detail_Page {
         for ($i = $items ? self::MEDIA_TILES : 0; $i < self::MEDIA_TILES; $i++) {
             $tiles .= '<li class="fides-cx-tile fides-cx-tile--empty" aria-hidden="true">' . self::ICON_IMAGE . '</li>';
         }
-        $html = '<div class="fides-cx-media"><h3 class="fides-cx-h3">' . esc_html($title) . '</h3>';
+        $html = '<div class="fides-cx-media' . ($items ? '' : ' fides-cx-wide-only') . '"><h3 class="fides-cx-h3">' . esc_html($title) . '</h3>';
         if ($items) {
             $html .= '<div class="fides-ds-gallery fides-cx-gallery" data-fides-ds-gallery>'
                 . '<div class="fides-ds-gallery__stage" aria-live="polite">' . Fides_DS_Gallery::stage_html($items[0]) . '</div>';
