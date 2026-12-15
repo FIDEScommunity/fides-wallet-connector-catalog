@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-10T14:13:40+00:00",
+    "generatedAt": "2026-12-15T05:20:56+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -193,6 +193,88 @@
             },
             "publishedAt": "2026-12-10 14:13:39",
             "updatedAt": "2026-12-10 14:13:39"
+        },
+        {
+            "itemId": "lutraid",
+            "slug": "lutra-labs",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:lutra-labs",
+                "connectors": [
+                    {
+                        "id": "lutraid",
+                        "name": "LutraID",
+                        "description": "LutraID enables organizations to issue and verify digital credentials for EUDI Wallets (eIDAS 2.0). Available as SaaS or self-hosted, it integrates through REST APIs and signed webhooks. It supports OpenID4VCI 1.0, OpenID4VP 1.0, SD-JWT VC, ISO mDoc, selective disclosure and credential revocation through IETF Token Status Lists.\n\nLutraID supports direct and intermediary verification models, multiple HAIP 1.0 flows, proximity verification using QR codes and Bluetooth, requesting Qualified Electronic Signatures (QES), and setting and managing access and registration certificates.",
+                        "pricing": "LutraID is offered as a SaaS platform with subscription tiers based on monthly production transaction volume (plus a free sandbox) - https://id.lutralabs.io/pricing. Contact the team for enterprise quotes, custom volumes, or on-premise options.",
+                        "media": {
+                            "videos": [
+                                "https://www.youtube.com/watch?v=pN27ZDP6_7o",
+                                "https://www.youtube.com/watch?v=3DLZSpcDS-Y"
+                            ],
+                            "images": [
+                                "https://id.lutralabs.io/features/eudi-issue-v3.webp",
+                                "https://id.lutralabs.io/features/eudi-verify.webp",
+                                "https://id.lutralabs.io/hero/hero-dashboard-v2.webp"
+                            ]
+                        },
+                        "logo": "https://id.lutralabs.io/icon.png",
+                        "website": "https://id.lutralabs.io/",
+                        "documentation": "https://lutraid-docs.lutralabs.io",
+                        "playgroundUrls": [
+                            "https://lutraid-demo.lutralabs.io/en",
+                            "https://api.playground.france-identite.gouv.fr/lutralabs/lutraid"
+                        ],
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "CRL",
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "france-identite",
+                            "national-eudi-wallet-germany",
+                            "eudi-reference-personal-wallet"
+                        ],
+                        "backendIntegrations": [
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api"
+                        ],
+                        "eidasRoles": [
+                            "rp_intermediary"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-15T05:20:55+00:00"
+            },
+            "publishedAt": "2026-12-15 05:20:55",
+            "updatedAt": "2026-12-15 05:20:55"
         },
         {
             "itemId": "nect-eudi-connector",
