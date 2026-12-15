@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "lutra-labs",
+  "connectors": {
+    "lutraid": {
+      "itemId": "lutraid",
+      "publishedAt": "2026-12-15 05:20:55"
+    }
+  },
+  "importedAt": "2026-12-15T05:21:13.127Z"
+}
