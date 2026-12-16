@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-15T05:20:56+00:00",
+    "generatedAt": "2026-12-16T14:46:57+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -70,6 +70,71 @@
             },
             "publishedAt": "2026-12-08 09:36:44",
             "updatedAt": "2026-12-08 09:36:44"
+        },
+        {
+            "itemId": "id-connector",
+            "slug": "trusttech",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:trusttech",
+                "connectors": [
+                    {
+                        "id": "id-connector",
+                        "name": "ID Connector",
+                        "description": "The ID Connector is the layer between identity sources and an organisation's systems. One integration lets you accept every digital identity, from any country. Towards the organisation the connector speaks plain OpenID Connect, so existing IAM and onboarding systems need no wallet code at all.\n\nWhat it connects\nOn the source side: the EUDI wallets of the 27 EU member states and sources outside eIDAS, such as bank IDs, mobile driving licences (mDL, ISO/IEC 18013-5), corporate identity providers and DID/VC ecosystems. On the system side: relying parties in regulated sectors such as banking, telecom, energy and healthcare, which must accept wallets as of December 2027.\n\nHow it works\nThe Trust Identity Protocol (TIP) is a profile on top of OAuth 2.0 and OpenID Connect. It talks to eIDAS wallets directly through OpenID4VCI, OpenID4VP and SIOPv2. All other sources run through protocol adapters into the same claim format. Every source produces the same result: a signed trust_assertion based on the PIDA model, stating who the person is, which identity and device belong to them, and what they are authorised to do at that moment.\n\nSupported credential flows\nEach connector declares four flows in its manifest:\n1. Issuance: issuing a credential into a wallet (OpenID4VCI).\n2. Presentation: requesting and verifying a credential (OpenID4VP).\n3. Step-up: additional verification at a higher level of assurance.\n4. Revoke: revoking a credential.\n\nEach source's assurance level is mapped to eIDAS low, substantial or high. The trust anchor is the EU Trusted List, a national register or a proprietary PKI. Every connector implements the same five-method lifecycle (connect, authenticate, exchange, verify, mapToPIDA) and passes three certification tiers, from Registered through Verified to Trust Compatible, before it carries production traffic at scale. A discovery document lists the supported issuers, assurance levels and adapters, so a system can check capabilities before its first request.",
+                        "pricing": "Enterprise pricing on request",
+                        "media": {
+                            "images": [
+                                "https://fides.community/app/uploads/2026/12/ID-Connector-16-9-1.png"
+                            ]
+                        },
+                        "website": "https://trusttech.nl/products/id-connector/",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5",
+                            "SIOPv2"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "StatusList2021",
+                            "OCSP",
+                            "CRL",
+                            "IETF Token Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2"
+                        ],
+                        "frontendIntegrations": [
+                            "frontend_sdk",
+                            "web_component"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-16T14:46:57+00:00"
+            },
+            "publishedAt": "2026-12-16 14:46:57",
+            "updatedAt": "2026-12-16 14:46:57"
         },
         {
             "itemId": "idakto-verifier",
