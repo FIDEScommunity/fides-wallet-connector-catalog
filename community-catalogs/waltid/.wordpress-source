@@ -1,11 +1,6 @@
 {
   "source": "wordpress",
   "slug": "waltid",
-  "connectors": {
-    "walt-id-verifier2": {
-      "itemId": "walt-id-verifier2",
-      "publishedAt": "2026-12-06 19:27:59"
-    }
-  },
+  "connectors": {},
   "importedAt": "2026-12-17T10:46:55.902Z"
 }
