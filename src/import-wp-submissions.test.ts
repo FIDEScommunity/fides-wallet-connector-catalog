@@ -231,3 +231,35 @@ test('foldOtherOrgCatalogsIntoSlug merges siblings and removes the duplicate fol
   await assert.rejects(fs.access(path.join(dir, folded[0]!)), /ENOENT/);
   await fs.rm(dir, { recursive: true, force: true });
 });
+
+test('mergeConnectorIntoCatalog percent-encodes unicode http URLs', () => {
+  const entry: WpExportEntry = {
+    itemId: 'example-connector',
+    slug: 'acme',
+    filename: 'wallet-connector-catalog.json',
+    source: 'wordpress',
+    document: {
+      orgId: 'org:acme',
+      connectors: [{
+        id: 'example-connector',
+        name: 'Example',
+        description: 'Connector \u2013 demo',
+        website: 'https://example.test',
+        media: {
+          images: ['https://fides.community/app/uploads/2026/12/FIDES-catalog-media-\u2013-connector.png'],
+        },
+      }],
+    },
+  };
+  const connector = mergeConnectorIntoCatalog(null, entry).connectors?.[0] as {
+    description: string;
+    website: string;
+    media: { images: string[] };
+  };
+  assert.equal(connector.description, 'Connector \u2013 demo');
+  assert.equal(connector.website, 'https://example.test');
+  assert.equal(
+    connector.media.images[0],
+    'https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-connector.png',
+  );
+});
