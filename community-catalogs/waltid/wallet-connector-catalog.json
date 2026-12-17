@@ -3,88 +3,68 @@
   "orgId": "org:waltid",
   "connectors": [
     {
-      "id": "waltid-community-stack",
-      "name": "walt.id Community Stack",
-      "description": "Open-source issuer and verifier APIs from the walt.id Community Stack. Issuer API v2 issues W3C VC JWTs, SD-JWT VCs and mdocs with OpenID4VCI 1.0. Verifier API v2 checks those formats with OpenID4VP 1.0. The stack also implements HAIP 1.0. You run it yourself, on your own infrastructure or in a private cloud. Portal2 is a white-label UI for issuance and verification. The Issuer and Verifier management APIs do not authenticate callers, so they have to be kept private before production use. This record does not include the separate Wallet API.",
+      "id": "waltid-issuer-verifier",
+      "name": "walt.id Issuer & Verifier",
+      "description": "walt.id lets you issue credentials to EUDI Wallets and verify them in your own apps and systems, online and in person. It runs on premises or in your own cloud. Open source, with an enterprise edition for production.\n\neIDAS 2: Issue and verify PID, Pub-EAA, QEAA and EAA, e.g. for onboarding, login and age checks. Confirm payments with Strong Customer Authentication (SCA) and transaction data, e.g. for banking.\n\nInteroperability: Tested with EU wallet sandboxes, including d-you (Germany), France Identité and the EUDI reference wallet. Passes the OpenID Foundation conformance tests for OpenID4VCI, OpenID4VP and HAIP.\n\nStandards: Aligned with eIDAS 2, the ARF and the implementing acts. Supports the required standards, including protocols (e.g. OpenID4VCI 1.0, OpenID4VP 1.0, HAIP 1.0, ISO 18013-5/-7, Digital Credentials API), credential formats (SD-JWT VC, ISO mdoc/mDL, W3C VC) and credential status (e.g. Token Status List).\n\nIntegration: REST APIs, webhooks, SDKs, a web component and a white-label portal. Connects to KMS and HSM for key management (e.g. AWS KMS, Azure Key Vault, HashiCorp Vault, OCI Vault, PKCS#11) and to IAM systems for authentication (e.g. Keycloak, Okta, Microsoft Entra ID).\n\nProduct editions: The Community Stack is free and open source (Apache 2.0). The Enterprise Stack has a commercial license and adds multi-tenancy, horizontal scaling, role-based access control, credential lifecycle management, audit logs and automatic EU trust list checking. It manages access and registration certificates and connects to QTSPs for qualified electronic signatures and to monitoring tools (e.g. Prometheus, OpenTelemetry). Both editions include a Wallet to build and launch your own ID wallet.\n\nwalt.id's solutions are used by 76,000+ developers and organizations, including the European Union (EUDI Wallet reference implementation), governments, hundreds of banks and global enterprises across industries.",
       "website": "https://walt.id/",
-      "documentation": "https://docs.walt.id/community-stack/home",
+      "documentation": "https://docs.walt.id/",
       "repository": "https://github.com/walt-id/waltid-identity",
       "playgroundUrls": [
-        "https://portal2.demo.walt.id"
+        "https://portal2.demo.walt.id",
+        "https://issuer2.demo.walt.id",
+        "https://verifier2.demo.walt.id",
+        "https://wallet2.demo.walt.id/"
       ],
       "connectorFunctions": [
         "issuer",
         "verifier"
       ],
       "deploymentModel": "on_premises",
+      "managedService": false,
       "openSource": true,
-      "license": "Apache-2.0",
-      "status": "production",
+      "license": "other",
+      "licenseOther": "Apache-2.0 (Community Stack), commercial license (Enterprise Stack)",
       "vcFormat": [
-        "jwt_vc",
         "sd_jwt_vc",
-        "mdoc"
+        "mdoc",
+        "jwt_vc",
+        "vcdm_1_1",
+        "vcdm_2_0"
       ],
       "issuanceProtocols": [
         "OpenID4VCI"
       ],
       "presentationProtocols": [
-        "OpenID4VP"
+        "OpenID4VP",
+        "ISO 18013-5"
       ],
       "interoperabilityProfiles": [
+        "EUDI Wallet ARF",
         "HAIP v1"
       ],
       "credentialStatusMethods": [
-        "StatusList2021",
-        "Token Status List",
-        "Bitstring Status List"
-      ],
-      "backendIntegrations": [
-        "rest_api"
-      ],
-      "frontendIntegrations": [
-        "hosted_ui_redirect",
-        "headless_api"
-      ],
-      "managedService": false
-    },
-    {
-      "id": "waltid-enterprise-stack",
-      "name": "walt.id Enterprise Stack",
-      "description": "Issuer2 and Verifier2 in the walt.id Enterprise Stack. Issuer2 issues W3C VC v1.1 and v2.0, SD-JWT VC and ISO 18013-5 mdoc credentials with OpenID4VCI 1.0. Verifier2 checks W3C VC, SD-JWT VC, mdoc and ISO 23220 PhotoID presentations with OpenID4VP 1.0, and also supports the Digital Credentials API and ISO/IEC 18013-7. Status lists are Status List 2021, Bitstring Status List and Token Status List. You run it yourself, on premises or in your own cloud. The Enterprise Stack is proprietary and adds multi-tenancy, authentication and webhooks on top of the Community Stack. This record does not include the Wallet2 service.",
-      "website": "https://walt.id/enterprise-stack",
-      "documentation": "https://docs.walt.id/enterprise-stack/home",
-      "connectorFunctions": [
-        "issuer",
-        "verifier"
-      ],
-      "deploymentModel": "on_premises",
-      "openSource": false,
-      "license": "proprietary",
-      "status": "production",
-      "vcFormat": [
-        "jwt_vc",
-        "vcdm_1_1",
-        "vcdm_2_0",
-        "sd_jwt_vc",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "credentialStatusMethods": [
-        "StatusList2021",
+        "IETF Token Status List",
         "Bitstring Status List",
-        "Token Status List"
+        "StatusList2021"
       ],
       "backendIntegrations": [
         "rest_api",
-        "webhooks"
+        "webhooks",
+        "server_sdk",
+        "oidc_oauth2"
       ],
-      "managedService": false
+      "frontendIntegrations": [
+        "hosted_ui_redirect",
+        "headless_api",
+        "web_component"
+      ],
+      "walletCompatibility": [
+        "eudi-reference-personal-wallet",
+        "national-eudi-wallet-germany",
+        "france-identite",
+        "waltid-wallet"
+      ],
+      "pricing": "Community Stack: free and open source. Enterprise Stack: commercial license, pricing on request. Support contracts are available for both."
     },
     {
       "id": "walt-id-issuer2",
