@@ -67,38 +67,6 @@
       "pricing": "Community Stack: free and open source. Enterprise Stack: commercial license, pricing on request. Support contracts are available for both."
     },
     {
-      "id": "walt-id-issuer2",
-      "name": "walt.id Issuer",
-      "description": "Create, sign and deliver verifiable credentials through an API with support for OpenID4VCI 1.0, PID and electronic attestations of attributes.",
-      "website": "https://walt.id/eidas2/issuer",
-      "documentation": "https://docs.walt.id/community-stack/issuer2/getting-started",
-      "playgroundUrls": [
-        "https://eudi-demo.walt.id/"
-      ],
-      "connectorFunctions": [
-        "issuer"
-      ],
-      "deploymentModel": "on_premises",
-      "openSource": true,
-      "license": "Apache-2.0",
-      "status": "production",
-      "vcFormat": [
-        "sd_jwt_vc",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "backendIntegrations": [
-        "rest_api"
-      ],
-      "managedService": false,
-      "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
-      ],
-      "catalogTier": "Community"
-    },
-    {
       "id": "walt-id-verifier2",
       "name": "walt.id Verifier",
       "description": "Request and check credentials presented by identity wallets through a verifier API that supports OpenID4VP 1.0 and EUDI credential formats.",
@@ -131,5 +99,5 @@
       "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2026-12-06T19:27:59+00:00"
+  "lastUpdated": "2026-12-17T10:46:55.910Z"
 }
