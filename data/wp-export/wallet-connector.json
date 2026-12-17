@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-16T14:46:57+00:00",
+    "generatedAt": "2026-12-17T10:46:41+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -775,52 +775,6 @@
             },
             "publishedAt": "2026-12-08 10:26:24",
             "updatedAt": "2026-12-08 10:26:24"
-        },
-        {
-            "itemId": "walt-id-issuer2",
-            "slug": "waltid",
-            "filename": "wallet-connector-catalog.json",
-            "source": "wordpress",
-            "document": {
-                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
-                "orgId": "org:waltid",
-                "connectors": [
-                    {
-                        "id": "walt-id-issuer2",
-                        "name": "walt.id Issuer",
-                        "description": "Create, sign and deliver verifiable credentials through an API with support for OpenID4VCI 1.0, PID and electronic attestations of attributes.",
-                        "website": "https://walt.id/eidas2/issuer",
-                        "documentation": "https://docs.walt.id/community-stack/issuer2/getting-started",
-                        "playgroundUrls": [
-                            "https://eudi-demo.walt.id/"
-                        ],
-                        "connectorFunctions": [
-                            "issuer"
-                        ],
-                        "deploymentModel": "on_premises",
-                        "openSource": true,
-                        "license": "Apache-2.0",
-                        "vcFormat": [
-                            "sd_jwt_vc",
-                            "mdoc"
-                        ],
-                        "issuanceProtocols": [
-                            "OpenID4VCI"
-                        ],
-                        "interoperabilityProfiles": [
-                            "EUDI Wallet ARF"
-                        ],
-                        "backendIntegrations": [
-                            "rest_api"
-                        ],
-                        "managedService": false,
-                        "catalogTier": "Community"
-                    }
-                ],
-                "lastUpdated": "2026-12-06T19:07:13+00:00"
-            },
-            "publishedAt": "2026-12-06 19:07:13",
-            "updatedAt": "2026-12-06 19:07:13"
         },
         {
             "itemId": "walt-id-verifier2",
