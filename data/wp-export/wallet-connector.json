@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-17T10:48:20+00:00",
+    "generatedAt": "2026-12-17T16:06:18+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -411,6 +411,79 @@
             },
             "publishedAt": "2026-12-08 14:54:52",
             "updatedAt": "2026-12-08 14:54:52"
+        },
+        {
+            "itemId": "paradym",
+            "slug": "animo",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:animo",
+                "connectors": [
+                    {
+                        "id": "paradym",
+                        "name": "Paradym",
+                        "description": "Paradym is a credential platform for issuing and verifying digital credentials, built by Animo Solutions. It connects your applications to EUDI Wallets and other standards-based wallets through a REST API, webhooks and a dashboard, so you don't have to build or maintain the protocol stack yourself.\n\nSupported credential flows:\n- Issuance with OpenID4VCI (pre-authorized code and authorization code flows)\n- Presentation and verification with OpenID4VP, including selective disclosure\n- Revocation and status managemen",
+                        "pricing": "Paradym is a credential platform for issuing and verifying digital credentials, built by Animo Solutions. It connects your applications to EUDI Wallets and other standards-based wallets through a REST API, webhooks and a dashboard, so you don't have to build or maintain the protocol stack yourself.",
+                        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMd0igxB2xVQvi1pDEbPcjCHU8vT1vgIYrCswBdnUWjg&s=10",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc",
+                            "anoncreds"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "DIDComm Issue Credential v2",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "DIDComm Present Proof v2",
+                            "ISO 18013-5"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "paradym-wallet",
+                            "national-eudi-wallet-germany",
+                            "france-identite",
+                            "national-eudi-wallet-ireland",
+                            "national-eudi-wallet-netherlands"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks",
+                            "server_sdk"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect",
+                            "headless_api"
+                        ],
+                        "eidasRoles": [
+                            "rp_intermediary",
+                            "eaa_provider"
+                        ],
+                        "catalogTier": "Pro"
+                    }
+                ],
+                "lastUpdated": "2026-12-17T16:06:17+00:00"
+            },
+            "publishedAt": "2026-12-17 16:06:17",
+            "updatedAt": "2026-12-17 16:06:17"
         },
         {
             "itemId": "sphereon-vdx-platform-connector",
