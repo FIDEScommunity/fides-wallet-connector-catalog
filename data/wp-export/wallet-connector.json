@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-17T16:06:18+00:00",
+    "generatedAt": "2026-12-18T06:50:37+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -477,7 +477,7 @@
                             "rp_intermediary",
                             "eaa_provider"
                         ],
-                        "catalogTier": "Pro"
+                        "catalogTier": "Community"
                     }
                 ],
                 "lastUpdated": "2026-12-17T16:06:17+00:00"
