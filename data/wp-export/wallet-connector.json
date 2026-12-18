@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-18T08:04:58+00:00",
+    "generatedAt": "2026-12-18T13:52:48+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -83,7 +83,7 @@
                     {
                         "id": "id-connector",
                         "name": "ID Connector",
-                        "description": "The ID Connector is the layer between identity sources and an organisation's systems. One integration lets you accept every digital identity, from any country. Towards the organisation the connector speaks plain OpenID Connect, so existing IAM and onboarding systems need no wallet code at all.\n\nWhat it connects\nOn the source side: the EUDI wallets of the 27 EU member states and sources outside eIDAS, such as bank IDs, mobile driving licences (mDL, ISO/IEC 18013-5), corporate identity providers and DID/VC ecosystems. On the system side: relying parties in regulated sectors such as banking, telecom, energy and healthcare, which must accept wallets as of December 2027.\n\nHow it works\nThe Trust Identity Protocol (TIP) is a profile on top of OAuth 2.0 and OpenID Connect. It talks to eIDAS wallets directly through OpenID4VCI, OpenID4VP and SIOPv2. All other sources run through protocol adapters into the same claim format. Every source produces the same result: a signed trust_assertion based on the PIDA model, stating who the person is, which identity and device belong to them, and what they are authorised to do at that moment.\n\nSupported credential flows\nEach connector declares four flows in its manifest:\n1. Issuance: issuing a credential into a wallet (OpenID4VCI).\n2. Presentation: requesting and verifying a credential (OpenID4VP).\n3. Step-up: additional verification at a higher level of assurance.\n4. Revoke: revoking a credential.\n\nEach source's assurance level is mapped to eIDAS low, substantial or high. The trust anchor is the EU Trusted List, a national register or a proprietary PKI. Every connector implements the same five-method lifecycle (connect, authenticate, exchange, verify, mapToPIDA) and passes three certification tiers, from Registered through Verified to Trust Compatible, before it carries production traffic at scale. A discovery document lists the supported issuers, assurance levels and adapters, so a system can check capabilities before its first request.",
+                        "description": "The ID Connector lets organisations identify, authenticate and sign people with any digital identity through one integration. Towards the organisation it speaks standard OpenID Connect, so existing IAM and onboarding systems need no wallet code. TrustTech implements the connector together with the customer and supports it in production, as SaaS or on-premises.\n\nWhat it connects\nOn the source side: EUDI wallets from 27+ countries and identities outside eIDAS, such as bank IDs, mobile driving licences (ISO/IEC 18013-5) and national eIDs, also beyond the EU. On the system side: relying parties in regulated sectors such as banking, telecom, energy and healthcare, which must accept EUDI wallets from December 2027.\n\nWhat it does\n- Identification: verify PID and other credentials over OpenID4VP or ISO 18013-5, for onboarding and KYC.\n- Authentication: wallet-based login and step-up to a higher level of assurance, inside the existing IAM flow.\n- Signing: qualified (QES) and advanced (AES) electronic signatures through a qualified trust service provider.\n- Issuance: issuing credentials into a wallet over OpenID4VCI.\n\nHow it works\nEvery source returns the same signed result: who the person is, which identity and device belong to them, and what they are authorised to do. Each source's assurance level is mapped to eIDAS low, substantial or high and validated against the EU Trusted List, a national register or the issuer's PKI. Credential status is checked through token status lists, OCSP or CRLs. A discovery document lists the supported issuers, assurance levels and sources, so a system can check capabilities before its first request.",
                         "pricing": "Enterprise pricing on request",
                         "media": {
                             "images": [
@@ -100,11 +100,11 @@
                         "license": "proprietary",
                         "vcFormat": [
                             "sd_jwt_vc",
-                            "mdoc"
+                            "mdoc",
+                            "jwt_vc"
                         ],
                         "issuanceProtocols": [
-                            "OpenID4VCI",
-                            "ISO 18013-5 (Device Retrieval)"
+                            "OpenID4VCI"
                         ],
                         "presentationProtocols": [
                             "OpenID4VP",
@@ -122,19 +122,22 @@
                             "IETF Token Status List"
                         ],
                         "backendIntegrations": [
-                            "oidc_oauth2"
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks"
                         ],
                         "frontendIntegrations": [
+                            "hosted_ui_redirect",
                             "frontend_sdk",
                             "web_component"
                         ],
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-12-16T14:46:57+00:00"
+                "lastUpdated": "2026-12-18T13:52:47+00:00"
             },
-            "publishedAt": "2026-12-16 14:46:57",
-            "updatedAt": "2026-12-16 14:46:57"
+            "publishedAt": "2026-12-18 13:52:47",
+            "updatedAt": "2026-12-18 13:52:47"
         },
         {
             "itemId": "idakto-verifier",
