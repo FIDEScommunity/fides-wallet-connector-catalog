@@ -1,11 +1,15 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-18T13:59:29.530Z",
+  "lastImportAt": "2026-12-18T18:38:13.102Z",
   "managedConnectors": [
     {
       "slug": "animo",
       "connectorId": "paradym"
+    },
+    {
+      "slug": "banfico",
+      "connectorId": "identity-connect"
     },
     {
       "slug": "idakto",
