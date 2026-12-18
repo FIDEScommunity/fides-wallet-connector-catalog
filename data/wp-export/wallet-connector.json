@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-18T13:52:48+00:00",
+    "generatedAt": "2026-12-18T13:59:13+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -100,8 +100,7 @@
                         "license": "proprietary",
                         "vcFormat": [
                             "sd_jwt_vc",
-                            "mdoc",
-                            "jwt_vc"
+                            "mdoc"
                         ],
                         "issuanceProtocols": [
                             "OpenID4VCI"
@@ -116,7 +115,6 @@
                             "HAIP v1"
                         ],
                         "credentialStatusMethods": [
-                            "StatusList2021",
                             "OCSP",
                             "CRL",
                             "IETF Token Status List"
@@ -124,20 +122,20 @@
                         "backendIntegrations": [
                             "oidc_oauth2",
                             "rest_api",
-                            "webhooks"
+                            "server_sdk"
                         ],
                         "frontendIntegrations": [
-                            "hosted_ui_redirect",
+                            "headless_api",
                             "frontend_sdk",
                             "web_component"
                         ],
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-12-18T13:52:47+00:00"
+                "lastUpdated": "2026-12-18T13:59:13+00:00"
             },
-            "publishedAt": "2026-12-18 13:52:47",
-            "updatedAt": "2026-12-18 13:52:47"
+            "publishedAt": "2026-12-18 13:59:13",
+            "updatedAt": "2026-12-18 13:59:13"
         },
         {
             "itemId": "idakto-verifier",
