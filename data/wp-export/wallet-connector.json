@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-18T06:50:37+00:00",
+    "generatedAt": "2026-12-18T08:04:58+00:00",
     "entries": [
         {
             "itemId": "eudiplo",
@@ -427,6 +427,12 @@
                         "description": "Paradym is a credential platform for issuing and verifying digital credentials, built by Animo Solutions. It connects your applications to EUDI Wallets and other standards-based wallets through a REST API, webhooks and a dashboard, so you don't have to build or maintain the protocol stack yourself.\n\nSupported credential flows:\n- Issuance with OpenID4VCI (pre-authorized code and authorization code flows)\n- Presentation and verification with OpenID4VP, including selective disclosure\n- Revocation and status managemen",
                         "pricing": "Paradym is a credential platform for issuing and verifying digital credentials, built by Animo Solutions. It connects your applications to EUDI Wallets and other standards-based wallets through a REST API, webhooks and a dashboard, so you don't have to build or maintain the protocol stack yourself.",
                         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMd0igxB2xVQvi1pDEbPcjCHU8vT1vgIYrCswBdnUWjg&s=10",
+                        "website": "https://paradym.id/",
+                        "documentation": "https://docs.paradym.id/api-and-dashboard",
+                        "playgroundUrls": [
+                            "https://paradym.id/sign-up",
+                            "https://playground.paradym.id/"
+                        ],
                         "connectorFunctions": [
                             "issuer",
                             "verifier"
@@ -480,10 +486,10 @@
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-12-17T16:06:17+00:00"
+                "lastUpdated": "2026-12-18T08:04:57+00:00"
             },
-            "publishedAt": "2026-12-17 16:06:17",
-            "updatedAt": "2026-12-17 16:06:17"
+            "publishedAt": "2026-12-18 08:04:57",
+            "updatedAt": "2026-12-18 08:04:57"
         },
         {
             "itemId": "sphereon-vdx-platform-connector",
