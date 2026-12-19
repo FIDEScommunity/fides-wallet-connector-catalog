@@ -3,51 +3,6 @@
   "orgId": "org:trusttech",
   "connectors": [
     {
-      "id": "trusttech-id-connector",
-      "name": "TrustTech ID Connector",
-      "description": "ID connector that lets organisations accept certified EUDI Wallets, business wallets, eIDs, bank logins and document reads through one OpenID Connect integration. Returns a normalised result with an assurance level, handles relying-party registration, access certificates, wallet unit attestation checks and revocation checks, and runs as a managed service, in a private cloud or on-premise. The package is containerised and can use an HSM or keystore. EUDI Wallet verification uses OpenID4VP and DCQL, with SD-JWT VC and ISO mdoc under the HAIP profile. The product page lists OpenID4VCI among the same standards.",
-      "website": "https://trusttech.nl/products/id-connector/",
-      "connectorFunctions": [
-        "issuer",
-        "verifier"
-      ],
-      "deploymentModel": "hybrid",
-      "openSource": false,
-      "license": "proprietary",
-      "status": "production",
-      "vcFormat": [
-        "sd_jwt_vc",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP",
-        "ISO 18013-5"
-      ],
-      "interoperabilityProfiles": [
-        "HAIP v1",
-        "EUDI Wallet ARF"
-      ],
-      "walletCompatibility": [
-        "national-eudi-wallet-netherlands",
-        "namirial-wallet",
-        "heidi-wallet",
-        "procivis-one-wallet"
-      ],
-      "backendIntegrations": [
-        "oidc_oauth2",
-        "rest_api",
-        "server_sdk"
-      ],
-      "frontendIntegrations": [
-        "headless_api",
-        "web_component"
-      ],
-      "managedService": true
-    },
-    {
       "id": "id-connector",
       "name": "ID Connector",
       "description": "The ID Connector lets organisations identify, authenticate and sign people with any digital identity through one integration. Towards the organisation it speaks standard OpenID Connect, so existing IAM and onboarding systems need no wallet code. TrustTech implements the connector together with the customer and supports it in production, as SaaS or on-premises.\n\nWhat it connects\nOn the source side: EUDI wallets from 27+ countries and identities outside eIDAS, such as bank IDs, mobile driving licences (ISO/IEC 18013-5) and national eIDs, also beyond the EU. On the system side: relying parties in regulated sectors such as banking, telecom, energy and healthcare, which must accept EUDI wallets from December 2027.\n\nWhat it does\n- Identification: verify PID and other credentials over OpenID4VP or ISO 18013-5, for onboarding and KYC.\n- Authentication: wallet-based login and step-up to a higher level of assurance, inside the existing IAM flow.\n- Signing: qualified (QES) and advanced (AES) electronic signatures through a qualified trust service provider.\n- Issuance: issuing credentials into a wallet over OpenID4VCI.\n\nHow it works\nEvery source returns the same signed result: who the person is, which identity and device belong to them, and what they are authorised to do. Each source's assurance level is mapped to eIDAS low, substantial or high and validated against the EU Trusted List, a national register or the issuer's PKI. Credential status is checked through token status lists, OCSP or CRLs. A discovery document lists the supported issuers, assurance levels and sources, so a system can check capabilities before its first request.",
