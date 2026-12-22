@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.5.0-pilot.1
+Stable tag: 1.5.0-pilot.2
 License: Apache-2.0
 
 Wallet connector overview and one record page per connector at /connector/{id}/, served from a single detail template page.
@@ -30,6 +30,9 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 * Unknown ids on `/connector/{id}/` answer 404 with noindex.
 
 == Changelog ==
+
+= 1.5.0-pilot.2 =
+* Interop profile names on the connector detail page link to Interop Profiles when that plugin is active.
 
 = Unreleased (design pilot) =
 * 1.5.0-pilot.1: Same form and filter behaviour as release 1.3.1. The Service filter and the Managed service checkbox are gone. New submissions do not store managedService, and the record page does not show the field. eIDAS roles require a hosted deployment (SaaS or hybrid). Connector functions and Deployment model sit on one row under the description; the deployment label is Hosted (SaaS). The record page has a Share button to the right of likes (LinkedIn and Copy link). The "Help keep this listing current." block is removed.

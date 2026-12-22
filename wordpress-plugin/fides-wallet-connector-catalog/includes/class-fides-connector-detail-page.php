@@ -467,6 +467,14 @@ final class Fides_Connector_Detail_Page {
         foreach (Fides_Connector_Design::strings($item, $field) as $raw) {
             $label = Fides_Connector_Design::value_label($raw);
             $match = Fides_Connector_Design::vocabulary_match($raw) ?: Fides_Connector_Design::vocabulary_match($label);
+            // Interop profile names link to the comparison when the Interop Profiles plugin knows them.
+            $linked = $field === 'interoperabilityProfiles' && function_exists('fides_interop_profile_value_html')
+                ? fides_interop_profile_value_html($raw, $label, (string) ($match['key'] ?? ''), (array) ($match['entry'] ?? array()))
+                : '';
+            if ($linked !== '') {
+                $out[ $label ] = $linked;
+                continue;
+            }
             $out[ $label ] = $match ? Fides_DS_Glossary::term($label, $match['key'], self::mark_intended($match['key'], $match['entry'])) : esc_html($label);
         }
         return implode($separator, $out);
