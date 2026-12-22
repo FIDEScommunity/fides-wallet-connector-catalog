@@ -525,11 +525,13 @@ final class Fides_Connector_Detail_Page {
         $logo = $wallet['logo'] !== ''
             ? '<img src="' . esc_url($wallet['logo']) . '" alt="" loading="lazy" decoding="async" data-cx-logo><span class="fides-cx-logo-fallback" aria-hidden="true" hidden>' . esc_html(mb_substr($wallet['name'], 0, 1)) . '</span>'
             : '<span class="fides-cx-logo-fallback" aria-hidden="true">' . esc_html(mb_strtoupper(mb_substr($wallet['name'], 0, 1))) . '</span>';
+        $likes = class_exists('Fides_Wallet_Design') ? (int) Fides_Wallet_Design::likes((string) $wallet['id']) : 0;
+        $like  = class_exists('Fides_CX_Shell') ? Fides_CX_Shell::relation_likes($likes) : '';
         return '<a class="fides-cx-wallet fides-relation-card" href="' . esc_url(Fides_Connector_Design::wallet_url($wallet['id'])) . '">'
             . '<span class="fides-cx-wallet__logo">' . $logo . '</span>'
             . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name fides-relation-card__title">' . esc_html($wallet['name']) . '</span>'
             . ($wallet['provider'] !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($wallet['provider']) . '</span>' : '')
-            . '</span><span class="fides-cx-wallet__arrow fides-relation-card__arrow" aria-hidden="true">→</span></a>';
+            . '</span>' . $like . '<span class="fides-cx-wallet__arrow fides-relation-card__arrow" aria-hidden="true">→</span></a>';
     }
 
     /**
@@ -555,7 +557,7 @@ final class Fides_Connector_Detail_Page {
         for ($i = $items ? self::MEDIA_TILES : 0; $i < self::MEDIA_TILES; $i++) {
             $tiles .= '<li class="fides-cx-tile fides-cx-tile--empty" aria-hidden="true">' . self::ICON_IMAGE . '</li>';
         }
-        $html = '<div class="fides-cx-media' . ($items ? '' : ' fides-cx-wide-only') . '"><h3 class="fides-cx-h3">' . esc_html($title) . '</h3>';
+        $html = '<div class="fides-cx-media' . ($items ? '' : ' fides-cx-wide-only') . '" role="group" aria-label="' . esc_attr($title) . '">';
         if ($items) {
             $html .= '<div class="fides-ds-gallery fides-cx-gallery" data-fides-ds-gallery>'
                 . '<div class="fides-ds-gallery__stage" aria-live="polite">' . Fides_DS_Gallery::stage_html($items[0]) . '</div>';
