@@ -1,11 +1,63 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-03T14:53:45.423Z",
+  "lastImportAt": "2026-12-18T18:38:13.102Z",
   "managedConnectors": [
+    {
+      "slug": "animo",
+      "connectorId": "paradym"
+    },
+    {
+      "slug": "banfico",
+      "connectorId": "identity-connect"
+    },
+    {
+      "slug": "idakto",
+      "connectorId": "idakto-verifier"
+    },
+    {
+      "slug": "idnow-trust-services",
+      "connectorId": "trust-platform-eudi-wallet-v2"
+    },
     {
       "slug": "impierce",
       "connectorId": "unicore"
+    },
+    {
+      "slug": "lf-decentralized-trust",
+      "connectorId": "eudiplo"
+    },
+    {
+      "slug": "lissi",
+      "connectorId": "lissi-eudi-wallet-connector"
+    },
+    {
+      "slug": "lutra-labs",
+      "connectorId": "lutraid"
+    },
+    {
+      "slug": "nect",
+      "connectorId": "nect-eudi-connector"
+    },
+    {
+      "slug": "sphereon",
+      "connectorId": "sphereon-vdx-platform-connector"
+    },
+    {
+      "slug": "spherity",
+      "connectorId": "spherity-business-wallet-connector"
+    },
+    {
+      "slug": "talao",
+      "connectorId": "wallet-connectors"
+    },
+    {
+      "slug": "trusttech",
+      "connectorId": "id-connector"
+    },
+    {
+      "slug": "ver-id",
+      "connectorId": "ver-id-platform"
     }
   ]
 }

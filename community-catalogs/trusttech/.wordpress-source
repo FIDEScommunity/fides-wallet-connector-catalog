@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "trusttech",
+  "connectors": {
+    "id-connector": {
+      "itemId": "id-connector",
+      "publishedAt": "2026-12-18 13:59:13"
+    }
+  },
+  "importedAt": "2026-12-18T18:38:12.850Z"
+}

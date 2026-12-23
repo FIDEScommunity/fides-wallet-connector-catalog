@@ -6,9 +6,6 @@
       "id": "didroom-connector",
       "name": "DIDroom",
       "description": "An open-source decentralized identity platform providing issuer and verifier capabilities with a focus on privacy and user sovereignty.",
-      "walletRef": {
-        "walletCatalogId": "didroom"
-      },
       "website": "https://forkbomb.solutions",
       "connectorFunctions": [
         "issuer",

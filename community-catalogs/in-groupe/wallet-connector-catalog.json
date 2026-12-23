@@ -13,9 +13,6 @@
       "issuanceProtocols": [
         "OpenID4VCI"
       ],
-      "playgroundUrls": [
-        "https://aptitude-verifier-playground.utoconnect.com/"
-      ],
       "deploymentModel": "saas",
       "openSource": false,
       "license": "proprietary",
@@ -26,9 +23,6 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ],
-      "backendIntegrations": [
-        "other"
       ],
       "managedService": false
     },
@@ -57,9 +51,6 @@
       ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ],
-      "backendIntegrations": [
-        "other"
       ],
       "managedService": false
     }

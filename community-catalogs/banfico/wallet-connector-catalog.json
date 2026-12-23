@@ -1,0 +1,54 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:banfico",
+  "connectors": [
+    {
+      "id": "identity-connect",
+      "name": "Identity Connect",
+      "description": "Accept EUDI Wallets without building the protocol stack yourself. One REST API connects your product to Europe's national wallets, and we handle the standards, wallet differences and spec changes behind it.\n\nWhat you can build\n\n- Onboarding and KYC: verify customers with government-issued PID\n- Login and payments: wallet-based authentication and SCA under PSD2, including payment SCA according to TS12, with EPC SCARLET support planned\n- Digital credentials: issue your own attestations (EAAs) and verify those of others\n\nWhat's under the hood\n\n- OpenID4VCI and OpenID4VP with the HAIP profile\n- SD-JWT VC and ISO mdoc credential formats\n- Same-device and cross-device journeys\n- OpenID Foundation certified, with continuous testing against national EUDI Wallets\n\nHow it fits your setup\n\n- Deploy it in your own infrastructure, or let us run it as a managed service in an EU-based data centre\n- Serve multiple entities, brands or subsidiaries from one multi-tenant installation\n\nWhy teams trust us with it\n\nRegulated payments are our home turf. We keep banks and e-money institutions compliant with Open Banking rules under PSD2, with PSD3/PSR next, including SCA with dynamic linking. We also deliver Verification of Payee as an EPC RMV. Our technology is proven under retail-banking load, and we are ISO 27001 certified.",
+      "logo": "https://banfico.com/wp-content/uploads/2021/11/Logo.svg",
+      "website": "https://banfico.com/identity-connect/",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "hybrid",
+      "openSource": false,
+      "license": "proprietary",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF",
+        "HAIP v1"
+      ],
+      "credentialStatusMethods": [
+        "OCSP",
+        "CRL",
+        "IETF Token Status List"
+      ],
+      "backendIntegrations": [
+        "oidc_oauth2",
+        "saml2",
+        "rest_api",
+        "webhooks"
+      ],
+      "frontendIntegrations": [
+        "headless_api"
+      ],
+      "eidasRoles": [
+        "rp_intermediary",
+        "eaa_provider"
+      ],
+      "catalogTier": "Community"
+    }
+  ],
+  "lastUpdated": "2026-12-18T18:37:54+00:00"
+}

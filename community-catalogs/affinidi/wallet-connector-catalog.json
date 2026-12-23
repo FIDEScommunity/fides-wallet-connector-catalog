@@ -6,9 +6,6 @@
       "id": "affinidi-portal-connector",
       "name": "Affinidi Portal",
       "description": "A comprehensive identity and data management platform enabling organizations to issue and verify verifiable credentials with privacy-preserving data sharing.",
-      "walletRef": {
-        "walletCatalogId": "affinidi-portal"
-      },
       "website": "https://www.affinidi.com",
       "connectorFunctions": [
         "issuer",

@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "banfico",
+  "connectors": {
+    "identity-connect": {
+      "itemId": "identity-connect",
+      "publishedAt": "2026-12-18 18:37:54"
+    }
+  },
+  "importedAt": "2026-12-18T18:38:12.907Z"
+}

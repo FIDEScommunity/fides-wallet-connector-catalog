@@ -6,9 +6,6 @@
       "id": "dalion-org-wallet-connector",
       "name": "DALION",
       "description": "An enterprise digital identity platform providing complete issuer, and verifier capabilities for organizational credential management.",
-      "walletRef": {
-        "walletCatalogId": "dalion-org-wallet"
-      },
       "website": "https://www.engage.inetum.com/dalion/",
       "connectorFunctions": [
         "issuer",

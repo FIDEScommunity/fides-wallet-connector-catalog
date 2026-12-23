@@ -253,7 +253,7 @@
         },
         "managedService": {
           "type": "boolean",
-          "description": "True when the provider runs issuance and/or verification on behalf of the customer. False or absent means the customer runs the flow. Always false for on-premises connectors."
+          "description": "Retained on existing records. No longer collected in forms or used as a filter. eIDAS roles require a hosted deployment (saas or hybrid) instead."
         },
         "eidasRoles": {
           "type": "array",
@@ -282,10 +282,10 @@
             }
           },
           "then": {
-            "required": ["connectorFunctions", "managedService", "interoperabilityProfiles"],
+            "required": ["connectorFunctions", "deploymentModel", "interoperabilityProfiles"],
             "properties": {
               "connectorFunctions": { "type": "array", "contains": { "const": "verifier" } },
-              "managedService": { "const": true },
+              "deploymentModel": { "enum": ["saas", "hybrid"] },
               "interoperabilityProfiles": { "type": "array", "contains": { "const": "EUDI Wallet ARF" } }
             }
           }
@@ -301,10 +301,10 @@
             }
           },
           "then": {
-            "required": ["connectorFunctions", "managedService"],
+            "required": ["connectorFunctions", "deploymentModel"],
             "properties": {
               "connectorFunctions": { "type": "array", "contains": { "const": "issuer" } },
-              "managedService": { "const": true }
+              "deploymentModel": { "enum": ["saas", "hybrid"] }
             }
           }
         },

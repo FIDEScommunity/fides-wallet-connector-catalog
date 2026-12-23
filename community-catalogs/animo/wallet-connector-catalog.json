@@ -6,9 +6,6 @@
       "id": "paradym-platform-connector",
       "name": "Paradym Platform",
       "description": "An enterprise platform for issuing and verifying verifiable credentials, built on the open-source Credo framework.",
-      "walletRef": {
-        "walletCatalogId": "paradym-platform"
-      },
       "website": "https://paradym.id",
       "documentation": "https://docs.paradym.id",
       "connectorFunctions": [
@@ -39,98 +36,69 @@
       "managedService": true
     },
     {
-      "id": "paradym-issuer",
-      "name": "Paradym Issuer",
-      "description": "Design, customize, and issue credentials with the highest level of assurance using the Paradym Issuer API & Dashboard.",
-      "website": "https://paradym.id/products/paradym-issuer",
-      "documentation": "https://docs.paradym.id/api-and-dashboard/issue-credentials",
-      "playgroundUrls": [
-        "https://playground.paradym.id/"
-      ],
-      "connectorFunctions": [
-        "issuer"
-      ],
-      "deploymentModel": "saas",
-      "openSource": false,
-      "license": "proprietary",
-      "status": "production",
-      "vcFormat": [
-        "sd_jwt_vc",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "backendIntegrations": [
-        "rest_api"
-      ],
-      "managedService": false,
-      "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
-      ]
-    },
-    {
-      "id": "paradym-verifier",
-      "name": "Paradym Verifier",
-      "description": "Verify credentials across formats, protocols, and trust layers with the Paradym Verifier API & Dashboard.",
-      "website": "https://paradym.id/products/paradym-verifier",
-      "documentation": "https://docs.paradym.id/api-and-dashboard/issue-credentials",
-      "playgroundUrls": [
-        "https://playground.paradym.id/"
-      ],
-      "connectorFunctions": [
-        "verifier"
-      ],
-      "deploymentModel": "saas",
-      "openSource": false,
-      "license": "proprietary",
-      "status": "production",
-      "vcFormat": [
-        "sd_jwt_vc",
-        "mdoc"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "backendIntegrations": [
-        "rest_api"
-      ],
-      "managedService": false,
-      "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
-      ]
-    },
-    {
-      "id": "on-premise-paradym",
-      "name": "On-premise Paradym",
-      "description": "Run Paradym on infrastructure you control while using its credential issuance and verification capabilities.",
-      "website": "https://paradym.id/products/on-premise-paradym",
-      "documentation": "https://docs.paradym.id/api-and-dashboard/issue-credentials",
+      "id": "paradym",
+      "name": "Paradym",
+      "description": "Paradym is a credential platform for issuing and verifying digital credentials, built by Animo Solutions. It connects your applications to EUDI Wallets and other standards-based wallets through a REST API, webhooks and a dashboard, so you don't have to build or maintain the protocol stack yourself.\n\nSupported credential flows:\n- Issuance with OpenID4VCI (pre-authorized code and authorization code flows)\n- Presentation and verification with OpenID4VP, including selective disclosure\n- Revocation and status managemen",
+      "pricing": "Paradym is a credential platform for issuing and verifying digital credentials, built by Animo Solutions. It connects your applications to EUDI Wallets and other standards-based wallets through a REST API, webhooks and a dashboard, so you don't have to build or maintain the protocol stack yourself.",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMd0igxB2xVQvi1pDEbPcjCHU8vT1vgIYrCswBdnUWjg&s=10",
       "connectorFunctions": [
         "issuer",
         "verifier"
       ],
-      "deploymentModel": "on_premises",
+      "deploymentModel": "hybrid",
       "openSource": false,
       "license": "proprietary",
-      "status": "production",
       "vcFormat": [
         "sd_jwt_vc",
-        "mdoc"
+        "mdoc",
+        "anoncreds"
       ],
       "issuanceProtocols": [
-        "OpenID4VCI"
+        "OpenID4VCI",
+        "DIDComm Issue Credential v2",
+        "ISO 18013-5 (Device Retrieval)"
       ],
       "presentationProtocols": [
-        "OpenID4VP"
+        "OpenID4VP",
+        "DIDComm Present Proof v2",
+        "ISO 18013-5"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF",
+        "HAIP v1"
+      ],
+      "credentialStatusMethods": [
+        "IETF Token Status List"
+      ],
+      "walletCompatibility": [
+        "paradym-wallet",
+        "national-eudi-wallet-germany",
+        "france-identite",
+        "national-eudi-wallet-ireland",
+        "national-eudi-wallet-netherlands"
       ],
       "backendIntegrations": [
-        "rest_api"
+        "oidc_oauth2",
+        "rest_api",
+        "webhooks",
+        "server_sdk"
       ],
-      "managedService": false,
-      "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
+      "frontendIntegrations": [
+        "hosted_ui_redirect",
+        "headless_api"
+      ],
+      "eidasRoles": [
+        "rp_intermediary",
+        "eaa_provider"
+      ],
+      "catalogTier": "Community",
+      "website": "https://paradym.id/",
+      "documentation": "https://docs.paradym.id/api-and-dashboard",
+      "playgroundUrls": [
+        "https://paradym.id/sign-up",
+        "https://playground.paradym.id/"
       ]
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-18T08:04:57+00:00"
 }

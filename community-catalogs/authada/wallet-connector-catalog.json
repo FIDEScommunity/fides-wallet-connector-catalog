@@ -11,25 +11,12 @@
         "issuer",
         "verifier"
       ],
-      "deploymentModel": "saas",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
-      "vcFormat": [
-        "mdoc"
-      ],
-      "backendIntegrations": [
-        "other"
-      ],
       "managedService": false,
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
       ]
     }
   ]

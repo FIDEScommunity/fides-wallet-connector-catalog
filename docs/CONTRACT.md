@@ -33,7 +33,7 @@ Connector-specific fields are:
 - `connectorFunctions`: `issuer`, `verifier`
 - `backendIntegrations`: `oidc_oauth2`, `saml2`, `rest_api`, `webhooks`, `server_sdk`, `other`
 - `frontendIntegrations`: `hosted_ui_redirect`, `headless_api`, `frontend_sdk`, `web_component`, `other`
-- `managedService`: boolean, true when the provider runs issuance and/or verification on behalf of the customer (always false for `on_premises`). Replaces the former `serviceModels` array; `certificateManagement` was removed.
+- `managedService`: boolean retained on existing records and no longer collected or filtered. An eIDAS role requires `deploymentModel` `saas` or `hybrid` instead. Still `false` or absent for `on_premises`. Replaces the former `serviceModels` array; `certificateManagement` was removed.
 - `eidasRoles`: `rp_intermediary`, `eaa_provider`, `qeaa_provider`
 
 ## Media (Pro)

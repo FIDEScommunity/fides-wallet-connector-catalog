@@ -5,7 +5,7 @@
     {
       "id": "yoid-yoid-eudi-wallet-api",
       "name": "YOiD EUDI Wallet API",
-      "description": "Connect existing services to EUDI Wallets for onboarding, login, approving transactions, and issuing or verifying digital credentials. The YOiD offering is based on the Lissi ID-Wallet Connector.",
+      "description": "YOiD offers Lissi's EUDI Wallet Connector in Spain. It supports credential issuance and verification and can be deployed on the customer's infrastructure or used as a managed service.",
       "website": "https://www.yoid.es/en/eudi-wallet.html",
       "connectorFunctions": [
         "issuer",

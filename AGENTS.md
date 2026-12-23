@@ -123,7 +123,7 @@ Rules:
 | `description` | yes | 1-2000 characters, English, factual. No marketing, no URLs. |
 | `connectorFunctions` | no* | 1+ of `issuer`, `verifier`. |
 | `deploymentModel` | no* | `saas`, `on_premises`, `hybrid`. |
-| `managedService` | no* | `true` when the provider runs issuance and/or verification for the customer. **Must be `false` (or absent) for `on_premises`.** |
+| `managedService` | no | Retained on existing records. Forms no longer collect it, and it is not a filter. **Must be `false` (or absent) for `on_premises`.** |
 | `openSource` | no* | `true` or `false`. |
 | `license` | no* | `MIT`, `Apache-2.0`, `GPL-3.0-or-later`, `AGPL-3.0-or-later`, `LGPL-3.0-or-later`, `EUPL-1.2`, `MPL-2.0`, `BSD-3-Clause`, `ISC`, `proprietary`, `other`. |
 | `licenseOther` | cond. | 1-100 characters. **Required** when `license` is `other`, **forbidden** otherwise. |
@@ -155,8 +155,8 @@ Do not set `lastUpdated`, `catalogTier` or `catalogListingDepth`. The tier is in
 
 - `walletRef.walletCatalogId` must be an **organizational** wallet in the wallet catalog with the **same `orgId`**.
 - Every id in `walletCompatibility` must exist and be a **personal** wallet.
-- `eidasRoles` contains `rp_intermediary` => `connectorFunctions` includes `verifier`, `managedService` is `true`, and `interoperabilityProfiles` includes `EUDI Wallet ARF`.
-- `eidasRoles` contains `eaa_provider` or `qeaa_provider` => `connectorFunctions` includes `issuer` and `managedService` is `true`.
+- `eidasRoles` contains `rp_intermediary` => `connectorFunctions` includes `verifier`, `deploymentModel` is `saas` or `hybrid`, and `interoperabilityProfiles` includes `EUDI Wallet ARF`.
+- `eidasRoles` contains `eaa_provider` or `qeaa_provider` => `connectorFunctions` includes `issuer` and `deploymentModel` is `saas` or `hybrid`.
 - `qeaa_provider` also needs the organization to have a QTSP certification with the `QEAA` trust service in the organization catalog. If it does not, leave the role out and tell the user.
 - `deploymentModel: "on_premises"` => `managedService` must be `false`.
 

@@ -6,9 +6,6 @@
       "id": "veres-wallet-connector",
       "name": "Veres Wallet",
       "description": "An enterprise-grade verifiable credentials platform built by Digital Bazaar, pioneers of the W3C Verifiable Credentials standard, offering issuer and verifier capabilities.",
-      "walletRef": {
-        "walletCatalogId": "veres-wallet"
-      },
       "website": "https://www.digitalbazaar.com",
       "connectorFunctions": [
         "issuer",

@@ -6,9 +6,6 @@
       "id": "swiyu-generic-issuer-connector",
       "name": "SWIYU Generic Issuer",
       "description": "Generic issuer component of the SWIYU ecosystem, enabling organizations to issue verifiable credentials to compatible wallets within the Swiss e-ID infrastructure.",
-      "walletRef": {
-        "walletCatalogId": "swiyu-generic-issuer"
-      },
       "website": "https://swiyu-admin-ch.github.io/cookbooks/onboarding-generic-issuer/",
       "documentation": "https://swiyu-admin-ch.github.io/cookbooks/onboarding-generic-issuer/",
       "repository": "https://github.com/swiyu-admin-ch/swiyu-issuer",
@@ -34,9 +31,6 @@
       "id": "swiyu-generic-verifier-connector",
       "name": "SWIYU Generic Verifier",
       "description": "Generic verifier component of the SWIYU ecosystem, enabling organizations to request and verify verifiable presentations from compatible wallets within the Swiss e-ID infrastructure.",
-      "walletRef": {
-        "walletCatalogId": "swiyu-generic-verifier"
-      },
       "website": "https://swiyu-admin-ch.github.io/cookbooks/onboarding-generic-verifier/",
       "documentation": "https://swiyu-admin-ch.github.io/cookbooks/onboarding-generic-verifier/",
       "repository": "https://github.com/swiyu-admin-ch/swiyu-verifier",

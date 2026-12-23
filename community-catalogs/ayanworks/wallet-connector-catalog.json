@@ -1,0 +1,32 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:ayanworks",
+  "connectors": [
+    {
+      "id": "credebl",
+      "name": "CREDEBL",
+      "description": "Platform enabling companies and institutions to issue, manage, and verify verifiable credentials, commonly used in combination with the Sovio (ADEYA) personal wallet.",
+      "logo": "https://credebl.id/assets/images/CREDEBL_ICON.png",
+      "website": "https://credebl.id",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "openSource": false,
+      "vcFormat": [
+        "sd_jwt_vc",
+        "vcdm_2_0",
+        "anoncreds"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "walletCompatibility": [
+        "sovio-adeva-wallet"
+      ]
+    }
+  ]
+}

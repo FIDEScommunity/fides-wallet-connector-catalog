@@ -1,8 +1,753 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet-connector",
-    "generatedAt": "2026-12-03T14:53:28+00:00",
+    "generatedAt": "2026-12-18T18:37:54+00:00",
     "entries": [
+        {
+            "itemId": "eudiplo",
+            "slug": "lf-decentralized-trust",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:lf-decentralized-trust",
+                "connectors": [
+                    {
+                        "id": "eudiplo",
+                        "name": "EUDIPLO",
+                        "description": "Open-source middleware that a backend calls to issue and verify EUDI Wallet attestations. It implements OpenID4VCI 1.0 and OpenID4VP 1.0 with DCQL, SD-JWT VC and ISO/IEC 18013-5 mdoc, publishes a Token Status List, and returns the result by webhook, server-sent events or polling. Operators run it themselves as a container, with optional PostgreSQL, S3-compatible storage and an external key store. One instance can serve many tenants. It is an LF Decentralized Trust project, previously hosted by the OpenWallet Foundation.",
+                        "pricing": "EUDIPLO is a software that can be used for free. There are providers that will offer hosting solutions or service level agreements, prices are chosen by them.",
+                        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNXGhSvdCvApqAMcrcZI_FRvc9EU4BH4_W2iajuhctrg&s",
+                        "website": "https://eudiplo.dev/",
+                        "documentation": "https://docs.eudiplo.dev",
+                        "repository": "https://github.com/EUDIPLO/eudiplo",
+                        "playgroundUrls": [
+                            "https://conformance.eudiplo.dev",
+                            "http://playground.eudi-wallet.org"
+                        ],
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "on_premises",
+                        "openSource": true,
+                        "license": "Apache-2.0",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "CRL",
+                            "IETF Token Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks",
+                            "server_sdk",
+                            "other"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect",
+                            "headless_api",
+                            "frontend_sdk"
+                        ],
+                        "managedService": false,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-08T09:36:44+00:00"
+            },
+            "publishedAt": "2026-12-08 09:36:44",
+            "updatedAt": "2026-12-08 09:36:44"
+        },
+        {
+            "itemId": "id-connector",
+            "slug": "trusttech",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:trusttech",
+                "connectors": [
+                    {
+                        "id": "id-connector",
+                        "name": "ID Connector",
+                        "description": "The ID Connector lets organisations identify, authenticate and sign people with any digital identity through one integration. Towards the organisation it speaks standard OpenID Connect, so existing IAM and onboarding systems need no wallet code. TrustTech implements the connector together with the customer and supports it in production, as SaaS or on-premises.\n\nWhat it connects\nOn the source side: EUDI wallets from 27+ countries and identities outside eIDAS, such as bank IDs, mobile driving licences (ISO/IEC 18013-5) and national eIDs, also beyond the EU. On the system side: relying parties in regulated sectors such as banking, telecom, energy and healthcare, which must accept EUDI wallets from December 2027.\n\nWhat it does\n- Identification: verify PID and other credentials over OpenID4VP or ISO 18013-5, for onboarding and KYC.\n- Authentication: wallet-based login and step-up to a higher level of assurance, inside the existing IAM flow.\n- Signing: qualified (QES) and advanced (AES) electronic signatures through a qualified trust service provider.\n- Issuance: issuing credentials into a wallet over OpenID4VCI.\n\nHow it works\nEvery source returns the same signed result: who the person is, which identity and device belong to them, and what they are authorised to do. Each source's assurance level is mapped to eIDAS low, substantial or high and validated against the EU Trusted List, a national register or the issuer's PKI. Credential status is checked through token status lists, OCSP or CRLs. A discovery document lists the supported issuers, assurance levels and sources, so a system can check capabilities before its first request.",
+                        "pricing": "Enterprise pricing on request",
+                        "media": {
+                            "images": [
+                                "https://fides.community/app/uploads/2026/12/ID-Connector-16-9-1.png"
+                            ]
+                        },
+                        "website": "https://trusttech.nl/products/id-connector/",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5",
+                            "SIOPv2"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "OCSP",
+                            "CRL",
+                            "IETF Token Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "server_sdk"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api",
+                            "frontend_sdk",
+                            "web_component"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-18T13:59:13+00:00"
+            },
+            "publishedAt": "2026-12-18 13:59:13",
+            "updatedAt": "2026-12-18 13:59:13"
+        },
+        {
+            "itemId": "idakto-verifier",
+            "slug": "idakto",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:idakto",
+                "connectors": [
+                    {
+                        "id": "idakto-verifier",
+                        "name": "iDAKTO Wallet Connector",
+                        "description": "iDAKTO Wallet Connector connects your existing information systems to the European Digital Identity Wallet ecosystem. As a relying party, you can request and verify identity data and attestations (PID, EAA). As an issuer, you can deliver your own attestations into users' wallets. It has two modules:\n\n- Verifier: requests and checks credentials from any compliant wallet, remotely or in proximity. It supports OpenID4VP, SD-JWT VC and ISO 18013 mdoc, so you can onboard, run KYC and authenticate users from a wallet.\n- Issuer: issues attestations into wallets using OpenID4VCI and manages their full lifecycle, including status and revocation through Token Status List.\n\nTrust is handled by the Trust Model Manager, which keeps up with registrars and trusted lists as the ecosystem changes. New regulatory requirements arrive as product updates rather than custom configuration. The connector plugs into your current customer journeys thanks to its REST APIs. You can deploy it on-premise or as SaaS (SecNumCloud), and it is available in a white-label model for partners.",
+                        "website": "https://playground.france-identite.gouv.fr/doc/marketplace/verifiers/idakto/",
+                        "playgroundUrls": [
+                            "https://api.playground.france-identite.gouv.fr/v2/idakto/verifier/"
+                        ],
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "CRL",
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "france-identite",
+                            "national-eudi-wallet-germany"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect",
+                            "headless_api"
+                        ],
+                        "managedService": false,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-09T16:02:31+00:00"
+            },
+            "publishedAt": "2026-12-09 16:02:31",
+            "updatedAt": "2026-12-09 16:02:31"
+        },
+        {
+            "itemId": "identity-connect",
+            "slug": "banfico",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:banfico",
+                "connectors": [
+                    {
+                        "id": "identity-connect",
+                        "name": "Identity Connect",
+                        "description": "Accept EUDI Wallets without building the protocol stack yourself. One REST API connects your product to Europe's national wallets, and we handle the standards, wallet differences and spec changes behind it.\n\nWhat you can build\n\n- Onboarding and KYC: verify customers with government-issued PID\n- Login and payments: wallet-based authentication and SCA under PSD2, including payment SCA according to TS12, with EPC SCARLET support planned\n- Digital credentials: issue your own attestations (EAAs) and verify those of others\n\nWhat's under the hood\n\n- OpenID4VCI and OpenID4VP with the HAIP profile\n- SD-JWT VC and ISO mdoc credential formats\n- Same-device and cross-device journeys\n- OpenID Foundation certified, with continuous testing against national EUDI Wallets\n\nHow it fits your setup\n\n- Deploy it in your own infrastructure, or let us run it as a managed service in an EU-based data centre\n- Serve multiple entities, brands or subsidiaries from one multi-tenant installation\n\nWhy teams trust us with it\n\nRegulated payments are our home turf. We keep banks and e-money institutions compliant with Open Banking rules under PSD2, with PSD3/PSR next, including SCA with dynamic linking. We also deliver Verification of Payee as an EPC RMV. Our technology is proven under retail-banking load, and we are ISO 27001 certified.",
+                        "logo": "https://banfico.com/wp-content/uploads/2021/11/Logo.svg",
+                        "website": "https://banfico.com/identity-connect/",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "OCSP",
+                            "CRL",
+                            "IETF Token Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "saml2",
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api"
+                        ],
+                        "eidasRoles": [
+                            "rp_intermediary",
+                            "eaa_provider"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-18T18:37:54+00:00"
+            },
+            "publishedAt": "2026-12-18 18:37:54",
+            "updatedAt": "2026-12-18 18:37:54"
+        },
+        {
+            "itemId": "lissi-eudi-wallet-connector",
+            "slug": "lissi",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:lissi",
+                "connectors": [
+                    {
+                        "id": "lissi-eudi-wallet-connector",
+                        "name": "Lissi EUDI-Wallet Connector",
+                        "description": "Production-grade connector that lets regulated organisations issue and verify EUDI Wallet credentials through a single REST API. It covers PID verification for KYC, wallet-based login and SCA under PSD2 (incl. TS12 payment SCA), EAA and QEAA issuance and verification, and QES authorisation.\n\nRun it on-premises (Docker/Kubernetes Helm charts, signing keys stay in your HSM or key vault) or as a managed service operated by Lissi. With the managed service, you remain the relying party with your own access certificate.\n\nBuilt for intermediaries: multi-tenant, with automated retrieval and renewal of registration certificates wherever national registrars offer an interface.\n\nStandards: OpenID4VCI 1.0 and OpenID4VP 1.0 with DCQL, HAIP 1.0, SD-JWT VC, ISO mdoc, W3C Digital Credentials API, OAuth Status Lists, X.509 trust lists and OpenID Federation. Same-device and cross-device flows. OpenID Foundation certified; tested continuously against national EUDI Wallets.\n\nCo-developed with ING over three years. ISO 27001 certified. Winner of the German SPRIND EUDI Wallet Challenge. Lissi experts co-initiated OpenID4VC.",
+                        "website": "https://www.lissi.id/eudi-wallet-connector",
+                        "documentation": "https://docs.wallet.lissi.id/home/technical-specifications",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "lissi-wallet",
+                            "authbound-wallet",
+                            "procivis-one-wallet",
+                            "eudi-reference-personal-wallet"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-10T14:13:39+00:00"
+            },
+            "publishedAt": "2026-12-10 14:13:39",
+            "updatedAt": "2026-12-10 14:13:39"
+        },
+        {
+            "itemId": "lutraid",
+            "slug": "lutra-labs",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:lutra-labs",
+                "connectors": [
+                    {
+                        "id": "lutraid",
+                        "name": "LutraID",
+                        "description": "LutraID enables organizations to issue and verify digital credentials for EUDI Wallets (eIDAS 2.0). Available as SaaS or self-hosted, it integrates through REST APIs and signed webhooks. It supports OpenID4VCI 1.0, OpenID4VP 1.0, SD-JWT VC, ISO mDoc, selective disclosure and credential revocation through IETF Token Status Lists.\n\nLutraID supports direct and intermediary verification models, multiple HAIP 1.0 flows, proximity verification using QR codes and Bluetooth, requesting Qualified Electronic Signatures (QES), and setting and managing access and registration certificates.",
+                        "pricing": "LutraID is offered as a SaaS platform with subscription tiers based on monthly production transaction volume (plus a free sandbox) - https://id.lutralabs.io/pricing. Contact the team for enterprise quotes, custom volumes, or on-premise options.",
+                        "media": {
+                            "videos": [
+                                "https://www.youtube.com/watch?v=pN27ZDP6_7o",
+                                "https://www.youtube.com/watch?v=3DLZSpcDS-Y"
+                            ],
+                            "images": [
+                                "https://id.lutralabs.io/features/eudi-issue-v3.webp",
+                                "https://id.lutralabs.io/features/eudi-verify.webp",
+                                "https://id.lutralabs.io/hero/hero-dashboard-v2.webp"
+                            ]
+                        },
+                        "logo": "https://id.lutralabs.io/icon.png",
+                        "website": "https://id.lutralabs.io/",
+                        "documentation": "https://lutraid-docs.lutralabs.io",
+                        "playgroundUrls": [
+                            "https://lutraid-demo.lutralabs.io/en",
+                            "https://api.playground.france-identite.gouv.fr/lutralabs/lutraid"
+                        ],
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "CRL",
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "france-identite",
+                            "national-eudi-wallet-germany",
+                            "eudi-reference-personal-wallet"
+                        ],
+                        "backendIntegrations": [
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api"
+                        ],
+                        "eidasRoles": [
+                            "rp_intermediary"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-15T05:20:55+00:00"
+            },
+            "publishedAt": "2026-12-15 05:20:55",
+            "updatedAt": "2026-12-15 05:20:55"
+        },
+        {
+            "itemId": "nect-eudi-connector",
+            "slug": "nect",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:nect",
+                "connectors": [
+                    {
+                        "id": "nect-eudi-connector",
+                        "name": "Nect EUDI Connector",
+                        "description": "The Nect EUDI Connector is a single integration layer that connects an organization's applications and services to certified EUDI wallets. Unlike a protocol library, it is operated by Nect as a managed service and combines wallet acceptance with eID, ePass and automated video identification, so that organizations do not have to run protocol infrastructure themselves. It orchestrates the credentials needed for a use case, even if they are spread across several wallets or partially missing: the Connector detects what is missing, requests it specifically and guides users through the best flow. Users with no wallet, or who do not know their PIN, can still complete the process through an automatic fallback to eID, ePass or automated video identification. Users are guided from a reusable jump page into their wallet, review the requested data, share it with consent and return to the application. Identities and credentials are verified in a single process, with transparency across all process statuses. Identity verification via Nect Ident is certified under eIDAS by datenschutz cert GmbH. Services: (1) EUDI Acceptance Connector: enables all certified EUDI wallets as an additional identification method. (2) Relying Party as a Service (optional): Nect takes over certificates, relying party infrastructure, wallet connection, updates, monitoring and support, so that customers do not need to register as relying party themselves. (3) Issuing Platform (optional): customers issue their own credentials into the EUDI wallet, e.g. insurance, bank or employee credentials. Hosted in German data centers. The German federal state Schleswig-Holstein, together with Dataport, will use the Connector from 2027; Nect provides the identity infrastructure for several d-you launch partners.",
+                        "pricing": "Free for citizens. Enterprises on demand.",
+                        "media": {
+                            "images": [
+                                "https://fides.community/app/uploads/2026/12/eudi-wallet-mobile-screen.png",
+                                "https://fides.community/app/uploads/2026/12/jump-page-eudi-02-en.png",
+                                "https://fides.community/app/uploads/2026/12/Nect-EUDI-x-Ecosystem.png"
+                            ]
+                        },
+                        "logo": "https://nect.com/en/newsroom/#images",
+                        "website": "https://nect.com/en/products/eudi-wallet/",
+                        "documentation": "https://github.com/NectGmbH",
+                        "repository": "https://github.com/EUDIPLO/eudiplo",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "saas",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "national-eudi-wallet-germany"
+                        ],
+                        "backendIntegrations": [
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect"
+                        ],
+                        "managedService": true,
+                        "eidasRoles": [
+                            "rp_intermediary",
+                            "eaa_provider"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-08T14:54:52+00:00"
+            },
+            "publishedAt": "2026-12-08 14:54:52",
+            "updatedAt": "2026-12-08 14:54:52"
+        },
+        {
+            "itemId": "paradym",
+            "slug": "animo",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:animo",
+                "connectors": [
+                    {
+                        "id": "paradym",
+                        "name": "Paradym",
+                        "description": "Paradym is a credential platform for issuing and verifying digital credentials, built by Animo Solutions. It connects your applications to EUDI Wallets and other standards-based wallets through a REST API, webhooks and a dashboard, so you don't have to build or maintain the protocol stack yourself.\n\nSupported credential flows:\n- Issuance with OpenID4VCI (pre-authorized code and authorization code flows)\n- Presentation and verification with OpenID4VP, including selective disclosure\n- Revocation and status managemen",
+                        "pricing": "Paradym is a credential platform for issuing and verifying digital credentials, built by Animo Solutions. It connects your applications to EUDI Wallets and other standards-based wallets through a REST API, webhooks and a dashboard, so you don't have to build or maintain the protocol stack yourself.",
+                        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMd0igxB2xVQvi1pDEbPcjCHU8vT1vgIYrCswBdnUWjg&s=10",
+                        "website": "https://paradym.id/",
+                        "documentation": "https://docs.paradym.id/api-and-dashboard",
+                        "playgroundUrls": [
+                            "https://paradym.id/sign-up",
+                            "https://playground.paradym.id/"
+                        ],
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc",
+                            "anoncreds"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "DIDComm Issue Credential v2",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "DIDComm Present Proof v2",
+                            "ISO 18013-5"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List"
+                        ],
+                        "walletCompatibility": [
+                            "paradym-wallet",
+                            "national-eudi-wallet-germany",
+                            "france-identite",
+                            "national-eudi-wallet-ireland",
+                            "national-eudi-wallet-netherlands"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks",
+                            "server_sdk"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect",
+                            "headless_api"
+                        ],
+                        "eidasRoles": [
+                            "rp_intermediary",
+                            "eaa_provider"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-18T08:04:57+00:00"
+            },
+            "publishedAt": "2026-12-18 08:04:57",
+            "updatedAt": "2026-12-18 08:04:57"
+        },
+        {
+            "itemId": "sphereon-vdx-platform-connector",
+            "slug": "sphereon",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:sphereon",
+                "connectors": [
+                    {
+                        "id": "sphereon-vdx-platform-connector",
+                        "name": "Sphereon VDX platform",
+                        "description": "Sphereon VDX is a verifiable data layer for policy-driven trust and audit-ready decisions. It is a deployable verifiable data exchange platform that verifies evidence, resolves trust, applies policy, and returns auditable decisions to your existing business systems.\n\nIt is an omni-channel enterprise developer platform supporting management of organizational wallets, mobile wallets and identity integrations, providing holder, issuer, and verifier capabilities with DIIP v5, HAIP and OID4VCI/VP 1.0, ISO-18013-5/7 compliance.\n\nWhere our open-source Sphereon Identity Development Kit (IDK) provides low-level cryptographic control and our Sphereon Enterprise development Kit (EDK) provides production-grade building blocks, the Sphereon Verifiable data Exchange (VDX) platform provides the deployable verifiable data layer with APIs, management tooling, workflow support, and reusable solution patterns for enterprise operations.\n\nSee our developer documentation for all details or contact us for a free consultation",
+                        "walletRef": {
+                            "walletCatalogId": "sphereon-vdx-platform"
+                        },
+                        "website": "https://sphereon.com/sphereon-vdx-verifiable-data-exchange/",
+                        "documentation": "https://docs.sphereon.com",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc",
+                            "jwt_vc",
+                            "vcdm_1_1",
+                            "vcdm_2_0"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5",
+                            "SIOPv2"
+                        ],
+                        "interoperabilityProfiles": [
+                            "DIIP v5",
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "OCSP",
+                            "CRL",
+                            "IETF Token Status List",
+                            "Bitstring Status List"
+                        ],
+                        "walletCompatibility": [
+                            "paradym-wallet",
+                            "unime-wallet",
+                            "credenco-wallet",
+                            "yivi",
+                            "digidentity-wallet"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks",
+                            "server_sdk",
+                            "other"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api",
+                            "frontend_sdk",
+                            "web_component",
+                            "other"
+                        ],
+                        "managedService": true,
+                        "catalogTier": "Pro"
+                    }
+                ],
+                "lastUpdated": "2026-12-08T07:24:47+00:00"
+            },
+            "publishedAt": "2026-12-08 07:24:47",
+            "updatedAt": "2026-12-08 07:24:47"
+        },
+        {
+            "itemId": "spherity-business-wallet-connector",
+            "slug": "spherity",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:spherity",
+                "connectors": [
+                    {
+                        "id": "spherity-business-wallet-connector",
+                        "name": "Spherity's Business Wallet",
+                        "description": "Spherity’s European Business Wallet (EBW) enables the seamless exchange of verifiable credentials across organisations, from banking, insurance and beyond. As part of the EBW framework and fully eIDAS",
+                        "walletRef": {
+                            "walletCatalogId": "spherity-business-wallet"
+                        },
+                        "media": {
+                            "images": [
+                                "https://fides.community/app/uploads/2026/12/image-12.png",
+                                "https://fides.community/app/uploads/2026/12/image-11.png"
+                            ]
+                        },
+                        "website": "https://www.spherity.com/eida",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "hybrid",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "jwt_vc",
+                            "vcdm_2_0"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "DIDComm Issue Credential v2"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "DIDComm Present Proof v2"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List",
+                            "Bitstring Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api",
+                            "webhooks"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect",
+                            "headless_api"
+                        ],
+                        "eidasRoles": [
+                            "eaa_provider"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-10T13:38:27+00:00"
+            },
+            "publishedAt": "2026-12-10 13:38:27",
+            "updatedAt": "2026-12-10 13:38:27"
+        },
+        {
+            "itemId": "trust-platform-eudi-wallet-v2",
+            "slug": "idnow-trust-services",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:idnow-trust-services",
+                "connectors": [
+                    {
+                        "id": "trust-platform-eudi-wallet-v2",
+                        "name": "Trust Platform – EUDI Wallet",
+                        "description": "Add a verification step to an IDnow workflow that requests and verifies personal identity data from an EU Digital Identity Wallet.",
+                        "website": "https://docs.idnow.io/docs/platform-guides/eudi-wallet-v2/",
+                        "connectorFunctions": [
+                            "verifier"
+                        ],
+                        "deploymentModel": "saas",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "backendIntegrations": [
+                            "rest_api"
+                        ],
+                        "managedService": false,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-07T14:08:46+00:00"
+            },
+            "publishedAt": "2026-12-07 14:08:46",
+            "updatedAt": "2026-12-07 14:08:46"
+        },
         {
             "itemId": "unicore",
             "slug": "impierce",
@@ -45,9 +790,6 @@
                         "backendIntegrations": [
                             "rest_api"
                         ],
-                        "serviceModels": [
-                            "software_only"
-                        ],
                         "catalogTier": "Community"
                     }
                 ],
@@ -55,6 +797,126 @@
             },
             "publishedAt": "2026-12-03 14:53:28",
             "updatedAt": "2026-12-03 14:53:28"
+        },
+        {
+            "itemId": "ver-id-platform",
+            "slug": "ver-id",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:ver-id",
+                "connectors": [
+                    {
+                        "id": "ver-id-platform",
+                        "name": "Ver.iD Platform",
+                        "description": "Hosted platform to sign in with a digital identity wallet, request verified data (disclosure) and issue digital credentials. Flows are configured in Ver.iD Studio and run through the Ver.iD Gateway (hosted or embedded), with TypeScript SDKs and OAuth 2.0 / OpenID Connect integration.",
+                        "documentation": "https://docs.ver.id/getting-started/introduction",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "saas",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc",
+                            "idemix"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "walletCompatibility": [
+                            "yivi",
+                            "national-eudi-wallet-germany",
+                            "digidentity-wallet",
+                            "national-eudi-wallet-netherlands",
+                            "france-identite"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "webhooks",
+                            "server_sdk"
+                        ],
+                        "frontendIntegrations": [
+                            "hosted_ui_redirect",
+                            "frontend_sdk"
+                        ],
+                        "managedService": false,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-08T07:45:33+00:00"
+            },
+            "publishedAt": "2026-12-08 07:45:33",
+            "updatedAt": "2026-12-08 07:45:33"
+        },
+        {
+            "itemId": "wallet-connectors",
+            "slug": "talao",
+            "filename": "wallet-connector-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+                "orgId": "org:talao",
+                "connectors": [
+                    {
+                        "id": "wallet-connectors",
+                        "name": "Wallet Connectors",
+                        "description": "Wallet Connectors by Talao connects existing applications to European Digital Identity Wallets, enabling organisations to verify user information and issue digital credentials.\n\nThe service supports identity verification, proof of age and the issuance of non-qualified Electronic Attestations of Attributes (EAAs), such as diplomas, qualifications and access rights. Users can register with their wallet and, where enabled, return using a passkey.\n\nOrganisations can integrate through plugins for platforms such as WordPress and Moodle, OpenID Connect connections for applications and Keycloak, or custom APIs for verification and issuance.\n\nWallet Connectors also provides infrastructure for digital identity providers and intermediaries, allowing them to retain their brand and customer relationships while adding wallet capabilities to their services.",
+                        "pricing": "0,05 euro per verification\n0,05 euro per issuance EAA",
+                        "logo": "https://www.talao.io/assets/talao-mark.webp",
+                        "website": "https://wallet-conenctors.com",
+                        "documentation": "https://wallet-connectors.com/api/docs/guide.html",
+                        "connectorFunctions": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "deploymentModel": "saas",
+                        "openSource": false,
+                        "license": "proprietary",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI",
+                            "ISO 18013-5 (Device Retrieval)"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP",
+                            "ISO 18013-5"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF",
+                            "HAIP v1"
+                        ],
+                        "credentialStatusMethods": [
+                            "IETF Token Status List"
+                        ],
+                        "backendIntegrations": [
+                            "oidc_oauth2",
+                            "rest_api"
+                        ],
+                        "frontendIntegrations": [
+                            "headless_api",
+                            "frontend_sdk"
+                        ],
+                        "managedService": true,
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-08T10:26:24+00:00"
+            },
+            "publishedAt": "2026-12-08 10:26:24",
+            "updatedAt": "2026-12-08 10:26:24"
         }
     ]
 }

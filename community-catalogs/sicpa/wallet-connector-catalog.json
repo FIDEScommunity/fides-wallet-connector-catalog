@@ -6,9 +6,6 @@
       "id": "sicpa-digital-trust-suite-connector",
       "name": "SICPA Digital Trust Suite",
       "description": "An enterprise digital trust platform from SICPA providing issuer and verifier capabilities for secure credential management, building on their expertise in security authentication.",
-      "walletRef": {
-        "walletCatalogId": "sicpa-digital-trust-suite"
-      },
       "website": "https://www.sicpa.com",
       "connectorFunctions": [
         "issuer",
