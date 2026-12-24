@@ -1,0 +1,59 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-connector-catalog/v1",
+  "orgId": "org:fourthline-trust-services",
+  "connectors": [
+    {
+      "id": "fourthline-nexus",
+      "name": "Nexus",
+      "description": "Nexus is a hosted platform to issue verifiable credentials to EUDI-compatible wallets and verify the ones holders present, using OpenID4VCI and OpenID4VP. It offers a REST integration API with webhooks, a management portal to configure credential types and queries, Login with Nexus (OpenID Connect), and seamless presentations through the Digital Credentials API.",
+      "pricing": "Enterprise pricing on request.",
+      "media": {
+        "videos": [
+          "https://www.youtube.com/watch?v=fJcvGZmBo1g"
+        ],
+        "images": [
+          "https://fides.community/app/uploads/2026/12/Fourthline_01_Track_your_activity-2.png",
+          "https://fides.community/app/uploads/2026/12/Fourthline_02_Discover_what_you_can_unlock-2.png",
+          "https://fides.community/app/uploads/2026/12/Fourthline_03_Store_and_manage_your_credentials-1.png",
+          "https://fides.community/app/uploads/2026/12/Fourthline_04_Verify_your_identity_securely-1.png"
+        ]
+      },
+      "website": "https://veridas.com/es/veridas-nexus/",
+      "documentation": "https://docs.veridas.com/wallet/cloud/v1.2/",
+      "connectorFunctions": [
+        "issuer",
+        "verifier"
+      ],
+      "deploymentModel": "saas",
+      "openSource": false,
+      "license": "proprietary",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF",
+        "HAIP v1"
+      ],
+      "credentialStatusMethods": [
+        "IETF Token Status List"
+      ],
+      "backendIntegrations": [
+        "oidc_oauth2",
+        "rest_api",
+        "webhooks"
+      ],
+      "frontendIntegrations": [
+        "hosted_ui_redirect",
+        "headless_api"
+      ],
+      "catalogTier": "Community"
+    }
+  ],
+  "lastUpdated": "2026-12-24T06:58:45+00:00"
+}
