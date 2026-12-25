@@ -1417,6 +1417,8 @@ span.fides-pro-plan-badge:hover {
 .fides-cxf .fides-cxf-section__summary:focus-visible { outline: 2px solid var(--cxf-focus); outline-offset: 2px; }
 .fides-cxf-section__heading { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .fides-cxf .fides-cxf-section__title { margin: 0; color: #14243D; font-size: 1.0625rem; font-weight: 650; line-height: 1.4375rem; }
+/* The section titles are H2 elements; keep the theme's heading font and letter spacing off them. */
+.fides-cxf .fides-cxf-section__heading > h2.fides-cxf-section__title { font-family: inherit; letter-spacing: -0.01em; }
 .fides-cxf-section__summary-text { color: #51647C; font-size: 0.875rem; font-weight: 400; line-height: 1.25rem; }
 .fides-cxf .fides-form-accordion-chevron { border-color: var(--cxf-muted); }
 .fides-cxf .fides-cxf-section__panel { padding: 4px 18px 24px; border-top: 0; }
