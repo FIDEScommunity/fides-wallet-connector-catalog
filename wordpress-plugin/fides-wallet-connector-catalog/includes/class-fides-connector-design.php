@@ -299,6 +299,10 @@ final class Fides_Connector_Design {
 
     /** og:url follows the same page number, also where search engines are blocked and there is no canonical. */
     public static function filter_yoast_opengraph_url($url) {
+        // An unknown record has no address of its own; do not advertise the record template.
+        if (self::on_detail_route() && self::routed_record() === null) {
+            return false;
+        }
         $paged = self::overview_paged_url();
         return $paged !== '' && self::is_own_permalink($url) ? $paged : $url;
     }
