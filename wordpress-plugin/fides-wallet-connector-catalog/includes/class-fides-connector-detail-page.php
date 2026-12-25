@@ -348,7 +348,8 @@ final class Fides_Connector_Detail_Page {
         $wallet     = '';
         if ($wallet_id !== '') {
             $wallet_name = trim((string) ($wallet_ref['name'] ?? '')) ?: $wallet_id;
-            $wallet      = '<a href="' . esc_url(Fides_Connector_Design::wallet_url($wallet_id)) . '">' . esc_html($wallet_name) . '</a>';
+            $wallet_url  = Fides_Connector_Design::wallet_url($wallet_id);
+            $wallet      = $wallet_url !== '' ? '<a href="' . esc_url($wallet_url) . '">' . esc_html($wallet_name) . '</a>' : esc_html($wallet_name);
         }
         $repo     = Fides_Connector_Design::http_url($item['repository'] ?? '');
         $deploy   = trim((string) ($item['deploymentModel'] ?? ''));
@@ -535,7 +536,8 @@ final class Fides_Connector_Detail_Page {
             : '<span class="fides-cx-logo-fallback" aria-hidden="true">' . esc_html(mb_strtoupper(mb_substr($wallet['name'], 0, 1))) . '</span>';
         $likes = class_exists('Fides_Wallet_Design') ? (int) Fides_Wallet_Design::likes((string) $wallet['id']) : 0;
         $like  = class_exists('Fides_CX_Shell') ? Fides_CX_Shell::relation_likes($likes) : '';
-        return '<a class="fides-cx-wallet fides-relation-card" href="' . esc_url(Fides_Connector_Design::wallet_url($wallet['id'])) . '">'
+        $url = Fides_Connector_Design::wallet_url($wallet['id']);
+        return ($url !== '' ? '<a class="fides-cx-wallet fides-relation-card" href="' . esc_url($url) . '">' : '<div class="fides-cx-wallet fides-relation-card">')
             . '<span class="fides-cx-wallet__logo">' . $logo . '</span>'
             . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name fides-relation-card__title">' . esc_html($wallet['name']) . '</span>'
             . ($wallet['provider'] !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($wallet['provider']) . '</span>' : '')

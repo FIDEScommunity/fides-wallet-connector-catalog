@@ -141,6 +141,11 @@ final class Fides_Connector_Design {
         add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
         add_filter('pre_get_document_title', array(__CLASS__, 'filter_document_title'), 30);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
+        // Yoast prints its own robots and canonical tags; core lists pages in the sitemap when Yoast sitemaps are off.
+        add_filter('wpseo_robots_array', array(__CLASS__, 'filter_yoast_robots'), 20);
+        add_filter('wpseo_canonical', array(__CLASS__, 'filter_yoast_canonical'), 100);
+        add_filter('wp_sitemaps_posts_query_args', array(__CLASS__, 'filter_sitemap_query'), 20, 2);
+        add_filter('wpseo_exclude_from_sitemap_by_post_ids', array(__CLASS__, 'filter_yoast_sitemap_exclusions'), 20);
         add_action('wp_head', array(__CLASS__, 'render_og_locale'), 100);
     }
 
@@ -222,7 +227,7 @@ final class Fides_Connector_Design {
         if (! is_array($robots)) {
             return $robots;
         }
-        if (self::on_detail_route() && self::routed_record() === null) {
+        if (self::hides_record_template()) {
             $robots['noindex'] = true;
         } elseif (is_singular() && ! self::on_detail_route() && class_exists('Fides_CX_Shell')) {
             $post = get_post();
@@ -231,6 +236,50 @@ final class Fides_Connector_Design {
             }
         }
         return $robots;
+    }
+
+    /** The record template shown without a record (directly, or an unknown id) is not a page of its own. */
+    private static function hides_record_template(): bool {
+        if (self::on_detail_route()) {
+            return self::routed_record() === null;
+        }
+        $post = is_page() ? get_post() : null;
+        return $post instanceof WP_Post && has_shortcode((string) $post->post_content, 'fides_connector_detail');
+    }
+
+    /** @param array<string, string> $robots */
+    public static function filter_yoast_robots($robots) {
+        if (is_array($robots) && self::hides_record_template()) {
+            $robots['index'] = 'noindex';
+        }
+        return $robots;
+    }
+
+    public static function filter_yoast_canonical($canonical) {
+        return self::on_detail_route() && self::routed_record() === null ? false : $canonical;
+    }
+
+    /** @return list<int> published pages holding the record shortcode, with or without the setting */
+    private static function record_template_ids(): array {
+        $pages = get_posts(array('post_type' => 'page', 'post_status' => 'publish', 'posts_per_page' => 20, 's' => 'fides_connector_detail'));
+        $ids   = array();
+        foreach ($pages as $page) {
+            if (has_shortcode((string) $page->post_content, 'fides_connector_detail')) {
+                $ids[] = (int) $page->ID;
+            }
+        }
+        return $ids;
+    }
+
+    public static function filter_sitemap_query($args, $post_type) {
+        if ($post_type === 'page') {
+            $args['post__not_in'] = array_merge((array) ($args['post__not_in'] ?? array()), self::record_template_ids());
+        }
+        return $args;
+    }
+
+    public static function filter_yoast_sitemap_exclusions($ids) {
+        return array_merge((array) $ids, self::record_template_ids());
     }
 
     public static function flush_cache(): void {
@@ -919,9 +968,15 @@ final class Fides_Connector_Design {
         return Fides_Organization_Design::detail_url($org_id, $base);
     }
 
-    /** Wallet record URL: the pilot wallet page when installed, else the canonical /wallet/{id}/. */
+    /**
+     * Wallet record URL: the pilot wallet page when installed, else the canonical /wallet/{id}/. '' when the wallet
+     * catalog on this site does not know the wallet (older or unavailable data), so no link leads to a 404.
+     */
     public static function wallet_url(string $id): string {
         if ($id === '') {
+            return '';
+        }
+        if (class_exists('Fides_Wallet_Design') && method_exists('Fides_Wallet_Design', 'find') && Fides_Wallet_Design::find($id) === null) {
             return '';
         }
         if (class_exists('Fides_Wallet_Design') && method_exists('Fides_Wallet_Design', 'detail_url')) {
