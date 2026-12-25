@@ -32,6 +32,7 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 == Changelog ==
 
 = 1.5.0-pilot.4 =
+* Form section titles keep the form font now that they are H2 headings.
 * All playground links are shown on the connector detail page; further ones are labelled "Playground 2", "Playground 3".
 * Unfiltered follow-on overview pages (?catalog_page=2) have their own canonical and og:url, also with Yoast.
 
