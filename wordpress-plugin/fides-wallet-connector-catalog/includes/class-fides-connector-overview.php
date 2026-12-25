@@ -86,7 +86,8 @@ final class Fides_Connector_Overview {
       <div class="fides-cx-intro__text">
         <div class="fides-cx-intro__full fides-cx-wide-only">
           <?php if ($body !== '') : ?>
-            <?php echo wp_kses_post(wpautop(do_shortcode(shortcode_unautop($body)))); ?>
+            <?php // A listing explanation from the page content gets the same open/close icon as the built-in one.
+            echo preg_replace('#(<details class="fides-cx-tiers">\s*<summary><span>[^<]*</span>)#', '$1' . self::ICON_CHEVRON, wp_kses_post(wpautop(do_shortcode(shortcode_unautop($body))))); // phpcs:ignore WordPress.Security.EscapeOutput ?>
           <?php else : ?>
           <p>The Wallet Connector Catalog provides an overview of commercial and open-source offerings that help organizations integrate digital wallets, including European Digital Identity (EUDI) Wallets, into their websites, apps and existing systems. With a connector, an organization can request information from a wallet and verify the verifiable credentials people choose to share. Some wallet connectors also let organizations issue their own data as verifiable credentials to digital wallets.</p>
           <p>Use this catalog to compare what different providers offer and find a connector that fits your needs.</p>
