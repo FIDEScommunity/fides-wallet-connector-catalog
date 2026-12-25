@@ -144,6 +144,7 @@ final class Fides_Connector_Design {
         // Yoast prints its own robots and canonical tags; core lists pages in the sitemap when Yoast sitemaps are off.
         add_filter('wpseo_robots_array', array(__CLASS__, 'filter_yoast_robots'), 20);
         add_filter('wpseo_canonical', array(__CLASS__, 'filter_yoast_canonical'), 100);
+        add_filter('wpseo_opengraph_url', array(__CLASS__, 'filter_yoast_opengraph_url'), 100);
         add_filter('wp_sitemaps_posts_query_args', array(__CLASS__, 'filter_sitemap_query'), 20, 2);
         add_filter('wpseo_exclude_from_sitemap_by_post_ids', array(__CLASS__, 'filter_yoast_sitemap_exclusions'), 20);
         add_action('wp_head', array(__CLASS__, 'render_og_locale'), 100);
@@ -176,10 +177,42 @@ final class Fides_Connector_Design {
     /** The record URL is the canonical, never the page that hosts the shortcode; unknown records get none. */
     public static function filter_canonical($url, $post = null) {
         if (! self::on_detail_route()) {
-            return $url;
+            $paged = self::overview_paged_url();
+            return $paged !== '' && self::is_own_permalink($url) ? $paged : $url;
         }
         $item = self::routed_record();
         return $item !== null ? self::detail_url((string) $item['id']) : '';
+    }
+
+    /**
+     * URL of an unfiltered follow-on overview page (?catalog_page=2), which is its own canonical. '' for page 1, for
+     * filtered, searched or sorted URLs (they keep the plain overview) and on every other page. A page number past the
+     * end shows the last page, so it points there.
+     */
+    public static function overview_paged_url(): string {
+        if (self::is_detail_route() || ! is_page()
+            || ! class_exists('Fides_CX_Shell') || ! method_exists('Fides_CX_Shell', 'overview_canonical_url')) {
+            return '';
+        }
+        $post = get_post((int) get_queried_object_id());
+        if (! $post instanceof WP_Post
+            || ! preg_match('/\[fides_wallet_connector_catalog\b[^\]]*\bdesign="pilot"/', (string) $post->post_content)) {
+            return '';
+        }
+        $plain = (string) get_permalink($post);
+        $page  = self::requested_state()['page'];
+        if ($page <= 1 || Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM) === $plain) {
+            return '';
+        }
+        $total = count(self::filter_items(self::items(), self::default_state()));
+        $page  = min($page, max(1, (int) ceil($total / self::PAGE_SIZE)));
+        return $page > 1 ? add_query_arg(self::PAGE_PARAM, $page, $plain) : '';
+    }
+
+    /** True when $url is the plain address of the current page; a canonical an editor typed in Yoast is left alone. */
+    private static function is_own_permalink($url): bool {
+        return is_string($url) && $url !== ''
+            && untrailingslashit($url) === untrailingslashit((string) get_permalink((int) get_queried_object_id()));
     }
 
     /** @param array<string, string> $parts */
@@ -232,7 +265,7 @@ final class Fides_Connector_Design {
         } elseif (is_singular() && ! self::on_detail_route() && class_exists('Fides_CX_Shell')) {
             $post = get_post();
             if ($post instanceof WP_Post && has_shortcode((string) $post->post_content, 'fides_wallet_connector_catalog')) {
-                $robots = Fides_CX_Shell::robots_for_overview($robots);
+                $robots = Fides_CX_Shell::robots_for_overview($robots, true);
             }
         }
         return $robots;
@@ -256,7 +289,18 @@ final class Fides_Connector_Design {
     }
 
     public static function filter_yoast_canonical($canonical) {
-        return self::on_detail_route() && self::routed_record() === null ? false : $canonical;
+        if (self::on_detail_route()) {
+            return self::routed_record() === null ? false : $canonical;
+        }
+        // Yoast leaves the canonical out on a noindex page; an empty value stays empty.
+        $paged = self::overview_paged_url();
+        return $paged !== '' && self::is_own_permalink($canonical) ? $paged : $canonical;
+    }
+
+    /** og:url follows the same page number, also where search engines are blocked and there is no canonical. */
+    public static function filter_yoast_opengraph_url($url) {
+        $paged = self::overview_paged_url();
+        return $paged !== '' && self::is_own_permalink($url) ? $paged : $url;
     }
 
     /** @return list<int> published pages holding the record shortcode, with or without the setting */

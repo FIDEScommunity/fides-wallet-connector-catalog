@@ -281,17 +281,19 @@ final class Fides_Connector_Detail_Page {
     }
 
     /**
-     * Primary action: the first real destination of playground, product page and documentation. The others follow as
-     * secondary links. No button is shown for a destination the record does not have.
+     * Primary action: the first real destination of playground, product page and documentation. The others, including
+     * any further playgrounds, follow as secondary links. No button is shown for a destination the record does not have.
      */
     private static function actions_html(array $item): string {
         $targets = array();
-        foreach ((array) ($item['playgroundUrls'] ?? array()) as $url) {
-            $url = Fides_Connector_Design::http_url($url);
-            if ($url !== '') {
-                $targets[] = array('Try playground', $url, 'demo');
-                break;
-            }
+        // Every playground; the record data carries no names, so the further ones are numbered.
+        $playgrounds = array_values(array_unique(array_filter(array_map(
+            array('Fides_Connector_Design', 'http_url'),
+            (array) ($item['playgroundUrls'] ?? array())
+        ))));
+        foreach ($playgrounds as $i => $url) {
+            $label     = $i === 0 ? 'Try playground' : sprintf(Fides_Connector_Design::translated('Playground %d'), $i + 1);
+            $targets[] = array($label, $url, 'demo');
         }
         $site = Fides_Connector_Design::http_url($item['website'] ?? '');
         if ($site !== '') {
@@ -307,7 +309,8 @@ final class Fides_Connector_Detail_Page {
                 . ($i > 0 && isset($target[3]) ? $target[3] : '')
                 . '<span class="fides-cx-btn__label">' . esc_html($target[0]) . ' <span aria-hidden="true">↗</span></span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
         }
-        return $html !== '' ? '<p class="fides-cx-hero__actions">' . $html . '</p>' : '';
+        $class = 'fides-cx-hero__actions' . (count($playgrounds) > 1 ? ' fides-cx-hero__actions--multi' : '');
+        return $html !== '' ? '<p class="' . $class . '">' . $html . '</p>' : '';
     }
 
     /** ✓ Yes / No by the catalog's rule (isEudiWalletConnector true or the EUDI Wallet ARF profile), as the EUDI filter. */

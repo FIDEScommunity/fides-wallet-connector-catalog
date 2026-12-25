@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.5.0-pilot.2
+Stable tag: 1.5.0-pilot.4
 License: Apache-2.0
 
 Wallet connector overview and one record page per connector at /connector/{id}/, served from a single detail template page.
@@ -30,6 +30,14 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 * Unknown ids on `/connector/{id}/` answer 404 with noindex.
 
 == Changelog ==
+
+= 1.5.0-pilot.4 =
+* All playground links are shown on the connector detail page; further ones are labelled "Playground 2", "Playground 3".
+* Unfiltered follow-on overview pages (?catalog_page=2) have their own canonical and og:url, also with Yoast.
+
+= 1.5.0-pilot.3 =
+* White page frame, one H1 and H2 main sections on the forms, page content and old #id links preserved.
+* Record template page kept out of search and sitemaps; no links to wallets this site does not know.
 
 = 1.5.0-pilot.2 =
 * Interop profile names on the connector detail page link to Interop Profiles when that plugin is active.
