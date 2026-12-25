@@ -747,7 +747,20 @@
     });
   }
 
+  /* Older links address a record as #{id} on the overview; the server never sees the fragment. */
+  function followHashDeeplink(root) {
+    var base = root.getAttribute("data-cx-record-base");
+    var id = window.location.hash.slice(1);
+    var indexEl = root.querySelector("[data-cx-index]");
+    if (!base || !indexEl || !/^[a-z0-9-]+$/.test(id)) return;
+    try {
+      var known = (JSON.parse(indexEl.textContent).items || []).some(function (row) { return row._.id === id; });
+      if (known) window.location.replace(base + id + "/");
+    } catch (e) { /* keep the overview */ }
+  }
+
   onReady(function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".fides-cx[data-cx-overview]"), followHashDeeplink);
     Array.prototype.forEach.call(document.querySelectorAll(".fides-cx[data-cx-overview]"), initOverview);
   });
 })();

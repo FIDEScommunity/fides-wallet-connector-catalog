@@ -830,9 +830,9 @@ final class Fides_Connector_Design {
         return ! $pro || in_array($org, (array) ($access['ownedOrgIds'] ?? array()), true);
     }
 
-    /** Organization catalog overview (same option and default as main's organizationCatalogUrl). */
+    /** Organization catalog overview: the option of main's organizationCatalogUrl, else this site's own page. */
     public static function organization_catalog_url(): string {
-        return self::http_url((string) get_option('fides_wallet_connector_organization_url', 'https://fides.community/ecosystem-explorer/organization-catalog/'));
+        return self::http_url((string) get_option('fides_wallet_connector_organization_url', home_url('/organizations/')));
     }
 
     /** Update form URL for this record regardless of who is viewing ('' without a form page); for the sign-in redirect. */
@@ -894,11 +894,19 @@ final class Fides_Connector_Design {
     public static function learn_links(): array {
         $first = self::learn_url();
         $base  = substr($first, -strlen(self::LEARN_PATH)) === self::LEARN_PATH ? substr($first, 0, -strlen(self::LEARN_PATH)) : untrailingslashit(home_url());
-        return array(
+        $links = array(
             array('How do wallet connectors work?', $first, 'What a connector does and how frontend and backend integration fit together.'),
             array('How can your organization request data from an EUDI Wallet?', $base . '/learn/topics/for-businesses/requesting-data-from-an-eudi-wallet/', 'The next step for organizations that want to request information, including their role as relying party.'),
             array('How do wallets and services exchange information?', $base . '/learn/topics/technology/how-do-wallets-and-services-exchange-information/', 'Technical background on the exchange a connector supports.'),
         );
+        // The first link is the page's own Learn link. The other two are only shown when this site has the article.
+        return array_values(array_filter($links, static function (array $link) use ($first): bool {
+            if ($link[1] === $first || strpos($link[1], untrailingslashit(home_url()) . '/') !== 0) {
+                return true;
+            }
+            $path = trim((string) wp_parse_url($link[1], PHP_URL_PATH), '/');
+            return url_to_postid($link[1]) > 0 || get_page_by_path($path) instanceof WP_Post;
+        }));
     }
 
     /** Organization profile URL when orgId exists in the loaded organization catalog, else '' (shown as plain text). */

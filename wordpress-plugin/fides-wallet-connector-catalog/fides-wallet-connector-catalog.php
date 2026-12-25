@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Wallet Connector Catalog
  * Description: Wallet connector overview ([fides_wallet_connector_catalog]) and record pages at /connector/{id}/ served from one detail template page ([fides_connector_detail]), plus submit/update forms backed by the shared submission core. Requires FIDES Community Tools Tiles with the design system.
- * Version: 1.5.0-pilot.2
+ * Version: 1.5.0-pilot.3
  * Author: FIDES Community
  * License: Apache-2.0
  * Text Domain: fides-wallet-connector-catalog
@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_WALLET_CONNECTOR_CATALOG_VERSION', '1.5.0-pilot.2');
+define('FIDES_WALLET_CONNECTOR_CATALOG_VERSION', '1.5.0-pilot.3');
 define('FIDES_WALLET_CONNECTOR_CATALOG_DIR', plugin_dir_path(__FILE__));
 define('FIDES_WALLET_CONNECTOR_CATALOG_URL', plugin_dir_url(__FILE__));
 
@@ -66,6 +66,45 @@ function fides_wallet_connector_catalog_learn_url(): string {
     $filtered = apply_filters('fides_wallet_connector_catalog_learn_url', $url);
     return is_string($filtered) ? $filtered : $url;
 }
+
+/**
+ * Connector overview, record and forms use the same 1440px frame and white content area as the other catalog views.
+ * The theme paints the body blue for its header and limits page content to its content width.
+ */
+function fides_wallet_connector_catalog_is_connector_view(string $content): bool {
+    return (has_shortcode($content, 'fides_wallet_connector_catalog') && strpos($content, 'design="pilot"') !== false)
+        || has_shortcode($content, 'fides_connector_detail')
+        || has_shortcode($content, 'fides_wallet_connector_submit_form')
+        || has_shortcode($content, 'fides_wallet_connector_update_form');
+}
+
+add_filter('body_class', static function (array $classes): array {
+    $post = is_singular() ? get_post() : null;
+    if ($post instanceof WP_Post && fides_wallet_connector_catalog_is_connector_view((string) $post->post_content)) {
+        $classes[] = 'fides-connector-view';
+    }
+    return $classes;
+});
+
+add_action('wp_head', static function (): void {
+    $post = is_singular() ? get_post() : null;
+    if (! $post instanceof WP_Post || ! fides_wallet_connector_catalog_is_connector_view((string) $post->post_content)) {
+        return;
+    }
+    echo '<style id="fides-connector-view">'
+        . 'body.fides-connector-view main#main{display:flow-root;background:var(--theme-palette-color-5,#fff)}'
+        . 'body.fides-connector-view main#main .entry-content>.wp-block-stackable-spacer:first-child{margin-top:0;margin-bottom:0;'
+        . 'background:var(--theme-palette-color-1,#0a6ef3);box-shadow:0 0 0 100vmax var(--theme-palette-color-1,#0a6ef3);clip-path:inset(0 -100vmax)}'
+        . 'body.fides-connector-view .entry-content>:is(.fides-ds.fides-cx,.fides-connector-submission-root)'
+        . '{max-width:none!important;width:auto!important;margin-inline:0!important}'
+        // Listing information that stays below the overview.
+        . 'body.fides-connector-view .entry-content>.fides-connector-listing-note{box-sizing:border-box;max-width:84rem!important;'
+        . 'width:calc(100% - 40px)!important;margin:0 auto!important;padding:24px 0 48px;border-top:1px solid #D9E2EC;color:#51647C;font-size:.875rem;line-height:1.5rem}'
+        . '@media (min-width:768px){body.fides-connector-view .entry-content>.fides-connector-listing-note{width:calc(100% - 64px)!important}}'
+        . '@media (min-width:1440px){body.fides-connector-view .entry-content>.fides-connector-listing-note{width:calc(100% - 96px)!important}}'
+        . 'body.fides-connector-view .fides-connector-listing-note a{color:#0A56C2!important;text-decoration:underline}'
+        . "</style>\n";
+}, 100);
 
 function fides_wallet_connector_catalog_shortcode($atts, $content = ''): string {
     $atts = shortcode_atts(array(

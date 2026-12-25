@@ -70,7 +70,7 @@ final class Fides_Connector_Overview {
 
         ob_start();
         ?>
-<div class="fides-ds fides-cx fides-cx-overview" data-cx-overview>
+<div class="fides-ds fides-cx fides-cx-overview" data-cx-overview<?php echo Fides_Connector_Design::detail_page_id() > 0 ? ' data-cx-record-base="' . esc_url(home_url(Fides_Connector_Design::DETAIL_PATH)) . '"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
   <div class="fides-ds-page fides-cx__page">
     <?php
     // Same breadcrumb as Learn (shared page-header styleguide).
@@ -91,11 +91,13 @@ final class Fides_Connector_Overview {
           <p>The Wallet Connector Catalog provides an overview of commercial and open-source offerings that help organizations integrate digital wallets, including European Digital Identity (EUDI) Wallets, into their websites, apps and existing systems. With a connector, an organization can request information from a wallet and verify the verifiable credentials people choose to share. Some wallet connectors also let organizations issue their own data as verifiable credentials to digital wallets.</p>
           <p>Use this catalog to compare what different providers offer and find a connector that fits your needs.</p>
           <?php endif; ?>
+          <?php if (strpos($body, 'fides-cx-tiers') === false) : // Page content may bring its own explanation. ?>
           <details class="fides-cx-tiers">
             <summary><span>What is the difference between Community and Official Listings?</span><?php echo self::ICON_CHEVRON; // phpcs:ignore WordPress.Security.EscapeOutput ?></summary>
             <p>Official listings are managed by the provider through a linked FIDES account. Only the provider can update them.</p>
             <p>Community listings are contributed by the community. Anyone with a FIDES Community account can suggest an update, and every submission is reviewed before publication.</p>
           </details>
+          <?php endif; ?>
         </div>
         <?php if ($intro !== '') : ?>
           <p class="fides-cx-intro__lead fides-cx-narrow-only"><?php echo esc_html($intro); ?></p>
@@ -267,7 +269,7 @@ final class Fides_Connector_Overview {
     <?php echo self::learn_block($learn); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
     <?php if ($add !== '' || $upd !== '') : ?>
-      <section class="fides-cx-contribute" aria-labelledby="fides-cx-contribute-title">
+      <section class="fides-cx-contribute" id="add-or-update-a-listing" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title">Add or update a listing</h2>
         <p>Help keep the Wallet Connector Catalog up to date. You can submit a wallet connector or suggest changes to an existing listing. If your organisation is not yet listed, add it to the Organizations catalog first. You need a FIDES Community account to submit a wallet connector or an update. Submissions are reviewed before publication.</p>
         <div class="fides-cx-contribute__actions">
