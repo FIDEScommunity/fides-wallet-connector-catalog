@@ -541,7 +541,7 @@ final class Fides_Connector_Detail_Page {
             . '<span class="fides-cx-wallet__logo">' . $logo . '</span>'
             . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name fides-relation-card__title">' . esc_html($wallet['name']) . '</span>'
             . ($wallet['provider'] !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($wallet['provider']) . '</span>' : '')
-            . '</span>' . $like . '<span class="fides-cx-wallet__arrow fides-relation-card__arrow" aria-hidden="true">→</span></a>';
+            . '</span>' . $like . ($url !== '' ? '<span class="fides-cx-wallet__arrow fides-relation-card__arrow" aria-hidden="true">→</span>' : '') . ($url !== '' ? '</a>' : '</div>');
     }
 
     /**
