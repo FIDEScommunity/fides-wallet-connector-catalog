@@ -390,7 +390,19 @@
       swap("list", list, false);
 
       /* Count and KPIs of the current results (same rules as Fides_Connector_Design::metrics) */
-      swap("count", '<span data-no-translation>' + total + '</span> <span>' + esc(part(total === 1 ? "one" : "many").textContent) + "</span>", false);
+      var catalogTotal = index.items.length;
+      var filtered = activeCount > 0 || st.q !== "" || total !== catalogTotal;
+      swap("count", '<span data-no-translation>' + total + '</span>' + (filtered ? ' <span>of</span> <span data-no-translation>' + catalogTotal + '</span>' : '') + ' <span>' + esc(part(!filtered && total === 1 ? "one" : "many").textContent) + "</span>", false);
+      var note = root.querySelector("[data-cx-filter-note]");
+      if (note) {
+        note.hidden = !filtered;
+        var noteClear = note.querySelector("[data-cx-clear]");
+        if (noteClear) {
+          var noteState = { q: st.q, sel: {}, ids: "", sort: sort, view: st.view, page: 1 };
+          Object.keys(sel).forEach(function (g) { noteState.sel[g] = []; });
+          noteClear.setAttribute("href", urlFor(noteState));
+        }
+      }
       var countries = {}, eudiCount = 0, updatedCount = 0;
       rows.forEach(function (values) {
         (values.country || []).forEach(function (c) { countries[c] = true; });
@@ -425,13 +437,12 @@
         badge.hidden = activeCount === 0;
         badge.querySelector("span").textContent = String(activeCount);
       }
-      var clear = form.querySelector("[data-cx-clear]");
-      if (clear) {
-        var cleared = { q: st.q, sel: {}, ids: "", sort: sort, view: st.view, page: 1 };
-        Object.keys(sel).forEach(function (g) { cleared.sel[g] = []; });
-        clear.hidden = activeCount === 0;
+      var cleared = { q: st.q, sel: {}, ids: "", sort: sort, view: st.view, page: 1 };
+      Object.keys(sel).forEach(function (g) { cleared.sel[g] = []; });
+      Array.prototype.forEach.call(form.querySelectorAll("[data-cx-clear]"), function (clear) {
+        if (!clear.closest("[data-cx-filter-note]")) clear.hidden = activeCount === 0;
         clear.setAttribute("href", urlFor(cleared));
-      }
+      });
 
       /* Chips */
       var chips = "";

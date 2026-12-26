@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.5.0-pilot.4
+Stable tag: 1.5.0
 License: Apache-2.0
 
 Wallet connector overview and one record page per connector at /connector/{id}/, served from a single detail template page.
@@ -30,6 +30,9 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 * Unknown ids on `/connector/{id}/` answer 404 with noindex.
 
 == Changelog ==
+
+= 1.5.0 =
+* While a filter is active, the overview shows the current count against the catalog total and a Clear filters link. The default EUDI filter stays.
 
 = 1.5.0-pilot.4 =
 * Form section titles keep the form font now that they are H2 headings.

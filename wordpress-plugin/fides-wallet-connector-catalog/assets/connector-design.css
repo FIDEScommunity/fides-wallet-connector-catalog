@@ -3,6 +3,10 @@
  * specification cards, Share, likes, Edit) is fides-community-tools-tiles/assets/cx-shell.css.
  */
 
+.fides-cx-filter-note { margin: 8px 0 0; color: #51647C; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cx-filter-note[hidden] { display: none; }
+.fides-cx-filter-note a { font-weight: 650; }
+
 /* Records with more than one playground: the buttons wrap. The shared shell keeps this row on one line on phones. */
 @media (max-width: 639.98px) {
   .fides-cx .fides-cx-actionsrow > .fides-cx-hero__actions.fides-cx-hero__actions--multi { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }

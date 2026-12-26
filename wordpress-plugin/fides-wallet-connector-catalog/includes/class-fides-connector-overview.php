@@ -198,8 +198,11 @@ final class Fides_Connector_Overview {
           </ul>
 
         <h2 class="fides-cx-count" id="fides-cx-count" tabindex="-1" data-cx-count data-cx-swap="count" data-no-dynamic-translation>
-          <span data-no-translation><?php echo esc_html((string) $total); ?></span> <span><?php echo $total === 1 ? 'wallet connector' : 'wallet connectors'; ?></span>
+          <span data-no-translation><?php echo esc_html((string) $total); ?></span><?php if ($active > 0 || $state['q'] !== '' || $total !== count($items)) : ?> <span>of</span> <span data-no-translation><?php echo esc_html((string) count($items)); ?></span><?php endif; ?> <span><?php echo $total === 1 && $total === count($items) ? 'wallet connector' : 'wallet connectors'; ?></span>
         </h2>
+        <?php if ($active > 0 || $total !== count($items)) : ?>
+          <p class="fides-cx-filter-note" data-cx-filter-note><a href="<?php echo esc_url($clear_url); ?>" data-cx-clear>Clear filters</a> <span>to see all</span> <span data-no-translation><?php echo esc_html((string) count($items)); ?></span> <span>wallet connectors</span>.</p>
+        <?php endif; ?>
         </div>
 
         <div class="fides-cx-kpiblock fides-cx-wide-only">
