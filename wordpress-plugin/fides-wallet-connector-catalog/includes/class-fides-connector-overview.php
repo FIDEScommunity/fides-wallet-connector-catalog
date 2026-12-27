@@ -45,6 +45,24 @@ final class Fides_Connector_Overview {
         $add   = $add_attr !== '' ? Fides_Connector_Design::form_url(self::local($add_attr), 'fides_wallet_connector_submit_form') : Fides_Connector_Design::submit_url();
         $upd   = $upd_attr !== '' ? Fides_Connector_Design::form_url(self::local($upd_attr), 'fides_wallet_connector_update_form') : Fides_Connector_Design::update_form_url();
         $orgs  = Fides_Connector_Design::organization_catalog_url();
+        if (class_exists('Fides_Catalog_Closing')) {
+            Fides_Catalog_Closing::register('wallet-connectors', array(
+                'title'       => 'Add or update a listing',
+                'about_title' => 'About this catalog',
+                'anchor'      => 'add-or-update-a-listing',
+            ));
+            $closing_actions = array();
+            if ($add !== '') {
+                $closing_actions[] = array('url' => $add, 'label' => 'Add a wallet connector');
+            }
+            if ($upd !== '') {
+                $closing_actions[] = array('url' => $upd, 'label' => 'Update a wallet connector');
+            }
+            if ($orgs !== '') {
+                $closing_actions[] = array('url' => $orgs, 'label' => 'Organizations catalog');
+            }
+            Fides_Catalog_Closing::set_actions('wallet-connectors', $closing_actions);
+        }
         $learn = Fides_Connector_Design::learn_url();
 
         $filtered    = Fides_Connector_Design::sort_items(Fides_Connector_Design::filter_items($items, $state), $state);
@@ -272,7 +290,7 @@ final class Fides_Connector_Overview {
 
     <?php echo self::learn_block($learn); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
-    <?php if ($add !== '' || $upd !== '') : ?>
+    <?php if (($add !== '' || $upd !== '') && ! (class_exists('Fides_Catalog_Closing') && Fides_Catalog_Closing::replaces('contribute', 'wallet-connectors'))) : ?>
       <section class="fides-cx-contribute" id="add-or-update-a-listing" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title">Add or update a listing</h2>
         <p>Help keep the Wallet Connector Catalog up to date. You can submit a wallet connector or suggest changes to an existing listing. If your organisation is not yet listed, add it to the Organizations catalog first. You need a FIDES Community account to submit a wallet connector or an update. Submissions are reviewed before publication.</p>
