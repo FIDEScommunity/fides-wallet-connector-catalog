@@ -128,32 +128,22 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
             }
 
             if (! is_user_logged_in()) {
-                wp_enqueue_style('fides-wallet-connector-form');
-                if (wp_style_is('fides-design-system', 'registered')) {
-                    wp_enqueue_style('fides-design-system');
+                $title = $mode === 'update'
+                    ? __('Update wallet connector', 'fides-wallet-connector-catalog')
+                    : __('Add a wallet connector', 'fides-wallet-connector-catalog');
+                $account = $mode === 'update'
+                    ? __('You need a FIDES Community account to suggest a wallet connector update.', 'fides-wallet-connector-catalog')
+                    : __('You need a FIDES Community account to submit a wallet connector.', 'fides-wallet-connector-catalog');
+                if (class_exists('Fides_CX_Shell')) {
+                    return Fides_CX_Shell::signin_notice(array(
+                        'title'     => $title,
+                        'account'   => $account,
+                        'login_url' => self::form_login_url(),
+                        'narrow'    => __('Adding and updating a wallet connector works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.', 'fides-wallet-connector-catalog'),
+                    ));
                 }
-                $overview = class_exists('Fides_Connector_Design') ? Fides_Connector_Design::overview_url() : '';
-                $overview = $overview !== '' ? $overview : home_url('/ecosystem-explorer/wallet-connectors/');
-                $explorer = class_exists('Fides_DS_Site_Shell')
-                    ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
-                    : home_url('/ecosystem-explorer/');
-                $title    = $mode === 'update'
-                    ? __('Update your wallet connector(s)', 'fides-wallet-connector-catalog')
-                    : __('Submit your wallet connector(s)', 'fides-wallet-connector-catalog');
-                $crumbs   = class_exists('Fides_DS_Page_Header')
-                    ? Fides_DS_Page_Header::crumbs(array(
-                        array('label' => 'Ecosystem Explorer', 'url' => $explorer),
-                        array('label' => 'Wallet Connectors', 'url' => $overview),
-                        array('label' => $title, 'url' => ''),
-                    ), 'fides-cx-crumbs fides-cxf-crumbs')
-                    : '';
-                return '<div class="fides-connector-submission-root">' . $crumbs
-                    . '<div class="fides-use-case-card fides-cxf-signin">'
-                    . '<p class="fides-cxf-back"><a href="' . esc_url($overview) . '"><span aria-hidden="true">←</span> ' . esc_html__('Back to Wallet Connectors', 'fides-wallet-connector-catalog') . '</a></p>'
-                    . '<h1 class="fides-cxf-intro__title">' . esc_html($title) . '</h1>'
-                    . '<p>' . esc_html__('You must be signed in to submit connector catalog changes.', 'fides-wallet-connector-catalog') . '</p>'
-                    . '<p><a class="fides-org-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-wallet-connector-catalog') . '</a></p>'
-                    . '</div></div>';
+                wp_enqueue_style('fides-wallet-connector-form');
+                return '<div class="fides-use-case-card fides-cxf-signin"><h1>' . esc_html($title) . '</h1><p>' . esc_html($account) . '</p><p><a class="fides-org-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-wallet-connector-catalog') . '</a></p></div>';
             }
 
             $user = wp_get_current_user();

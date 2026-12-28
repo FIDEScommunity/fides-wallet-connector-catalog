@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Wallet Connector Catalog
  * Description: Wallet connector overview ([fides_wallet_connector_catalog]) and record pages at /connector/{id}/ served from one detail template page ([fides_connector_detail]), plus submit/update forms backed by the shared submission core. Requires FIDES Community Tools Tiles with the design system.
- * Version: 1.5.2
+ * Version: 1.5.3
  * Author: FIDES Community
  * License: Apache-2.0
  * Text Domain: fides-wallet-connector-catalog
@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_WALLET_CONNECTOR_CATALOG_VERSION', '1.5.2');
+define('FIDES_WALLET_CONNECTOR_CATALOG_VERSION', '1.5.3');
 define('FIDES_WALLET_CONNECTOR_CATALOG_DIR', plugin_dir_path(__FILE__));
 define('FIDES_WALLET_CONNECTOR_CATALOG_URL', plugin_dir_url(__FILE__));
 
