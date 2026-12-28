@@ -3,7 +3,7 @@ Contributors: fidescommunity
 Tags: wallet, connector, oid4vci, oid4vp, eudi
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: Apache-2.0
 
 Wallet connector overview and one record page per connector at /connector/{id}/, served from a single detail template page.
@@ -30,6 +30,9 @@ Developers: the filter `fides_connector_detail_page_id` returns a page ID that o
 * Unknown ids on `/connector/{id}/` answer 404 with noindex.
 
 == Changelog ==
+
+= 1.5.2 =
+* Below 1024px the overview hides Add a wallet connector and Update a wallet connector and shows a short note to use a desktop or laptop. Organizations catalog stays available. Contribute buttons stay on one row when they fit and otherwise stack at the same width.
 
 = 1.5.1 =
 * The overview hides its generated Add or update card when the page has [fides_catalog_contribute catalog="wallet-connectors"]. The add-or-update-a-listing anchor stays on the replacement card.

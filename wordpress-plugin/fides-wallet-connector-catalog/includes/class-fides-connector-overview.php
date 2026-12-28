@@ -53,10 +53,10 @@ final class Fides_Connector_Overview {
             ));
             $closing_actions = array();
             if ($add !== '') {
-                $closing_actions[] = array('url' => $add, 'label' => 'Add a wallet connector');
+                $closing_actions[] = array('url' => $add, 'label' => 'Add a wallet connector', 'form' => '1');
             }
             if ($upd !== '') {
-                $closing_actions[] = array('url' => $upd, 'label' => 'Update a wallet connector');
+                $closing_actions[] = array('url' => $upd, 'label' => 'Update a wallet connector', 'form' => '1');
             }
             if ($orgs !== '') {
                 $closing_actions[] = array('url' => $orgs, 'label' => 'Organizations catalog');
@@ -294,9 +294,10 @@ final class Fides_Connector_Overview {
       <section class="fides-cx-contribute" id="add-or-update-a-listing" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title">Add or update a listing</h2>
         <p>Help keep the Wallet Connector Catalog up to date. You can submit a wallet connector or suggest changes to an existing listing. If your organisation is not yet listed, add it to the Organizations catalog first. You need a FIDES Community account to submit a wallet connector or an update. Submissions are reviewed before publication.</p>
+        <?php if ($add !== '' || $upd !== '') : ?><p class="fides-cx-contribute__note fides-cx-narrow-only">To add or update a listing, please use a desktop or laptop.</p><?php endif; ?>
         <div class="fides-cx-contribute__actions">
-          <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($add); ?>"><span>Add a wallet connector</span> <span aria-hidden="true">→</span></a><?php endif; ?>
-          <?php if ($upd !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($upd); ?>"><span>Update a wallet connector</span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline fides-cx-wide-only" href="<?php echo esc_url($add); ?>"><span>Add a wallet connector</span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($upd !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline fides-cx-wide-only" href="<?php echo esc_url($upd); ?>"><span>Update a wallet connector</span> <span aria-hidden="true">→</span></a><?php endif; ?>
           <?php if ($orgs !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($orgs); ?>"><span>Organizations catalog</span> <span aria-hidden="true">→</span></a><?php endif; ?>
         </div>
       </section>
