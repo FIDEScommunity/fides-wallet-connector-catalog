@@ -5,7 +5,7 @@
     {
       "id": "credenco-business-wallet-connector",
       "name": "Credenco Business Wallet",
-      "description": "Issuer and verifier modules of the Credenco Business Wallet, exposed through a REST API. Backends start OpenID4VCI 1.0 issuance from credential templates and create OpenID4VP 1.0 authorization requests from verifier templates, then poll or receive callbacks for the verified claims.",
+      "description": "Issuer and verifier modules of the Credenco Business Wallet, exposed through a REST API. Backends start OpenID4VCI 1.0 issuance from credential templates and create OpenID4VP authorization requests from verifier templates, then poll or receive callbacks for the verified claims.",
       "walletRef": {
         "walletCatalogId": "credenco-business-wallet"
       },
@@ -100,7 +100,7 @@
     {
       "id": "credenco-verification-service",
       "name": "Credenco Verification Service",
-      "description": "Service for requesting and verifying verifiable credentials presented by compatible digital wallets via OpenID4VP 1.0. Credenco provides a verifier test flow in the France Identité Playground.",
+      "description": "Service for requesting and verifying verifiable credentials presented by compatible digital wallets via OpenID4VP. Credenco provides a verifier test flow in the France Identité Playground.",
       "website": "https://www.credenco.com/product/verification-service",
       "connectorFunctions": [
         "verifier"
