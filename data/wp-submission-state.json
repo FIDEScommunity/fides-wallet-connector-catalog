@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet-connector",
-  "lastImportAt": "2026-12-24T06:59:03.521Z",
+  "lastImportAt": "2026-12-29T07:39:26.939Z",
   "managedConnectors": [
     {
       "slug": "animo",
