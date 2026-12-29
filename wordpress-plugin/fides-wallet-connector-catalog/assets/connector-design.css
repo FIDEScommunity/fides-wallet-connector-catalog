@@ -1,0 +1,26 @@
+/*
+ * Wallet connector pilot: only what is specific to connectors. The shared shell (overview, record page, cards,
+ * specification cards, Share, likes, Edit) is fides-community-tools-tiles/assets/cx-shell.css.
+ */
+
+.fides-cx-filter-note { margin: 8px 0 0; color: #51647C; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cx-filter-note[hidden] { display: none; }
+.fides-cx-filter-note a { font-weight: 650; }
+
+/* Records with more than one playground: the buttons wrap. The shared shell keeps this row on one line on phones. */
+@media (max-width: 639.98px) {
+  .fides-cx .fides-cx-actionsrow > .fides-cx-hero__actions.fides-cx-hero__actions--multi { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .fides-cx .fides-cx-actionsrow > .fides-cx-hero__actions.fides-cx-hero__actions--multi > .fides-cx-btn { flex: 1 1 200px; }
+}
+
+/* Specifications grid from 1024px: Product information spans Key capabilities + Formats and protocols */
+@media (min-width: 1024px) {
+  .fides-cx .fides-cx-specs { grid-template-areas: "key product" "formats product" "eidas pricing"; align-items: stretch; }
+  .fides-cx-spec--key { grid-area: key; }
+  .fides-cx-spec--formats { grid-area: formats; }
+  .fides-cx-spec--product { grid-area: product; }
+  .fides-cx-spec--eidas { grid-area: eidas; }
+  .fides-cx-spec--pricing { grid-area: pricing; }
+}

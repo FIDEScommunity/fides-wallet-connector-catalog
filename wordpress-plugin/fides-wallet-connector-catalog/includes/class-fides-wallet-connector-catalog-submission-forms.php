@@ -33,11 +33,11 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
         const FIELD_HELP = array(
             'orgSearch'                => 'Search the organization catalog and select the provider of this connector.',
             'connectorSearch'          => 'Search by connector name or id, then select the correct entry.',
-            'id'                       => 'Stable catalog id (lowercase, hyphens). Unique across all connectors. Used in deep links (?connector=…).',
+            'id'                       => 'Stable catalog id (lowercase, hyphens). Unique across all connectors.',
             'name'                     => 'Display name of the connector product.',
             'description'              => 'Short description of the connector: what it connects and which credential flows it supports.',
             'connectorFunctions'       => 'Whether the connector lets applications issue credentials, verify credentials, or both.',
-            'deploymentModels'         => 'Where the connector runs: vendor-hosted (Hosted SaaS), on infrastructure the customer controls (On-premises), or both.',
+            'deploymentModels'         => 'Where the connector runs: Hosted (SaaS), on infrastructure the customer controls (On-premises), or both.',
             'logo'                     => 'Direct URL to a logo image (PNG, SVG, or JPG) shown on catalog cards and the connector detail page. Leave empty to use the organization logo.',
             'website'                  => 'Official product page. Leave empty to use the organization website.',
             'documentation'            => 'Link to technical or product documentation — API references and integration guides.',
@@ -57,7 +57,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
             'credentialStatusMethods'  => 'Credential status / revocation methods the connector supports.',
             'backendIntegrations'      => 'How your customers\' backend systems integrate with the connector.',
             'frontendIntegrations'     => 'How the user-facing flow is embedded in customer applications.',
-            'eidasRoles'               => 'Optional eIDAS roles the provider fulfils with this connector. Each role requires a hosted deployment (SaaS), plus the matching function and, for the intermediary role, the EUDI Wallet ARF profile.',
+            'eidasRoles'               => 'Optional eIDAS roles the provider fulfils with this connector. Intermediary is an intention (intended), not a formal status. Each role requires a hosted deployment (SaaS), plus the matching function and, for the intermediary role, the EUDI Wallet ARF profile.',
             'contactEmail'             => 'Taken from your FIDES account; used for submission review only, not published as the connector contact.',
         );
 
@@ -128,14 +128,22 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
             }
 
             if (! is_user_logged_in()) {
+                $title = $mode === 'update'
+                    ? __('Update wallet connector', 'fides-wallet-connector-catalog')
+                    : __('Add a wallet connector', 'fides-wallet-connector-catalog');
+                $account = $mode === 'update'
+                    ? __('You need a FIDES Community account to suggest a wallet connector update.', 'fides-wallet-connector-catalog')
+                    : __('You need a FIDES Community account to submit a wallet connector.', 'fides-wallet-connector-catalog');
+                if (class_exists('Fides_CX_Shell')) {
+                    return Fides_CX_Shell::signin_notice(array(
+                        'title'     => $title,
+                        'account'   => $account,
+                        'login_url' => self::form_login_url(),
+                        'narrow'    => __('Adding and updating a wallet connector works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.', 'fides-wallet-connector-catalog'),
+                    ));
+                }
                 wp_enqueue_style('fides-wallet-connector-form');
-                $login_url = self::form_login_url();
-                return sprintf(
-                    '<div class="fides-use-case-card"><p>%s</p><p><a class="fides-org-form-login-link" href="%s">%s</a></p></div>',
-                    esc_html__('You must be signed in to submit connector catalog changes.', 'fides-wallet-connector-catalog'),
-                    esc_url($login_url),
-                    esc_html__('Sign in to continue', 'fides-wallet-connector-catalog')
-                );
+                return '<div class="fides-use-case-card fides-cxf-signin"><h1>' . esc_html($title) . '</h1><p>' . esc_html($account) . '</p><p><a class="fides-org-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-wallet-connector-catalog') . '</a></p></div>';
             }
 
             $user = wp_get_current_user();
@@ -178,6 +186,12 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_Submission_Forms')) {
                     'limits'                => Fides_Wallet_Connector_Catalog_V1_Normalizer::limits_for_form(),
                     'wallets'               => Fides_Wallet_Connector_Catalog_Submission_Adapter::wallet_options(),
                     'preselectConnectorId'  => '',
+                    'explorerUrl'           => class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/ecosystem-explorer/') : home_url('/ecosystem-explorer/'),
+                    'overviewUrl'           => class_exists('Fides_Connector_Design') ? Fides_Connector_Design::overview_url() : '',
+                    // Record links only while the record route is on (Settings → Detail page URL).
+                    'listingUrlBase'        => class_exists('Fides_Connector_Design') && Fides_Connector_Design::detail_page_id() > 0
+                        ? home_url(Fides_Connector_Design::DETAIL_PATH)
+                        : '',
                     'planTier'              => class_exists('Fides_Catalog_Org_Tier')
                         ? Fides_Catalog_Org_Tier::form_config(self::plan_org_id_for_form($mode, $extra))
                         : array(

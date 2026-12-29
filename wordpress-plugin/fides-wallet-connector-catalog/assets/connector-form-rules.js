@@ -43,7 +43,7 @@
     return "";
   }
 
-  /** eIDAS roles are only offered for a vendor-hosted deployment (SaaS or hybrid). */
+  /** eIDAS roles need a vendor-hosted deployment (SaaS or hybrid). */
   function hostedDeployment(deploymentModel) {
     return deploymentModel === "saas" || deploymentModel === "hybrid";
   }

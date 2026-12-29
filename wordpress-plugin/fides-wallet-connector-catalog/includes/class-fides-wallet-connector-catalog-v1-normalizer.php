@@ -164,7 +164,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
         public static function enum_labels(): array {
             return array(
                 'connectorFunctions' => array('issuer' => 'Issuer', 'verifier' => 'Verifier'),
-                'deploymentModel'    => array('saas' => 'SaaS', 'on_premises' => 'On-premises', 'hybrid' => 'Hybrid'),
+                'deploymentModel'    => array('saas' => 'Hosted (SaaS)', 'on_premises' => 'On-premises', 'hybrid' => 'Hybrid'),
                 'status'             => array(
                     'development' => 'In Development',
                     'beta'        => 'Beta',
@@ -468,7 +468,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
                 $out['credentialStatusMethods'] = $status_methods;
             }
 
-            // Integrations and service models.
+            // Integrations.
             $backend = self::enum_list($input['backendIntegrations'] ?? array(), self::BACKEND_INTEGRATIONS, $errors, 'Backend integrations');
             if (! $backend) {
                 $errors[] = 'Select at least one backend integration.';
@@ -479,7 +479,7 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
             if ($frontend) {
                 $out['frontendIntegrations'] = $frontend;
             }
-            // eIDAS roles. Hosted deployment (saas or hybrid) is the prerequisite; managedService is no longer collected.
+            // eIDAS roles. New submissions do not store managedService; existing catalog records keep the field.
             $roles = self::enum_list($input['eidasRoles'] ?? array(), self::EIDAS_ROLES, $errors, 'eIDAS roles');
             if ($roles) {
                 $out['eidasRoles'] = $roles;
@@ -544,17 +544,17 @@ if (! class_exists('Fides_Wallet_Connector_Catalog_V1_Normalizer')) {
         /**
          * Conditional eIDAS role rules from the schema and the crawler.
          *
-         * @param string[]             $roles          Selected roles.
-         * @param string[]             $functions      Selected functions.
-         * @param string               $deployment     Stored deployment model.
-         * @param string[]             $profiles       Selected interop profiles.
-         * @param string               $org_id         Owning organization id.
-         * @param array<string, mixed> $context        Lookups.
+         * @param string[]             $roles      Selected roles.
+         * @param string[]             $functions  Selected functions.
+         * @param string               $deployment Deployment model (saas, hybrid or on_premises).
+         * @param string[]             $profiles   Selected interop profiles.
+         * @param string               $org_id     Owning organization id.
+         * @param array<string, mixed> $context    Lookups.
          * @return string[]
          */
         public static function eidas_role_errors(array $roles, array $functions, string $deployment, array $profiles, string $org_id, array $context = array()): array {
-            $errors = array();
-            $hosted = $deployment === 'saas' || $deployment === 'hybrid';
+            $errors  = array();
+            $hosted  = in_array($deployment, array('saas', 'hybrid'), true);
             if (in_array('rp_intermediary', $roles, true)) {
                 if (! in_array('verifier', $functions, true)) {
                     $errors[] = 'The RP intermediary role requires the verifier function.';
