@@ -44,8 +44,7 @@
         "paradym-wallet",
         "gataca-wallet",
         "heidi-wallet",
-        "namirial-wallet",
-        "national-eudi-wallet-netherlands"
+        "namirial-wallet"
       ],
       "backendIntegrations": [
         "rest_api",
