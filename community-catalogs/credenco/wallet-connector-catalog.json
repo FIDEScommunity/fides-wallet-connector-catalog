@@ -5,7 +5,7 @@
     {
       "id": "credenco-business-wallet-connector",
       "name": "Credenco Business Wallet",
-      "description": "Issuer and verifier modules of the Credenco Business Wallet, exposed through a REST API. Backends start OpenID4VCI issuance from credential templates and create OpenID4VP authorization requests from verifier templates, then poll or receive callbacks for the verified claims.",
+      "description": "Issuer and verifier modules of the Credenco Business Wallet, exposed through a REST API. Backends start OpenID4VCI 1.0 issuance from credential templates and create OpenID4VP 1.0 authorization requests from verifier templates, then poll or receive callbacks for the verified claims.",
       "walletRef": {
         "walletCatalogId": "credenco-business-wallet"
       },
@@ -23,12 +23,15 @@
         "issuer",
         "verifier"
       ],
-      "deploymentModel": "saas",
+      "deploymentModel": "hybrid",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "mdoc",
+        "jwt_vc",
+        "vcdm_2_0"
       ],
       "issuanceProtocols": [
         "OpenID4VCI"
@@ -41,7 +44,8 @@
         "paradym-wallet",
         "gataca-wallet",
         "heidi-wallet",
-        "namirial-wallet"
+        "namirial-wallet",
+        "national-eudi-wallet-netherlands"
       ],
       "backendIntegrations": [
         "rest_api",
@@ -52,13 +56,16 @@
       ],
       "managedService": false,
       "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
+        "DIIP v4",
+        "DIIP v5",
+        "EUDI Wallet ARF",
+        "HAIP v1"
       ]
     },
     {
       "id": "credenco-issuance-service",
       "name": "Credenco Issuance Service",
-      "description": "Service for configuring credential templates and issuing verifiable credentials from existing systems to compatible digital wallets via OpenID4VCI. Credenco provides an issuer test flow in the France Identité Playground.",
+      "description": "Service for configuring credential templates and issuing verifiable credentials from existing systems to compatible digital wallets via OpenID4VCI 1.0. Credenco provides an issuer test flow in the France Identité Playground.",
       "website": "https://www.credenco.com/nl/product/issuance-service",
       "connectorFunctions": [
         "issuer"
@@ -66,12 +73,15 @@
       "issuanceProtocols": [
         "OpenID4VCI"
       ],
-      "deploymentModel": "saas",
+      "deploymentModel": "hybrid",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "mdoc",
+        "jwt_vc",
+        "vcdm_2_0"
       ],
       "backendIntegrations": [
         "rest_api"
@@ -81,13 +91,16 @@
         "https://playground.credenco.com/"
       ],
       "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
+        "DIIP v4",
+        "DIIP v5",
+        "EUDI Wallet ARF",
+        "HAIP v1"
       ]
     },
     {
       "id": "credenco-verification-service",
       "name": "Credenco Verification Service",
-      "description": "Service for requesting and verifying verifiable credentials presented by compatible digital wallets via OpenID4VP. Credenco provides a verifier test flow in the France Identité Playground.",
+      "description": "Service for requesting and verifying verifiable credentials presented by compatible digital wallets via OpenID4VP 1.0. Credenco provides a verifier test flow in the France Identité Playground.",
       "website": "https://www.credenco.com/product/verification-service",
       "connectorFunctions": [
         "verifier"
@@ -95,12 +108,15 @@
       "presentationProtocols": [
         "OpenID4VP"
       ],
-      "deploymentModel": "saas",
+      "deploymentModel": "hybrid",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "mdoc",
+        "jwt_vc",
+        "vcdm_2_0"
       ],
       "backendIntegrations": [
         "rest_api"
@@ -110,7 +126,10 @@
         "https://playground.credenco.com/"
       ],
       "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
+        "DIIP v4",
+        "DIIP v5",
+        "EUDI Wallet ARF",
+        "HAIP v1"
       ]
     }
   ]
