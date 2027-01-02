@@ -23,12 +23,15 @@
         "issuer",
         "verifier"
       ],
-      "deploymentModel": "saas",
+      "deploymentModel": "hybrid",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "mdoc",
+        "jwt_vc",
+        "vcdm_2_0"
       ],
       "issuanceProtocols": [
         "OpenID4VCI"
@@ -52,7 +55,10 @@
       ],
       "managedService": false,
       "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
+        "DIIP v4",
+        "DIIP v5",
+        "EUDI Wallet ARF",
+        "HAIP v1"
       ]
     },
     {
@@ -66,12 +72,15 @@
       "issuanceProtocols": [
         "OpenID4VCI"
       ],
-      "deploymentModel": "saas",
+      "deploymentModel": "hybrid",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "mdoc",
+        "jwt_vc",
+        "vcdm_2_0"
       ],
       "backendIntegrations": [
         "rest_api"
@@ -81,7 +90,10 @@
         "https://playground.credenco.com/"
       ],
       "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
+        "DIIP v4",
+        "DIIP v5",
+        "EUDI Wallet ARF",
+        "HAIP v1"
       ]
     },
     {
@@ -95,12 +107,15 @@
       "presentationProtocols": [
         "OpenID4VP"
       ],
-      "deploymentModel": "saas",
+      "deploymentModel": "hybrid",
       "openSource": false,
       "license": "proprietary",
       "status": "production",
       "vcFormat": [
-        "sd_jwt_vc"
+        "sd_jwt_vc",
+        "mdoc",
+        "jwt_vc",
+        "vcdm_2_0"
       ],
       "backendIntegrations": [
         "rest_api"
@@ -110,7 +125,10 @@
         "https://playground.credenco.com/"
       ],
       "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
+        "DIIP v4",
+        "DIIP v5",
+        "EUDI Wallet ARF",
+        "HAIP v1"
       ]
     }
   ]
